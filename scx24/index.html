@@ -339,7 +339,15 @@ select:disabled{opacity:.45;cursor:not-allowed}
 .contact textarea{resize:vertical}
 .tsbox{margin:10px 0 2px;min-height:65px}
 .cprow{display:flex;gap:8px}.cprow input{flex:1;min-width:0;text-transform:uppercase}.cprow .btn{flex:none;min-height:44px}
-#cpMsg.ok{color:var(--accent)}#cpMsg.bad{color:var(--danger)}
+#cpMsg.ok{color:var(--accent)}#cpMsg.bad{color:var(--danger)}#rfMsg.ok,#crMsg{color:var(--accent)}#rfMsg.bad{color:var(--danger)}
+.refcard{background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:12px 14px;display:grid;gap:8px;margin-bottom:12px}
+.refcard h4{margin:0;font-size:15px}.refcard .rc{font-family:var(--disp);font-weight:800;font-size:26px;letter-spacing:.06em;color:var(--accent)}
+.refcard p{margin:0;font-size:13px;color:var(--mute);line-height:1.6}
+.vipcard .vlv{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.vipcard .vic{font-size:24px}.vipcard .vlv small{color:var(--mute);font-size:13px}
+.vbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.vbar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.vall summary{cursor:pointer;color:var(--mute);font-size:13px}.vall[open] summary{color:var(--ink);margin-bottom:6px}
+.vrow{display:grid;gap:2px;padding:6px 8px;border-radius:8px;font-size:14px}.vrow small{color:var(--mute);font-size:12px}.vrow.on{background:var(--accent-dim);outline:1px solid var(--accent)}
+.vall p{margin-top:6px}.refcard p b{color:var(--ink)}.refcard .prow{display:flex;gap:8px;flex-wrap:wrap}
 #cartDiscW b{color:var(--accent)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .dfoot{padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:grid;gap:10px;background:var(--panel)}
@@ -656,6 +664,11 @@ select:disabled{opacity:.45;cursor:not-allowed}
         <div class="cprow"><input id="cpCode" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="輸入折扣碼" aria-label="折扣碼"><button type="button" class="btn" id="cpGo">套用</button></div>
         <p class="hint" id="cpMsg" role="status"></p>
       </details>
+      <details class="lineid" id="rfBox" hidden><summary id="rfSum">＋ 朋友的推薦碼</summary>
+        <div class="cprow"><input id="rfCode" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="輸入推薦碼（例如 SLAB12）" aria-label="推薦碼"><button type="button" class="btn" id="rfGo">套用</button></div>
+        <p class="hint" id="rfMsg" role="status"></p>
+      </details>
+      <p class="hint" id="crMsg" role="status" hidden></p>
       <details class="lineid" id="lineIdBox"><summary>＋ 留 LINE ID（選填）</summary>
         <label>LINE ID（是「ID」不是 LINE 名稱）<input id="cContact" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="例如 shanleng_rc"></label>
         <p class="hint" id="cIdHint">查詢方式：打開 LINE →「主頁」→ 右上角齒輪 →「個人檔案」→「ID」。LINE ID 只會有英文小寫、數字和 . _ -，不會有中文或空格。送出訂單後也可以直接用 LINE 接收通知，不填也沒關係。</p>
@@ -3200,17 +3213,20 @@ select:disabled{opacity:.45;cursor:not-allowed}
 <script>
 /* ===================== 設定區（店家可修改） ===================== */
 const ORDER_ENDPOINT = "https://script.google.com/macros/s/AKfycbyFyfzId_sfVWiiSOylGzvNSjED6ogTNArkLXe_knjgWuld6S-QU14loyX87CJH-r_j/exec"; // 訂單接收網址（Google Apps Script）
+const REF_ON = true;            // 推薦好友＋購物金（規則在 Apps Script 的「推薦.gs」；下面金額要跟那邊一致）
+const REF_REWARD = 100, REF_MIN = 1000, CREDIT_STEP = 1000, CREDIT_PER_STEP = 100;
 const COUPON_ON = false;        // 結帳要不要顯示「使用折扣碼」（折扣碼本身設定在 Apps Script 的 LINE通知.gs）
 const TURNSTILE_SITEKEY = "0x4AAAAAAGSvmR2V3lESv5Ue";   // 防機器人灌單：Cloudflare Turnstile 的 Site Key（沒填＝不啟用）
 const LINE_OA_ID = "@293ljwzr";                                                  // LINE 官方帳號 ID
 const SHIP_FEE_711 = 60;                                                         // 7-11 店到店運費（要和 Apps Script 後台一致）
+var vipFreeShip = null, vipTierName = "";                                       // VIP 會員的免運門檻（我的訂單查到後才知道）
 const FREE_SHIP_OVER = 1500;                                                     // 滿多少免運，0＝不設免運（要和 Apps Script 訂單程式一致）
 const PREORDER_ETA = "約 2～4 週";                                                // 預購商品的預估到貨時間（商品詳細會顯示）
 const GA_ID = "G-S4VMHCED7V";                                                                 // Google Analytics 評估 ID（G- 開頭），空白＝不追蹤
 const HERO_SECONDS = 4;                                                          // 首頁實車照幾秒換一張
 const STORE_LOOKUP_URL = "https://emap.pcsc.com.tw/";                             // 查詢 7-11 門市
 const TRACK_URL = "https://eservice.7-11.com.tw/e-tracking/search.aspx";          // 查詢物流進度
-const PAGE_VERSION = "v8.4"; // 網頁程式有改動時，請手動調高這個版本號
+const PAGE_VERSION = "v8.6"; // 網頁程式有改動時，請手動調高這個版本號
 // 每一版的更新內容記在後台「總覽 → 更新紀錄」（管理後台.gs），網站上不顯示
 /* ================================================== */
 
@@ -3288,7 +3304,9 @@ function notifyBox(it) {
 }
 const pairsOf = it => (it.pair || []).map(k => refMap[k]).filter(Boolean);
 /* 免運：還差多少（沒設定免運回傳 null） */
-const freeLeft = total => FREE_SHIP_OVER > 0 ? Math.max(0, FREE_SHIP_OVER - total) : null;
+function freeOver() { return vipFreeShip != null ? (FREE_SHIP_OVER > 0 ? Math.min(vipFreeShip, FREE_SHIP_OVER) : vipFreeShip) : FREE_SHIP_OVER; }
+const vipShipBetter = () => vipFreeShip != null && (FREE_SHIP_OVER <= 0 || vipFreeShip < FREE_SHIP_OVER);
+const freeLeft = total => { const fo = freeOver(); return fo > 0 ? Math.max(0, fo - total) : vipFreeShip === 0 ? 0 : null; };
 
 /* ---------- 商品圖片 ---------- */
 const isHttp = u => /^https?:\/\/\S+$/i.test(u || "");
@@ -3814,15 +3832,16 @@ function renderCart() {
   $("cbFree").hidden = !fsOn;
   if (fsOn) { $("cbFree").textContent = left > 0 ? "再 " + fmt(left) + " 免運" : "✓ 已達免運"; $("cbFree").classList.toggle("ok", !left); }
   const fb = $("fsBar"); fb.hidden = !fsOn; fb.classList.toggle("ok", fsOn && !left);
-  if (fsOn) fb.replaceChildren(left > 0 ? el("span", {}, "再買 ", el("b", { textContent: fmt(left) }), " 就享 7-11 免運") : el("span", { textContent: "🎉 已達 " + fmt(FREE_SHIP_OVER) + "，7-11 店到店免運" }),
-    el("div", { className: "tr" }, el("i", { style: "width:" + Math.min(100, Math.round(total / FREE_SHIP_OVER * 100)) + "%" })));
+  if (fsOn) fb.replaceChildren(left > 0 ? el("span", {}, "再買 ", el("b", { textContent: fmt(left) }), " 就享 7-11 免運") : el("span", { textContent: vipShipBetter() ? "🎉 " + vipTierName + "會員，7-11 店到店免運" : "🎉 已達 " + fmt(FREE_SHIP_OVER) + "，7-11 店到店免運" }),
+    el("div", { className: "tr" }, el("i", { style: "width:" + (freeOver() > 0 ? Math.min(100, Math.round(total / freeOver() * 100)) : 100) + "%" })));
   $("cartSub").textContent = fmt(total);
   $("cartFee").textContent = !m ? "請選擇取貨方式" : fee == null ? "另計" : fee === 0 ? (m === "711" ? "免運" : "NT$ 0") : fmt(fee);
   const disc = discountOf(total);
   $("cartDiscW").hidden = !disc; $("cartDisc").textContent = "−" + fmt(disc);
   $("cartTotal").textContent = fmt(total - disc + (fee || 0)) + (m === "711" && fee == null ? " ＋運費" : "");
-  couponMsg(total);
-  $("feeLbl").textContent = SHIP_FEE_711 == null ? "運費另計" : "運費 " + fmt(SHIP_FEE_711) + (FREE_SHIP_OVER > 0 ? "，商品滿 " + fmt(FREE_SHIP_OVER) + " 免運" : "");
+  couponMsg(total); refMsgUpdate(total);
+  $("feeLbl").textContent = SHIP_FEE_711 == null ? "運費另計" : "運費 " + fmt(SHIP_FEE_711) + (FREE_SHIP_OVER > 0 ? "，商品滿 " + fmt(FREE_SHIP_OVER) + " 免運" : "")
+    + (vipShipBetter() ? "（" + vipTierName + "會員：" + (vipFreeShip === 0 ? "全站免運" : "滿 " + fmt(vipFreeShip) + " 免運") + "）" : "");
   $("shipBox").hidden = m !== "711";
   $("cbBadge").textContent = count; $("cbBadge").hidden = !count;
   const body = $("cartLines"); body.replaceChildren();
@@ -3869,7 +3888,8 @@ const shipMethod = () => (shipRadios.find(r => r.checked) || {}).value || "";
 function feeFor(total, m) {                                            // 運費：面交 0；7-11 依設定，滿額免運；沒設定回傳 null（另計）
   if (m === "pickup") return 0;
   if (m !== "711") return null;
-  if (FREE_SHIP_OVER > 0 && total >= FREE_SHIP_OVER) return 0;
+  const fo = freeOver();
+  if ((fo > 0 || vipFreeShip === 0) && total >= fo) return 0;
   return SHIP_FEE_711;
 }
 function loadContact() { try { const o = JSON.parse(localStorage.getItem(CONTACT_KEY) || "{}"); for (const k in contactEls) contactEls[k].value = o[k] || ""; $("sSame").checked = !!o.same; shipRadios.forEach(r => r.checked = r.value === o.ship); } catch (e) {} }
@@ -3906,13 +3926,132 @@ const COUPON_KEY = "slrc_coupon_v1";
 let coupon = null;                                                     // { code, min, rate, label }
 try { const o = JSON.parse(localStorage.getItem(COUPON_KEY) || "null"); if (o && typeof o.code === "string" && o.rate > 0 && o.rate < 1) coupon = o; } catch (e) {}
 const saveCoupon = () => { try { coupon ? localStorage.setItem(COUPON_KEY, JSON.stringify(coupon)) : localStorage.removeItem(COUPON_KEY); } catch (e) {} };
-function discountOf(total) { return COUPON_ON && coupon && total >= coupon.min ? total - Math.round(total * coupon.rate) : 0; }
+function couponDisc(total) { return COUPON_ON && coupon && total >= coupon.min ? total - Math.round(total * coupon.rate) : 0; }
+/* ---------- 推薦碼＋購物金（實際折多少以伺服器為準，這裡是購物車上的預估） ---------- */
+const REF_KEY = "slrc_ref_v1", MYREF_KEY = "slrc_myref_v1";
+let refCode = (() => { try { return localStorage.getItem(REF_KEY) || ""; } catch (e) { return ""; } })();
+let myRef = (() => { try { const o = JSON.parse(localStorage.getItem(MYREF_KEY) || "null"); return o && typeof o === "object" ? o : null; } catch (e) { return null; } })();
+const saveRef = () => { try { refCode ? localStorage.setItem(REF_KEY, refCode) : localStorage.removeItem(REF_KEY); } catch (e) {} };
+const saveMyRef = () => { try { myRef ? localStorage.setItem(MYREF_KEY, JSON.stringify(myRef)) : localStorage.removeItem(MYREF_KEY); } catch (e) {} };
+const refClean = v => String(v == null ? "" : v).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+function setMyRef(r) {
+  if (!r || typeof r !== "object") return;
+  myRef = { code: refClean(r.code), balance: Math.max(0, Math.round(+r.balance || 0)), pending: Math.max(0, Math.round(+r.pending || 0)),
+            vip: r.vip && typeof r.vip === "object" && Array.isArray(r.vip.tiers) ? r.vip : null };
+  applyVipShip();
+  if (refCode && refCode === myRef.code) { refCode = ""; saveRef(); }
+  saveMyRef();
+}
+try {                                                                   // 朋友分享的連結 ?ref=推薦碼：記下來，結帳時自動帶入
+  const u = new URL(location.href), q = refClean(u.searchParams.get("ref"));
+  if (q) {
+    if (!(myRef && myRef.code === q)) { refCode = q; saveRef(); }
+    u.searchParams.delete("ref"); history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+  }
+} catch (e) {}
+function applyVipShip() {
+  const v = myRef && myRef.vip;
+  vipFreeShip = v && v.freeShip != null && isFinite(+v.freeShip) ? +v.freeShip : null;
+  vipTierName = v ? String(v.name || "").slice(0, 10) : "";
+}
+applyVipShip();
+const isReturning = () => (typeof myOrders !== "undefined" && myOrders.length > 0) || !!(myRef && myRef.code);
+function refDisc(total) { return REF_ON && refCode && !isReturning() && !couponDisc(total) && total >= REF_MIN ? REF_REWARD : 0; }
+function credDisc(total) {
+  const b = myRef && myRef.balance > 0 ? myRef.balance : 0;
+  return b ? Math.max(0, Math.min(b, Math.floor((total - refDisc(total)) / CREDIT_STEP) * CREDIT_PER_STEP)) : 0;
+}
+function discountOf(total) { return couponDisc(total) + refDisc(total) + credDisc(total); }
+function discLabel(total) {
+  return [couponDisc(total) ? "折扣碼 " + coupon.code : "", refDisc(total) ? "推薦碼 " + refCode : "", credDisc(total) ? "購物金" : ""].filter(Boolean).join("＋");
+}
+function refMsgUpdate(total) {
+  const box = $("rfBox"); if (!box) return;
+  box.hidden = !REF_ON || !ORDER_ENDPOINT || isReturning();
+  $("rfSum").textContent = "＋ 朋友的推薦碼（第一次下單滿 " + fmt(REF_MIN) + " 折 " + fmt(REF_REWARD) + "）";
+  const m = $("rfMsg");
+  $("rfGo").textContent = refCode ? "移除" : "套用";
+  $("rfCode").readOnly = !!refCode; if (refCode) $("rfCode").value = refCode;
+  if (!box.hidden && refCode) {
+    box.open = true;
+    const d = refDisc(total);
+    m.className = "hint " + (d ? "ok" : "");
+    m.textContent = d ? "✓ 已套用推薦碼 " + refCode + "，折抵 " + fmt(REF_REWARD) + "（限這支手機第一次下單）"
+      : couponDisc(total) ? "推薦碼不能和折扣碼同時使用。"
+      : "已輸入推薦碼 " + refCode + "，商品再買 " + fmt(REF_MIN - total) + " 就能折 " + fmt(REF_REWARD) + "。";
+  } else if (!refCode && m.classList.contains("ok")) { m.textContent = ""; m.className = "hint"; }
+  const cm = $("crMsg"), cd = credDisc(total), bal = myRef && myRef.balance > 0 ? myRef.balance : 0;
+  cm.hidden = !REF_ON || !bal;
+  if (bal) cm.textContent = cd ? "✓ 自動折抵購物金 " + fmt(cd) + "（你有 " + fmt(bal) + "）"
+    : "你有 " + fmt(bal) + " 購物金，商品滿 " + fmt(CREDIT_STEP) + " 就會自動折抵（每滿 " + fmt(CREDIT_STEP) + " 折 " + fmt(CREDIT_PER_STEP) + "）。";
+}
+async function applyRefCode() {
+  const m = $("rfMsg");
+  if (refCode) { refCode = ""; saveRef(); $("rfCode").value = ""; m.textContent = ""; m.className = "hint"; renderCart(); return; }
+  const code = refClean($("rfCode").value);
+  if (!code) { m.className = "hint bad"; m.textContent = "請輸入推薦碼。"; $("rfCode").focus(); return; }
+  if (myRef && myRef.code === code) { m.className = "hint bad"; m.textContent = "這是你自己的推薦碼，請分享給朋友使用喔！"; return; }
+  $("rfGo").disabled = true; m.className = "hint"; m.textContent = "確認中…";
+  try {
+    const j = await api({ action: "ref", code });
+    if (j && j.ok) { refCode = refClean(j.code); saveRef(); renderCart(); track("select_promotion", { promotion_id: "ref", promotion_name: "推薦碼" }); }
+    else { m.className = "hint bad"; m.textContent = j && j.reason === "busy" ? "目前使用人數較多，請稍後再試。" : j && j.reason === "off" ? "推薦活動目前暫停中。" : "找不到這個推薦碼，請確認大小寫和數字（例如 SLAB12）。"; }
+  } catch (e) { m.className = "hint bad"; m.textContent = "暫時無法確認推薦碼，請稍後再試。"; }
+  $("rfGo").disabled = false;
+}
+$("rfGo").addEventListener("click", applyRefCode);
+$("rfCode").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); applyRefCode(); } });
+function vipCard() {                                                    // 「我的訂單」最上面：VIP 等級＋升級進度
+  const v = myRef && myRef.vip;
+  if (!v) return null;
+  const tiers = v.tiers.slice(0, 8), cur = tiers[v.lv] || tiers[0], nx = v.next;
+  const perkOf = t => [t.rate ? "購物金回饋 " + Math.round(t.rate * 100) + "%" : "", t.freeShip === 0 ? "全站免運" : t.freeShip != null ? "7-11 滿 " + fmt(+t.freeShip) + " 免運" : "",
+    ...(Array.isArray(t.perks) ? t.perks : [])].filter(Boolean).map(x => String(x).slice(0, 40));
+  const mine = perkOf(cur);
+  const card = el("div", { className: "refcard vipcard" },
+    el("h4", { textContent: "我的會員等級" }),
+    el("div", { className: "vlv" }, el("span", { className: "vic", textContent: cur.icon || "" }), el("b", { className: "rc", textContent: cur.name }),
+      el("small", { textContent: "累積消費 " + fmt(+v.sum || 0) })),
+    mine.length ? el("p", {}, "目前權益：", el("b", { textContent: mine.join("、") })) : el("p", { textContent: "累積消費滿 " + fmt(tiers[1] ? tiers[1].min : 3000) + " 就能升級，開始拿購物金回饋。" }));
+  if (nx) {
+    const span = Math.max(1, nx.min - cur.min), done = Math.min(100, Math.max(0, Math.round(((+v.sum || 0) - cur.min) / span * 100)));
+    card.append(el("div", { className: "vbar" }, el("i", { style: "width:" + done + "%" })),
+      el("p", {}, "再消費 ", el("b", { textContent: fmt(Math.max(0, +nx.need || 0)) }), " 升級 " + (nx.icon || "") + " " + nx.name + "：" + perkOf(tiers[v.lv + 1] || nx).join("、") + (nx.gift ? "，再送升級禮 " + fmt(+nx.gift) + " 購物金" : "") + "。"));
+  } else card.append(el("p", { textContent: "你已經是最高等級，謝謝你一路支持！" }));
+  const tbl = el("details", { className: "vall" }, el("summary", { textContent: "看所有等級與權益" }),
+    ...tiers.map((t, i) => el("div", { className: "vrow" + (i === v.lv ? " on" : "") }, el("span", { textContent: (t.icon || "") + " " + t.name }),
+      el("small", { textContent: (t.min ? "累積 " + fmt(+t.min) : "加入即是") + (perkOf(t).length ? "｜" + perkOf(t).join("、") : "") + (t.gift ? "｜升級禮 " + fmt(+t.gift) : "") }))),
+    el("p", { textContent: "累積消費以已付款的訂單計算（不含運費），永久累積、不會降級。回饋會在付款確認後自動存進購物金，下次下單折抵。" }));
+  card.append(tbl);
+  return card;
+}
+function refCard() {                                                    // 「我的訂單」最上面：我的推薦碼＋購物金
+  if (!REF_ON || !myRef || !myRef.code) return null;
+  const link = location.origin + location.pathname + "?ref=" + myRef.code;
+  const share = "我在山稜RC選物買 " + SITE.model + " 改裝零件，用我的推薦碼 " + myRef.code + "，第一次下單滿 " + fmt(REF_MIN) + " 折 " + fmt(REF_REWARD) + "：" + link;
+  const msg = el("p", {});
+  const cp = el("button", { className: "btn primary", type: "button", textContent: "複製推薦連結" });
+  cp.addEventListener("click", async () => { msg.textContent = (await copyText(share)) ? "已複製，貼到 LINE 或社群分享給朋友吧！" : "無法自動複製，請手動複製推薦碼。"; track("share", { method: "copy", content_type: "ref" }); });
+  const acts = el("div", { className: "prow" }, cp);
+  if (navigator.share) {
+    const sh = el("button", { className: "btn", type: "button", textContent: "分享…" });
+    sh.addEventListener("click", async () => { try { await navigator.share({ title: "山稜RC選物推薦碼", text: share }); track("share", { method: "native", content_type: "ref" }); } catch (e) {} });
+    acts.append(sh);
+  }
+  return el("div", { className: "refcard" },
+    el("h4", { textContent: "🎁 推薦朋友，雙方各得 " + fmt(REF_REWARD) }),
+    el("div", { className: "rc", textContent: myRef.code }),
+    el("p", {}, "朋友第一次下單、商品滿 ", el("b", { textContent: fmt(REF_MIN) }), " 輸入你的推薦碼（或用你的連結），他直接折 ", el("b", { textContent: fmt(REF_REWARD) }),
+      "；他付款後，你也會得到 ", el("b", { textContent: fmt(REF_REWARD) }), " 購物金，下次下單自動折抵（每滿 " + fmt(CREDIT_STEP) + " 折 " + fmt(CREDIT_PER_STEP) + "）。"),
+    el("p", {}, "我的購物金：", el("b", { textContent: fmt(myRef.balance || 0) }), myRef.pending ? "（另有 " + fmt(myRef.pending) + " 等朋友付款後生效）" : ""),
+    acts, msg);
+}
 function couponMsg(total) {
   const m = $("cpMsg"); if (!m) return;
   $("cpGo").textContent = coupon ? "移除" : "套用";
   $("cpCode").readOnly = !!coupon; if (coupon) $("cpCode").value = coupon.code;
   if (!coupon) { if (m.classList.contains("ok")) { m.textContent = ""; m.className = "hint"; } return; }
-  const d = discountOf(total);
+  const d = couponDisc(total);
   m.className = "hint " + (d ? "ok" : "bad");
   m.textContent = d ? "✓ 已套用 " + coupon.code + "（" + coupon.label + "），折抵 " + fmt(d)
     : "已輸入 " + coupon.code + "（" + coupon.label + "），商品再買 " + fmt(coupon.min - total) + " 才能使用。";
@@ -3945,7 +4084,7 @@ function orderText() {
     (() => { const m = shipMethod(), fee = feeFor(total, m);
       const disc = discountOf(total);
       return ["", "商品小計：" + fmt(total), "取貨方式：" + (m === "711" ? "7-11 店到店" : m === "pickup" ? "面交自取" : "未選擇"),
-        "運費：" + (!m ? "—" : fee == null ? "另計" : fmt(fee))].concat(disc ? ["折扣：−" + fmt(disc) + "（折扣碼 " + coupon.code + "）"] : [],
+        "運費：" + (!m ? "—" : fee == null ? "另計" : fmt(fee))].concat(disc ? ["折扣：−" + fmt(disc) + "（" + discLabel(total) + "）"] : [],
         ["合計：" + fmt(total - disc + (fee || 0)) + (m === "711" && fee == null ? " ＋運費" : "")]); })(),
     v("name") ? ["姓名：" + v("name")] : [], v("phone") ? ["手機：" + phoneOf(v("phone"))] : [], v("contact") ? ["LINE ID：" + v("contact")] : [], v("remark") ? ["其他備註：" + v("remark")] : [],
     shipMethod() === "711" && (v("shipName") || v("shipStore")) ? ["", "【7-11 寄件】收件人：" + v("shipName") + "｜手機：" + phoneOf(v("shipPhone")) + "｜門市：" + v("shipStore")] : [],
@@ -3970,7 +4109,7 @@ function orderPayload() {
     shipMethod: shipMethod(),
     shipName: shipMethod() === "711" ? v("shipName") : "", shipPhone: shipMethod() === "711" ? phoneOf(v("shipPhone")) : "", shipStore: shipMethod() === "711" ? v("shipStore") : "",
     items: lines.map(({ c, it }) => ({ category: (MAIN_SITE ? "" : SITE.short + "｜") + c.cat, brand: c.brand, label: it.label, sku: it.sku || "", qty: c.qty, unitPrice: it.price, subtotal: it.price * c.qty, note: (c.note || "").trim() })),
-    total, coupon: discountOf(total) ? coupon.code : "", text: orderText() };
+    total, coupon: couponDisc(total) ? coupon.code : "", ref: REF_ON && !isReturning() ? refCode : "", text: orderText() };
 }
 /* ---------- LINE ID 檢查：很多人會填成 LINE 名稱 ---------- */
 function lineIdProblem(v) {
@@ -4085,7 +4224,12 @@ async function sendOrder() {
         items: pl.items.map(x => ({ item_id: x.sku || x.label, item_name: x.label, item_brand: x.brand, item_category: x.category, price: x.unitPrice, quantity: x.qty })) }); }
     cart = []; saveCart(); contactEls.remark.value = ""; saveContact();
     coupon = null; saveCoupon(); $("cpCode").value = ""; $("cpBox").open = false;
-    renderCart(); msg.textContent = "訂單已送出" + (j.id ? "（編號 " + j.id + "）" : "") + "，我們會用 LINE 跟你確認。" + (j.token ? "之後可以按畫面下方的「我的訂單」查看狀態、取消或付款。" : "");
+    const refNote = j.refOff ? "推薦碼折抵 " + fmt(j.refOff) : refCode && j.refFail ? ({ notnew: "推薦碼只限第一次下單使用，這張訂單沒有折抵", self: "不能使用自己的推薦碼", min: "商品未滿 " + fmt(REF_MIN) + "，推薦碼沒有折抵", invalid: "推薦碼無效，這張訂單沒有折抵" })[j.refFail] || "" : "";
+    const crNote = [j.creditOff ? "購物金折抵 " + fmt(j.creditOff) : "", j.vipShip ? "VIP 免運折抵運費 " + fmt(j.vipShip) : ""].filter(Boolean).join("、");
+    if (j.creditOff && myRef) { myRef.balance = Math.max(0, (myRef.balance || 0) - j.creditOff); saveMyRef(); }
+    if (refCode && j.id) { refCode = ""; saveRef(); $("rfCode").value = ""; }
+    renderCart(); msg.textContent = "訂單已送出" + (j.id ? "（編號 " + j.id + "）" : "") + "，我們會用 LINE 跟你確認。" + (j.token ? "之後可以按畫面下方的「我的訂單」查看狀態、取消或付款。" : "")
+      + ([refNote, crNote].filter(Boolean).length ? "\n" + [refNote, crNote].filter(Boolean).join("、") + (j.due != null ? "，應付金額 " + fmt(j.due) + "。" : "。") : "");
     if (j.line === true) msg.textContent += "\n🔔 已自動用你之前綁定的 LINE 接收這張訂單的通知，不用再傳驗證碼。";
     if (j.id && j.token && j.line !== true) {                          // 第一次：拿綁定驗證碼，顯示「用 LINE 接收訂單通知」
       const o = myOrders.find(x => x.id === j.id);
@@ -4121,6 +4265,7 @@ function renderOrders() {
   $("ordDot").hidden = !myOrders.some(o => o.detail && o.detail.pay && !o.detail.last5 && o.status !== "已取消");
   if (!myOrders.length) box.append(el("p", { className: "omsg", textContent: "這台裝置還沒有訂單紀錄。在別的手機或瀏覽器下的單，請用下面的「查詢訂單」找回來。" }));
   if (!myOrders.length) $("oLook").open = true;
+  { const vc = vipCard(); if (vc) box.append(vc); const rc = refCard(); if (rc) box.append(rc); }
   myOrders.forEach(o => {
     const d = new Date(o.at), pad = n => String(n).padStart(2, "0");
     const when = d.getFullYear() + "/" + pad(d.getMonth() + 1) + "/" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
@@ -4190,12 +4335,14 @@ async function refreshStatus(force) {
       const dt = j.details && j.details[o.id];
       if (dt) o.detail = { line: !!dt.line, pickup: !!dt.pickup, paid: !!dt.paid, last5: String(dt.last5 || "").slice(0, 5), tracking: String(dt.tracking || "").slice(0, 40), due: +dt.due || 0, pay: String(dt.pay || "").slice(0, 300) };
     });
+    if (j.ref) setMyRef(j.ref);
     saveOrders(); renderOrders(); fetchBindCodes();
     const d = new Date(); $("ostamp").textContent = "狀態更新於 " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
   } catch (e) { $("ostamp").textContent = "暫時無法取得最新狀態，稍後重新整理再試。"; }
 }
 /* 查詢訂單（訂單編號＋手機）：查到的訂單存在這台裝置，之後也會自動更新狀態 */
 function takeLookup(r, phone) {
+  if (r && r.ref) setMyRef(r.ref);
   const o = r.order, f = it => { const c = rows.map(x => x.cat).find(cat => cat.items.some(y => brandOf(y) === it.brand && y.label === it.label)); const y = c && c.items.find(y => brandOf(y) === it.brand && y.label === it.label); return y ? nameOf(y) : it.label; };
   let mine = myOrders.find(x => x.id === o.id);
   if (!mine) { mine = { id: String(o.id).slice(0, 40), ro: true, phone: phone, at: +o.at || Date.now() }; myOrders.unshift(mine); }
