@@ -721,11 +721,11 @@ select:disabled{opacity:.45;cursor:not-allowed}
 </div>
 
 <!-- 價格資料區：請用「更新價格」腳本從 Excel 更新，不建議手動修改 -->
-<script type="application/json" id="site">{"id": "scx24", "model": "Axial SCX24", "short": "SCX24", "cars": [["C10", "C10"], ["JLU", "JLU 牧馬人"], ["Bronco", "Bronco"], ["BaseCamp", "Base Camp"], ["4Runner", "4Runner"], ["Gladiator", "Gladiator"], ["PowerWagon", "Power Wagon"], ["Deadbolt", "Deadbolt"], ["Betty", "B-17 Betty"], ["GX470", "GX470"]], "links": [["SCX30", "../"], ["SCX24", "./", 1], ["改裝攻略", "../guide/"], ["自組KIT選配表", "../kit/"]], "asset": "../"}</script>
+<script type="application/json" id="site">{"id": "scx24", "model": "Axial SCX24", "short": "SCX24", "cars": [["C10", "C10"], ["JLU", "JLU 牧馬人"], ["Bronco", "Bronco"], ["BaseCamp", "Base Camp"], ["4Runner", "4Runner"], ["Gladiator", "Gladiator"], ["PowerWagon", "Power Wagon"], ["Deadbolt", "Deadbolt"], ["Betty", "B-17 Betty"], ["GX470", "GX470"]], "links": [["SCX30", "../"], ["SCX24", "./", 1], ["改裝攻略", "../guide/"], ["自組KIT選配表", "../kit/"], ["會員權益", "../vip/"]], "asset": "../"}</script>
 <script type="application/json" id="data">
 {
- "version": "1.2",
- "updated": "2026-11-26",
+ "version": "1.3",
+ "updated": "2026-11-29",
  "footnote": "價格依 INJORA 官網售價換算，若官網調價或匯率大幅變動，會在確認訂單時先告知；山稜RC選物保留最終報價權利。",
  "imageBase": "https://www.injora.com/cdn/shop/files/",
  "categories": [
@@ -3186,7 +3186,7 @@ select:disabled{opacity:.45;cursor:not-allowed}
   },
   {
    "q": "多久會到貨？運費怎麼算？",
-   "a": "現貨商品確認匯款後 3 天內寄出。\n需向國外訂購的商品約 2～4 週到貨，實際時間依品牌出貨、國際物流與海關而定，確認訂單時會告知預估時間。\n7-11 店到店運費 NT$60，商品滿 NT$1,500 免運；台中可面交，不收運費。",
+   "a": "現貨商品確認匯款後 3 天內寄出。\n需向國外訂購的商品約 2～4 週到貨，實際時間依品牌出貨、國際物流與海關而定，確認訂單時會告知預估時間。\n7-11 店到店運費 NT$60，商品滿 NT$2,000 免運（稜線者以上會員滿 NT$1,000 免運）；台中可面交，不收運費。",
    "k": "現貨 3 天內出貨，國外訂購約 2～4 週"
   },
   {
@@ -3214,13 +3214,13 @@ select:disabled{opacity:.45;cursor:not-allowed}
 /* ===================== 設定區（店家可修改） ===================== */
 const ORDER_ENDPOINT = "https://script.google.com/macros/s/AKfycbyFyfzId_sfVWiiSOylGzvNSjED6ogTNArkLXe_knjgWuld6S-QU14loyX87CJH-r_j/exec"; // 訂單接收網址（Google Apps Script）
 const REF_ON = true;            // 推薦好友＋購物金（規則在 Apps Script 的「推薦.gs」；下面金額要跟那邊一致）
-const REF_REWARD = 100, REF_MIN = 1000, CREDIT_STEP = 1000, CREDIT_PER_STEP = 100;
+const REF_REWARD = 100, REF_MIN = 1000, CREDIT_STEP = 500, CREDIT_PER_STEP = 50;
 const COUPON_ON = false;        // 結帳要不要顯示「使用折扣碼」（折扣碼本身設定在 Apps Script 的 LINE通知.gs）
 const TURNSTILE_SITEKEY = "0x4AAAAAAGSvmR2V3lESv5Ue";   // 防機器人灌單：Cloudflare Turnstile 的 Site Key（沒填＝不啟用）
 const LINE_OA_ID = "@293ljwzr";                                                  // LINE 官方帳號 ID
 const SHIP_FEE_711 = 60;                                                         // 7-11 店到店運費（要和 Apps Script 後台一致）
 var vipFreeShip = null, vipTierName = "";                                       // VIP 會員的免運門檻（我的訂單查到後才知道）
-const FREE_SHIP_OVER = 1500;                                                     // 滿多少免運，0＝不設免運（要和 Apps Script 訂單程式一致）
+const FREE_SHIP_OVER = 2000;                                                     // 滿多少免運，0＝不設免運（要和 Apps Script 訂單程式一致）
 const PREORDER_ETA = "約 2～4 週";                                                // 預購商品的預估到貨時間（商品詳細會顯示）
 const GA_ID = "G-S4VMHCED7V";                                                                 // Google Analytics 評估 ID（G- 開頭），空白＝不追蹤
 const HERO_SECONDS = 4;                                                          // 首頁實車照幾秒換一張
@@ -4022,7 +4022,7 @@ function vipCard() {                                                    // 「�
     ...tiers.map((t, i) => el("div", { className: "vrow" + (i === v.lv ? " on" : "") }, el("span", { textContent: (t.icon || "") + " " + t.name }),
       el("small", { textContent: (t.min ? "累積 " + fmt(+t.min) : "加入即是") + (perkOf(t).length ? "｜" + perkOf(t).join("、") : "") + (t.gift ? "｜升級禮 " + fmt(+t.gift) : "") }))),
     el("p", { textContent: "累積消費以已付款的訂單計算（不含運費），永久累積、不會降級。回饋會在付款確認後自動存進購物金，下次下單折抵。" }));
-  card.append(tbl);
+  card.append(tbl, el("p", {}, el("a", { href: "/vip/", textContent: "會員權益完整說明 →" })));
   return card;
 }
 function refCard() {                                                    // 「我的訂單」最上面：我的推薦碼＋購物金
