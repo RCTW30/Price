@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://slrc.tw/</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://slrc.tw/p/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://slrc.tw/p/ir80-30wh-4a219d.html</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://slrc.tw/p/ir80-30gn-ir80-30pu-ir80-30gy-1c289c.html</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://slrc.tw/p/bug30-cl-e4bae2.html</loc><lastmod>2026-11-26</lastmod></url>
@@ -171,6 +172,7 @@
   <url><loc>https://slrc.tw/p/stand-7437cc.html</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://slrc.tw/p/jluslider-2ba1c3.html</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://slrc.tw/p/tacoslider-aa8176.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://slrc.tw/scx24/p/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://slrc.tw/scx24/p/ir60-24-1d5c8f.html</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://slrc.tw/scx24/p/bug24-2de5f2.html</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://slrc.tw/scx24/p/ir90-24cl-b3c4b2.html</loc><lastmod>2026-11-26</lastmod></url>

@@ -53,6 +53,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .sitenav a{flex:none;padding:6px 14px;border-radius:999px;border:1px solid var(--line);color:var(--mute);font-size:13.5px;font-weight:700;text-decoration:none}
 .sitenav a.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .sitenav a:hover{color:var(--ink)}
+.footlinks{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin:10px 0 0;font-size:13px}.footlinks a{color:var(--mute);text-decoration:none}.footlinks a:hover{color:var(--ink)}
 .brandhead img{width:88px;height:88px;flex:none;border-radius:50%;box-shadow:0 0 0 3px var(--accent)}
 h1{font-family:var(--disp);font-weight:800;font-size:clamp(30px,6.4vw,52px);line-height:1.05;letter-spacing:.01em;margin:0;text-transform:uppercase}
 h1 .nw{display:inline-block}
@@ -601,6 +602,7 @@ select:disabled{opacity:.45;cursor:not-allowed}
     <span><span class="ver" id="ver">版本載入中…</span><button id="force" class="vlink" type="button">重新整理</button></span>
     <span class="footbtns"><button class="btn" type="button" id="footOrders">查詢訂單</button><a class="btn lineapp lineoa" id="footOA" href="#" target="_blank" rel="noopener noreferrer" hidden>LINE 官方帳號</a></span>
   </div>
+    <nav class="footlinks" aria-label="網站導覽"><a href="p/">全部零件目錄</a><a href="/guide/">改裝攻略</a><a href="/kit/">自組KIT選配表</a><a href="/vip/">會員權益</a></nav>
 </main>
 
 <div class="cartbar" id="cartbar" hidden><div class="in">
