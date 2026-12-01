@@ -5099,7 +5099,7 @@ const GA_ID = "G-S4VMHCED7V";                                                   
 const HERO_SECONDS = 4;                                                          // 首頁實車照幾秒換一張
 const STORE_LOOKUP_URL = "https://emap.pcsc.com.tw/";                             // 查詢 7-11 門市
 const TRACK_URL = "https://eservice.7-11.com.tw/e-tracking/search.aspx";          // 查詢物流進度
-const PAGE_VERSION = "v8.6"; // 網頁程式有改動時，請手動調高這個版本號
+const PAGE_VERSION = "v8.7"; // 網頁程式有改動時，請手動調高這個版本號
 // 每一版的更新內容記在後台「總覽 → 更新紀錄」（管理後台.gs），網站上不顯示
 /* ================================================== */
 
@@ -5230,6 +5230,7 @@ function loadCart() {
 }
 function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} }
 function findItem(c) {
+  if (c.q) return c.qi && c.qi.label ? c.qi : null;                     // 專屬報價的品項：資料存在購物車裡（伺服器下單時會核對價格）
   const cat = data.categories.find(x => x.name === c.cat);
   return cat && cat.items.find(it => brandOf(it) === c.brand && it.label === c.label);
 }
@@ -5981,7 +5982,7 @@ function orderPayload() {
     ts: tsToken, name: v("name"), phone: phoneOf(v("phone")), contact: v("contact").replace(/^@/, "") || "未填", remark: v("remark"), website: $("cHp").value,
     shipMethod: shipMethod(),
     shipName: shipMethod() === "711" ? v("shipName") : "", shipPhone: shipMethod() === "711" ? phoneOf(v("shipPhone")) : "", shipStore: shipMethod() === "711" ? v("shipStore") : "",
-    items: lines.map(({ c, it }) => ({ category: (MAIN_SITE ? "" : SITE.short + "｜") + c.cat, brand: c.brand, label: it.label, sku: it.sku || "", qty: c.qty, unitPrice: it.price, subtotal: it.price * c.qty, note: (c.note || "").trim() })),
+    items: lines.map(({ c, it }) => ({ category: (MAIN_SITE ? "" : SITE.short + "｜") + c.cat, brand: c.brand, label: it.label, sku: it.sku || "", qty: c.qty, unitPrice: it.price, subtotal: it.price * c.qty, note: (c.note || "").trim(), quote: c.q || "" })),
     total, coupon: couponDisc(total) ? coupon.code : "", ref: REF_ON && !isReturning() ? refCode : "", text: orderText() };
 }
 /* ---------- LINE ID 檢查：很多人會填成 LINE 名稱 ---------- */
@@ -6477,6 +6478,31 @@ addEventListener("hashchange", readRoute);
 loadLiveStock();
 refresh();
 refreshStatus(true);
+/* ---------- 專屬報價連結 ?q=代碼：店家在後台產生，打開後把報價的品項放進購物車 ---------- */
+(async function openQuote() {
+  let code = "";
+  try { const u = new URL(location.href); code = String(u.searchParams.get("q") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+        if (code) { u.searchParams.delete("q"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } } catch (e) {}
+  if (!code || !ORDER_ENDPOINT) return;
+  const say = t => { openCart(); $("cartMsg").textContent = t; };
+  try {
+    const j = await api({ action: "quote", code });
+    if (!j || !j.ok) {
+      const why = { used: "這個專屬報價已經下過單了", expired: "這個專屬報價已經過期了", off: "這個專屬報價已經停用了", busy: "目前使用人數較多，請稍後重新整理" }[j && j.reason];
+      say(why ? why + "，有需要請用 LINE 聯絡我們。" : "找不到這個專屬報價，請確認連結是否完整，或用 LINE 聯絡我們。");
+      return;
+    }
+    cart = cart.filter(c => c.q !== j.code);
+    (j.items || []).slice(0, 30).forEach(x => {
+      const it = { label: String(x.label || "").slice(0, 120), brand: String(x.brand || NO_BRAND).slice(0, 40), sku: String(x.sku || "").slice(0, 60), price: Math.max(0, Math.round(+x.price || 0)),
+                   image: /^https:\/\//i.test(x.img || "") ? x.img : "" };
+      if (it.label) cart.push({ cat: String(j.cat || "專屬報價"), brand: it.brand, label: it.label, qty: Math.max(1, Math.min(MAXQ, Math.round(+x.qty || 1))), note: String(x.note || "").slice(0, 100), q: j.code, qi: it });
+    });
+    saveCart(); renderCart();
+    say("✓ 已把專屬報價（" + j.code + "）的 " + (j.items || []).length + " 項商品放進購物車" + (j.exp ? "，請在 " + j.exp + " 前下單" : "") + "。確認數量後填寫下方資料送出即可。");
+    track("view_promotion", { promotion_id: j.code, promotion_name: "專屬報價" });
+  } catch (e) { say("暫時讀不到專屬報價，請稍後重新整理，或用 LINE 聯絡我們。"); }
+})();
 </script>
 </body>
 </html>
