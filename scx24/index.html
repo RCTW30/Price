@@ -529,6 +529,20 @@ select:disabled{opacity:.45;cursor:not-allowed}
   .cartbar strong{font-size:22px;margin-left:0}
   .cbl{gap:8px}
 }
+/* 電腦版（寬螢幕）：版面加寬，零件清單兩欄，推薦組合和現貨改成整齊排列、不用左右滑 */
+@media (min-width:1100px){
+  main{max-width:1240px;padding-left:28px;padding-right:28px}
+  .plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plist>.pempty{grid-column:1/-1}
+  .plist>.pi:nth-child(2){border-top:0}
+  .plist>.pi:nth-child(odd){border-right:1px solid var(--line)}
+  .pi .pn{font-size:15px}
+  .bundles{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));overflow:visible;margin:0;padding:0}
+  .bundles .bcard{flex:none}
+  .bhint{display:none!important}
+  .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));overflow:visible;margin:0;padding:0}
+  .hero .slide{aspect-ratio:auto;height:460px;max-height:none}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -3228,7 +3242,7 @@ const GA_ID = "G-S4VMHCED7V";                                                   
 const HERO_SECONDS = 4;                                                          // 首頁實車照幾秒換一張
 const STORE_LOOKUP_URL = "https://emap.pcsc.com.tw/";                             // 查詢 7-11 門市
 const TRACK_URL = "https://eservice.7-11.com.tw/e-tracking/search.aspx";          // 查詢物流進度
-const PAGE_VERSION = "v8.7"; // 網頁程式有改動時，請手動調高這個版本號
+const PAGE_VERSION = "v8.8"; // 網頁程式有改動時，請手動調高這個版本號
 // 每一版的更新內容記在後台「總覽 → 更新紀錄」（管理後台.gs），網站上不顯示
 /* ================================================== */
 
@@ -3604,7 +3618,7 @@ function renderStockGrid() {
   rows.forEach(row => row.cat.items.filter(it => inStock(it) && fits(it)).forEach(it => cards.push(stockCard(row, it))));
   const car = myCar ? (CARS.find(c => c[0] === myCar) || [, myCar])[1] : "";
   if (!cards.length) { box.replaceChildren(el("h3", { textContent: "目前沒有適用 " + car + " 的現貨，可以看看下面的全部零件。" })); return; }
-  box.replaceChildren(el("h3", { textContent: "共 " + cards.length + " 項現貨" + (car ? "（只顯示適用 " + car + " 的）" : "") + (cards.length > 2 ? "　← 左右滑動看更多 →" : "") }),
+  box.replaceChildren(el("h3", { textContent: "共 " + cards.length + " 項現貨" + (car ? "（只顯示適用 " + car + " 的）" : "") + (cards.length > 2 && !matchMedia("(min-width:1100px)").matches ? "　← 左右滑動看更多 →" : "") }),
     el("div", { className: "sgrid" }, ...cards));      // 全部現貨排成一排，左右滑動
 }
 function stockCard(row, it) {
