@@ -227,6 +227,8 @@ select:disabled{opacity:.45;cursor:not-allowed}
 .bm ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px;color:#cfcfc8}
 .bm li::before{content:"✓";color:#06c755;font-weight:700;margin-right:6px}
 .bm .btn{width:100%;padding:14px;font-size:16px}
+.bm .bmtips{font-size:12px;color:var(--mute);gap:2px;padding:0}
+.bm .bmtips li::before{content:"・";color:var(--mute);font-weight:400;margin-right:2px}
 .bm .later{background:none;border:0;color:var(--mute);font:inherit;font-size:14px;cursor:pointer;padding:4px;text-decoration:underline}
 .bm small{color:var(--mute);font-size:12px;line-height:1.5}
 .btn.danger{color:var(--danger)}
@@ -333,6 +335,7 @@ select:disabled{opacity:.45;cursor:not-allowed}
 .need[hidden]{display:none}
 .linebind{display:grid;gap:6px;margin-top:10px;padding:12px;border:1px solid var(--accent);border-radius:12px;background:rgba(177,242,0,.06)}
 .linebind p{margin:0;font-size:13px;color:#cfcfc8}
+.linebind ul{margin:0;padding-left:18px;font-size:13px;line-height:1.7;color:#cfcfc8}
 .linebind .btn{justify-content:center;text-align:center}
 .lineon{font-size:13px;color:var(--accent);margin-top:6px}
 .privacy{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.55;color:#cfcfc8;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:10px 12px;margin:0}
@@ -731,7 +734,7 @@ select:disabled{opacity:.45;cursor:not-allowed}
       <li>出貨時通知你 7-11 物流單號</li>
     </ul>
     <a class="btn lineapp lineoa" id="bmGo" href="#" target="_blank" rel="noopener noreferrer">打開 LINE 開啟通知</a>
-    <small>按下後會打開 LINE 官方帳號並帶好一句訊息，按「傳送」就完成。還沒加好友的話，請一併加入好友才收得到通知。</small>
+    <ul class="bmtips"><li>打開 LINE 後按「傳送」就完成</li><li>記得加入好友，才收得到通知</li></ul>
     <button class="later" type="button" id="bmLater">稍後再說（之後可以在「我的訂單」開啟）</button>
   </div>
 </div>
@@ -2707,7 +2710,12 @@ function bindBox(o, big) {
   const a = el("a", { className: "btn primary lineoa", href: bindUrl(o), target: "_blank", rel: "noopener noreferrer", textContent: "📲 用 LINE 接收訂單通知" });
   a.addEventListener("click", () => { o.bindAsked = true; saveOrders(); setTimeout(() => refreshStatus(true), 15000); });
   return el("div", { className: "linebind" }, a,
-    el("p", { textContent: (big ? "推薦！" : "") + "按下後會打開 LINE 並帶好一句訊息，直接按「傳送」就完成。只要綁定一次，以後用同一支手機下單都會自動通知，不用再傳。之後訂單確認（附匯款資訊）、收到款項、出貨（附物流單號）都會自動傳 LINE 通知你，匯款後也可以直接在 LINE 回覆帳號後五碼。請記得先加入好友。" }));
+    el("ul", {},
+      el("li", { textContent: "按下後打開 LINE，直接按「傳送」就完成" }),
+      el("li", { textContent: "訂單確認、收到款項、出貨都會通知你" }),
+      el("li", { textContent: "付款後可直接在 LINE 回覆後五碼" }),
+      el("li", { textContent: "綁定一次，同一支手機以後下單都會自動通知" }),
+      el("li", { textContent: "請先加入官方帳號好友" })));
 }
 function showBindModal(o) {
   $("bmOk").textContent = "🎉 訂單已送出（編號 " + o.id + "）";
