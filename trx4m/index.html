@@ -615,8 +615,10 @@ select:disabled{opacity:.45;cursor:not-allowed}
   main>header>.hero .slide{height:300px}
   main>header>.hero.sq .slide{height:auto}
   .brandhead .shop{font-size:30px;letter-spacing:.12em;margin:0 0 6px}
-  .brandhead h1{font-size:40px;padding-left:28px}
-  .brandhead .slogan{padding-left:28px}
+  .brandhead h1{font-size:40px;margin:0}
+  .brandhead .shop{letter-spacing:.06em}
+  #stockGrid .sgrid{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:calc((100% - 50px) / 6);grid-template-columns:none;overflow-x:auto;overflow-y:hidden;padding:2px 2px 10px;margin:0 -2px;scroll-snap-type:x mandatory}
+  #stockGrid .sgrid .scard{flex:none;width:auto;scroll-snap-align:start}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -2304,7 +2306,7 @@ function renderStockGrid() {
   rows.forEach(row => row.cat.items.filter(it => inStock(it) && fits(it)).forEach(it => cards.push(stockCard(row, it))));
   const car = myCar ? (CARS.find(c => c[0] === myCar) || [, myCar])[1] : "";
   if (!cards.length) { box.replaceChildren(el("h3", { textContent: "目前沒有適用 " + car + " 的現貨，可以看看下面的全部零件。" })); return; }
-  box.replaceChildren(el("h3", { textContent: "共 " + cards.length + " 項現貨" + (car ? "（只顯示適用 " + car + " 的）" : "") + (cards.length > 2 && !matchMedia("(min-width:1100px)").matches ? "　← 左右滑動看更多 →" : "") }),
+  box.replaceChildren(el("h3", { textContent: "共 " + cards.length + " 項現貨" + (car ? "（只顯示適用 " + car + " 的）" : "") + (cards.length > (matchMedia("(min-width:1100px)").matches ? 12 : 2) ? "　← 左右滑動看更多 →" : "") }),
     el("div", { className: "sgrid" }, ...cards));      // 全部現貨排成一排，左右滑動
 }
 function stockCard(row, it) {
