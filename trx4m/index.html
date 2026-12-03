@@ -707,10 +707,17 @@ select:disabled{opacity:.45;cursor:not-allowed}
   .fab.top{width:44px;min-height:44px;height:44px}
   .addtoast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 }
+main>header+.mycar{margin-top:18px}                       /* 我的車款和上面的訂購步驟拉開一點 */
 /* 會員中心 */
+.mbline{display:flex;align-items:center;justify-content:center;gap:8px;background:#06c755!important;border-color:#06c755!important;color:#fff!important;font-weight:800;min-height:50px;font-size:16px;text-decoration:none}
+.mbline .li svg{width:24px;height:24px;display:block}
+.mbtip{margin:0;font-size:12.5px;color:var(--mute);line-height:1.6}
+.mbtip b{color:var(--ink)}.mbtip .mbcode{color:var(--accent);letter-spacing:.04em}
+.mbalt summary{cursor:pointer;color:var(--mute);font-size:13.5px;padding:4px 0 10px}
+.mbalt[open] summary{color:var(--ink)}
 .fab.ig{display:none}
 .mbody{display:grid;gap:14px;align-content:start;padding:14px 16px 28px}
-.mbody a.btn{color:var(--ink);text-decoration:none;justify-content:center}
+.mbody a.btn{color:var(--ink);text-decoration:none;display:flex;align-items:center;justify-content:center}
 .mbody .refcard{margin:0}
 .mbhero{position:relative;overflow:hidden;border-radius:18px;padding:18px;background:linear-gradient(135deg,#1d2410 0%,#141412 55%,#0f0f0e 100%);border:1px solid #3a4a14}
 .mbhero::after{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;border:18px solid rgba(190,240,40,.07)}
@@ -3519,18 +3526,30 @@ function renderMember() {
       const p = phoneOf(ph.value), o = id.value.trim();
       if (!isTwMobile(p)) { msg.textContent = "請填寫下單時的手機（09 開頭 10 碼）。"; ph.focus(); return; }
       if (!/^[0-9A-Za-z\-]{6,40}$/.test(o)) { msg.textContent = "請填寫任一張訂單的編號（在下單完成畫面或 LINE 通知裡）。"; id.focus(); return; }
-      mbFetch({ phone: p, id: o }, true);
+      mbStopLine(); mbFetch({ phone: p, id: o }, true);
     };
     go.addEventListener("click", submit);
     [ph, id].forEach(x => x.addEventListener("keydown", e => { if (e.key === "Enter") submit(); }));
-    box.replaceChildren(
-      el("div", { className: "mbhero" }, el("div", { className: "mt" }, el("span", { className: "mic", textContent: "⛰️" }),
+    const form = el("details", { className: "mbalt" }, el("summary", { textContent: LINE_OA_ID ? "沒有綁定過 LINE？改用手機＋訂單編號登入" : "用手機＋訂單編號登入" }),
+      el("div", { className: "mbform" }, el("label", {}, "下單時填的手機", ph), el("label", {}, "任一張訂單編號", id), go));
+    if (!LINE_OA_ID || mbFormOpen) form.open = true;
+    const parts = [el("div", { className: "mbhero" }, el("div", { className: "mt" }, el("span", { className: "mic", textContent: "⛰️" }),
         el("div", {}, el("div", { className: "mlv", textContent: "山陵會員" }), el("div", { className: "mph", textContent: "下過一次單就自動成為會員" }))),
-        el("p", { className: "mnx", textContent: "累積消費升等級，享購物金回饋、免運門檻降低、升級禮。" })),
-      el("div", { className: "mbform" },
-        el("label", {}, "下單時填的手機", ph), el("label", {}, "任一張訂單編號", id), go, msg),
-      el("p", { className: "ohint", textContent: "會員資料用「手機＋訂單編號」確認是本人，不需要另外註冊或設定密碼。" }),
-      el("a", { className: "btn", href: "/vip/", textContent: "看會員等級與權益說明 →" }));
+        el("p", { className: "mnx", textContent: "累積消費升等級，享購物金回饋、免運門檻降低、升級禮。" }))];
+    if (LINE_OA_ID) {
+      if (!mbCode) mbCode = mbNewCode();
+      const txt = "會員登入 " + mbCode;
+      const a = el("a", { className: "btn mbline", href: "https://line.me/R/oaMessage/" + encodeURIComponent(LINE_OA_ID) + "/?" + encodeURIComponent(txt), target: "_blank", rel: "noopener noreferrer" },
+        el("span", { className: "li", innerHTML: $("fabLine").innerHTML }), mbWait ? "已開啟 LINE，等待確認…" : "用 LINE 一鍵登入");
+      a.addEventListener("click", () => mbStartLine());
+      const lb = el("div", { className: "mbform mblinebox" }, a,
+        el("p", { className: "mbtip", textContent: mbWait ? "請在 LINE 按「傳送」，傳完回到這個頁面就會自動登入。" : "會打開 LINE 並帶入一句登入訊息，按「傳送」後回到這裡就自動登入。限綁定過訂單通知的 LINE。" }),
+        el("p", { className: "mbtip" }, "LINE 沒有自動打開？在官方帳號 ", el("b", { textContent: LINE_OA_ID }), " 傳送：", el("b", { className: "mbcode", textContent: txt })));
+      if (mbWait) { const x = el("button", { className: "btn", type: "button", textContent: "取消" }); x.addEventListener("click", () => { mbStopLine(); renderMember(); }); lb.append(x); }
+      parts.push(lb);
+    }
+    parts.push(msg, form, el("p", { className: "ohint", textContent: "不需要另外註冊或設定密碼。" }), el("a", { className: "btn", href: "/vip/", textContent: "看會員等級與權益說明 →" }));
+    box.replaceChildren(...parts);
     return;
   }
   if (!mbData) { box.replaceChildren(el("p", { className: "mbmsg", textContent: mbErr || "載入會員資料中…" }), ...(mbErr ? [mbLogout()] : [])); return; }
@@ -3577,9 +3596,41 @@ function renderMember() {
   if (mbErr) out.unshift(el("p", { className: "mbmsg", textContent: mbErr }));
   box.replaceChildren(...out);
 }
+let mbCode = "", mbWait = false, mbTimer = null, mbUntil = 0, mbFormOpen = false;
+function mbNewCode() {
+  const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", b = new Uint8Array(8);
+  (window.crypto || window.msCrypto).getRandomValues(b);
+  return [...b].map(x => A[x % A.length]).join("");
+}
+function mbStartLine() {
+  mbWait = true; mbErr = ""; mbUntil = Date.now() + 5 * 60000;
+  clearInterval(mbTimer); mbTimer = setInterval(mbPoll, 2500);
+  setTimeout(renderMember, 50);
+}
+function mbStopLine() { mbWait = false; clearInterval(mbTimer); mbTimer = null; }
+let mbPolling = false;
+async function mbPoll() {
+  if (!mbWait || mbPolling || !ORDER_ENDPOINT) return;
+  if (Date.now() > mbUntil) { mbStopLine(); mbCode = ""; mbErr = "等太久了，請再按一次「用 LINE 一鍵登入」。"; renderMember(); return; }
+  mbPolling = true;
+  try {
+    const j = await api({ action: "mlogin", code: mbCode });
+    if (j && j.ok && j.state === "ok" && j.sess) {
+      mbStopLine(); mbCode = "";
+      mbSess = { phone: phoneOf(j.sess.phone), id: String(j.sess.id) }; saveMb(); mbData = j;
+      if (j.ref) { setMyRef(j.ref); renderCart(); }
+      track("login", { method: "line" }); renderMember(); $("mbBody").scrollTop = 0;
+    } else if (j && j.ok && j.state === "none") {
+      mbStopLine(); mbCode = ""; mbFormOpen = true;
+      mbErr = "這個 LINE 還沒有綁定過訂單通知，請改用下面的「手機＋訂單編號」登入。"; renderMember();
+    } else if (j && j.ok === false && j.reason === "off") { mbStopLine(); mbFormOpen = true; mbErr = "LINE 一鍵登入還在準備中，請先用手機＋訂單編號登入。"; renderMember(); }
+  } catch (e) {}
+  mbPolling = false;
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && mbWait) mbPoll(); });
 function mbLogout() {
   const b = el("button", { className: "btn", type: "button", textContent: "登出（換一支手機查詢）" });
-  b.addEventListener("click", () => { mbSess = null; mbData = null; mbErr = ""; saveMb(); renderMember(); });
+  b.addEventListener("click", () => { mbSess = null; mbData = null; mbErr = ""; mbCode = ""; mbStopLine(); saveMb(); renderMember(); });
   return b;
 }
 function openMember() {
