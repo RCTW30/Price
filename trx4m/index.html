@@ -442,7 +442,7 @@ select:disabled{opacity:.45;cursor:not-allowed}
 .paybox .jko{border-top:1px dashed var(--line);padding-top:8px}
 .paybox .jko summary{cursor:pointer;font-weight:700;color:#ff4d5e;padding:4px 0}
 .paybox .jkobody{display:grid;gap:8px;justify-items:start;margin-top:8px}
-.paybox .jkobody img{width:220px;height:auto;border-radius:10px;background:#fff}
+.paybox .jkobody img{width:240px;height:auto;border-radius:10px;background:#fff;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;pointer-events:auto}
 .paybox .jkobody ol{margin:0;padding-left:20px;font-size:14px;line-height:1.7}
 .paybox input{width:120px;min-height:38px;padding:6px 10px;font-size:16px;letter-spacing:.15em;background:var(--panel);border:1px solid var(--line);border-radius:8px}
 .okline{color:var(--accent);font-size:14px;font-weight:600}
@@ -2866,10 +2866,10 @@ function renderOrders() {
         el("div", { className: "jkobody" },
           el("img", { src: "images/jkopay.png", alt: "山陵RC選物 街口支付收款碼", loading: "lazy", width: 220, height: 312 }),
           el("ol", {},
-            el("li", { textContent: "打開街口支付 App 掃描收款碼（用手機看這頁的話，先按下方「儲存收款碼」，再在街口 App 掃描相簿裡的圖片）" }),
+            el("li", { textContent: "打開街口支付 App 掃描收款碼。用手機看這頁的話：長按上面的收款碼圖片 →「儲存到照片／下載圖片」，再到街口 App 掃描相簿裡的圖片" }),
             el("li", {}, "輸入金額 ", el("b", { textContent: dueTxt }), "，付款備註填訂單編號 ", el("b", { textContent: o.id })),
             el("li", { textContent: "付款完成後，把街口的「交易序號」後五碼填在下面的回報欄（或用 LINE 回覆）" })),
-          el("div", { className: "prow" }, el("a", { className: "btn", href: "images/jkopay.png", download: "山陵RC選物-街口收款碼.png", textContent: "儲存收款碼" }))));
+          el("div", { className: "omsg", textContent: "👆 長按收款碼圖片即可存到相簿" })));
       extra.append(el("div", { className: "paybox" }, el("h4", { textContent: "付款資訊" }),
         el("div", { className: "ptxt", textContent: dt.pay }),
         el("div", {}, "應付金額 ", el("span", { className: "pdue", textContent: dueTxt })),
