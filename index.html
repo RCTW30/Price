@@ -706,6 +706,7 @@ select:disabled{opacity:.45;cursor:not-allowed}
   .fab.line svg{width:28px;height:28px}
   .fab.top{width:44px;min-height:44px;height:44px}
   .addtoast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  main{padding-bottom:240px}                               /* 頁尾留空間，不讓浮動按鈕蓋住頁尾連結 */
 }
 main>header+.mycar{margin-top:18px}                       /* 我的車款和上面的訂購步驟拉開一點 */
 /* 會員中心 */
@@ -716,7 +717,11 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
 .mbalt summary{cursor:pointer;color:var(--mute);font-size:13.5px;padding:4px 0 10px}
 .mbalt[open] summary{color:var(--ink)}
 .fab.ig{display:none}
-.mbody{display:grid;gap:14px;align-content:start;padding:14px 16px 28px}
+.mbody{display:block;padding:14px 16px 28px}
+.mbody>*{margin:0}.mbody>*+*{margin-top:14px}            /* 不用 grid：iPhone 上會把會員卡片壓扁 */
+.mbhero{flex:none}
+.refcard a,.mbody .refcard a{color:var(--accent)}
+.footbtns a.btn{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .mbody a.btn{color:var(--ink);text-decoration:none;display:flex;align-items:center;justify-content:center}
 .mbody .refcard{margin:0}
 .mbhero{position:relative;overflow:hidden;border-radius:18px;padding:18px;background:linear-gradient(135deg,#1d2410 0%,#141412 55%,#0f0f0e 100%);border:1px solid #3a4a14}
