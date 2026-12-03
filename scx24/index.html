@@ -545,8 +545,7 @@ select:disabled{opacity:.45;cursor:not-allowed}
   .plist>.pi:nth-child(2){border-top:0}
   .plist>.pi:nth-child(odd){border-right:1px solid var(--line)}
   .pi .pn{font-size:15px}
-  .bundles{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));overflow:visible;margin:0;padding:0}
-  .bundles .bcard{flex:none}
+  .bundles .bcard{flex:0 0 calc((100% - 24px) / 3)}
   .bhint{display:none!important}
   .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));overflow:visible;margin:0;padding:0}
   .hero .slide{aspect-ratio:auto;height:460px;max-height:none}
@@ -570,6 +569,55 @@ select:disabled{opacity:.45;cursor:not-allowed}
   .sidecats .ptabs{position:static;flex-direction:column;overflow:visible;padding:0;margin:0;gap:4px;background:none}
   .sidecats .ptab{text-align:left;white-space:normal;border-radius:10px;width:100%;padding:8px 12px}
 }
+/* ---------- 手機版：浮動按鈕、分類面板、自動收起頂部、商品詳細改成底部彈出 ---------- */
+.fabs{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:29;display:flex;flex-direction:column;align-items:flex-start;gap:10px;transition:bottom .2s}
+.fab{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(24,24,22,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);border-radius:999px;min-height:46px;padding:0 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.fab.cat{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.fab.top{width:46px;padding:0;justify-content:center;font-size:18px}
+.fab[hidden]{display:none}
+.sheet{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet .sc{width:100%;max-width:560px;max-height:82vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom,0px));animation:sheetUp .22s ease-out}
+.grip{width:42px;height:5px;border-radius:3px;background:#555;margin:0 auto 12px}
+.sheet h3{margin:0 0 10px;font-size:17px}
+.sheet .sct{font-size:12px;letter-spacing:2px;color:var(--mute);font-weight:700;margin:14px 0 8px}
+.sheet .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sheet .cgrid button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px;font:inherit;font-size:14px;cursor:pointer;min-height:48px}
+.sheet .cgrid button.on{border-color:var(--accent);color:var(--accent)}
+.sheet .cgrid button small{color:var(--mute);font-size:12px;flex:none}
+.sheet .crow{display:flex;flex-wrap:wrap;gap:8px}
+.sheet .crow button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.sheet .crow button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:800}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (max-width:699px){
+  .searchwrap{transition:transform .22s ease}
+  body.hidebar .searchwrap{transform:translateY(calc(-100% - 2px))}
+  .ptabs{position:static}
+  #pd{align-items:flex-end;padding:0}
+  #pd .pdcard{width:100%;max-width:none;max-height:90vh;border-radius:20px 20px 0 0;border-bottom:0;animation:sheetUp .22s ease-out}
+  #pd .pdcard::before{content:"";display:block;width:42px;height:5px;border-radius:3px;background:#555;margin:-8px auto 0}
+}
+@media (min-width:700px){.fab.cat{display:none}.fabs{left:auto;right:20px;align-items:flex-end}}
+/* 電腦版第二版：站點切換、我的車款移到左側欄；實車輪播放進頁首右邊；熱門推薦一排左右捲 */
+.sideblk{display:none}
+@media (min-width:1100px){
+  .sideblk{display:block;margin:0 0 16px}
+  #sideSites:has(.sitenav[hidden]){display:none}
+  #sideCar{margin:16px 0 0;border-top:1px solid var(--line);padding-top:14px}
+  .sideblk .sitenav{display:flex;flex-direction:column;overflow:visible;margin:0;gap:6px}
+  .sideblk .sitenav a{border-radius:10px;padding:8px 12px}
+  .sideblk .mycar{flex-wrap:wrap;overflow:visible;margin:0;padding:0;gap:6px}
+  .sideblk .mycar .ml{display:none}
+  main>header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:32px;align-items:center}
+  main>header>*{grid-column:1/-1}
+  main>header>.brandhead{grid-column:1;grid-row:1;margin:0}
+  main>header>.hero{grid-column:2;grid-row:1;margin:0}
+  main>header>.hero .slide{height:300px}
+  main>header>.hero.sq .slide{height:auto}
+  .brandhead .shop{font-size:30px;letter-spacing:.12em;margin:0 0 6px}
+  .brandhead h1{font-size:40px;padding-left:28px}
+  .brandhead .slogan{padding-left:28px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -588,12 +636,14 @@ select:disabled{opacity:.45;cursor:not-allowed}
   </header>
 
   <div class="searchwrap">
+    <div class="sideblk" id="sideSites"><p class="sidettl">網站</p></div>
     <div class="search" id="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
       <input id="q" type="search" placeholder="搜尋品名或型號" autocomplete="off" enterkeyhint="search" aria-label="搜尋零件" aria-controls="results">
       <button class="clear" id="qClear" type="button" aria-label="清除搜尋" hidden>×</button>
       <div class="results" id="results" role="listbox" hidden></div>
     </div>
+    <div class="sideblk" id="sideCar"><p class="sidettl">我的車款</p></div>
     <nav class="catnav" id="catnav" aria-label="分類導覽"></nav>
     <div class="sidecats" id="sideCats"><p class="sidettl">零件分類</p></div>
   </div>
@@ -647,6 +697,11 @@ select:disabled{opacity:.45;cursor:not-allowed}
     <nav class="footlinks" aria-label="網站導覽"><a href="p/">全部零件目錄</a><a href="/guide/">改裝攻略</a><a href="/kit/">自組KIT選配表</a><a href="/vip/">會員權益</a></nav>
 </main>
 
+<div class="fabs" id="fabs">
+  <button class="fab top" id="fabTop" type="button" aria-label="回到頂端" hidden>↑</button>
+  <button class="fab cat" id="fabCat" type="button" aria-haspopup="dialog">☰ 分類</button>
+</div>
+<div class="sheet" id="catSheet" role="dialog" aria-modal="true" aria-label="零件分類" hidden><div class="sc" id="catSc"></div></div>
 <div class="cartbar" id="cartbar" hidden><div class="in">
   <div class="cbl">
     <button id="ordOpen" type="button" class="btn obtn" hidden>我的訂單<span class="ndot" id="ordDot" hidden></span></button>
@@ -3619,6 +3674,61 @@ function openPd(catName, it) {
   $("pdCard").scrollTop = 0;
 }
 function closePd() { $("pd").hidden = true; if (!curD) lockScroll(false); }
+/* ---------- 手機版：浮動「分類」按鈕＋分類面板、回到頂端、往下捲自動收起頂部 ---------- */
+function openCatSheet() {
+  const sc = $("catSc"), close = () => { $("catSheet").hidden = true; if (!curD && $("pd").hidden) lockScroll(false); };
+  const go = (fn) => () => { close(); setTimeout(fn, 60); };
+  const quick = el("div", { className: "crow" });
+  [["熱門推薦", "secBundles"], ["現貨", "secStock"], ["須知與問答", "secFaq"]].forEach(([t, id]) => {
+    if ($(id) && !$(id).hidden) { const b = el("button", { type: "button", textContent: t }); b.addEventListener("click", go(() => jumpTo($(id)))); quick.append(b); }
+  });
+  const grid = el("div", { className: "cgrid" }, ...rows.map(r => {
+    const n = r.cat.items.filter(fits).length;
+    const b = el("button", { type: "button", className: r.cat.name === curCat ? "on" : "" }, el("span", { textContent: r.cat.name }), el("small", { textContent: n + " 項" }));
+    b.addEventListener("click", go(() => { selectCat(r.cat.name); jumpTo($("partsTitle")); }));
+    return b;
+  }));
+  const cars = el("div", { className: "crow" }, ...[...document.querySelectorAll("#mycar button")].map(src => {
+    const b = el("button", { type: "button", className: src.classList.contains("on") ? "on" : "", textContent: src.textContent });
+    b.addEventListener("click", () => { src.click(); openCatSheet(); });
+    return b;
+  }));
+  sc.replaceChildren(el("div", { className: "grip" }), el("h3", { textContent: "零件分類" }), grid,
+    cars.childElementCount ? el("p", { className: "sct", textContent: "我的車款（只看適用的零件）" }) : "", cars.childElementCount ? cars : "",
+    quick.childElementCount ? el("p", { className: "sct", textContent: "快速前往" }) : "", quick.childElementCount ? quick : "");
+  $("catSheet").hidden = false; lockScroll(true);
+  let y0 = null;                                                       // 往下滑關閉
+  sc.ontouchstart = e => { y0 = sc.scrollTop <= 0 ? e.touches[0].clientY : null; };
+  sc.ontouchend = e => { if (y0 != null && e.changedTouches[0].clientY - y0 > 80) close(); y0 = null; };
+  $("catSheet").onclick = e => { if (e.target === $("catSheet")) close(); };
+}
+$("fabCat").addEventListener("click", openCatSheet);
+$("fabTop").addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("catSheet").hidden) { $("catSheet").hidden = true; lockScroll(false); } });
+(() => {                                                               // 捲動時：收起／顯示頂部搜尋列、顯示回到頂端、避開購物車列
+  let lastY = scrollY, tick = false;
+  const upd = () => {
+    tick = false;
+    const y = scrollY, cb = $("cartbar"), small = !wideMQ.matches && innerWidth < 700;
+    const past = y > ($("secParts") ? Math.min(600, $("secParts").offsetTop - 200) : 600);
+    if (small && past && y > lastY + 6) document.body.classList.add("hidebar");
+    else if (y < lastY - 6 || !past) document.body.classList.remove("hidebar");
+    lastY = y;
+    $("fabTop").hidden = y < innerHeight * 1.5;
+    $("fabCat").hidden = !rows.length;
+    $("fabs").style.bottom = (cb && !cb.hidden ? cb.offsetHeight + 12 : 16) + "px";
+  };
+  addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  addEventListener("resize", upd);
+  new MutationObserver(upd).observe($("cartbar"), { attributes: true, attributeFilter: ["hidden"] });
+  setTimeout(upd, 800);
+})();
+(() => {                                                               // 商品詳細（手機底部彈出）：在頂端往下滑就關閉
+  const c = $("pdCard"); let y0 = null;
+  c.addEventListener("touchstart", e => { y0 = c.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+  c.addEventListener("touchend", e => { if (y0 != null && innerWidth < 700 && e.changedTouches[0].clientY - y0 > 90) closePd(); y0 = null; }, { passive: true });
+})();
+
 $("pd").addEventListener("click", e => { if (e.target === $("pd")) closePd(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("pd").hidden && $("lb").hidden) closePd(); });
 addEventListener("resize", () => { const t = $("ptabs"); if (t) t.style.top = stickyOffset() - 10 + "px"; });
@@ -3729,15 +3839,26 @@ function setOnlyStock() {}                                            // 舊功�
 /* ---------- 分類導覽 ---------- */
 const wideMQ = matchMedia("(min-width:1100px)");
 function stickyOffset() { return wideMQ.matches ? 16 : document.querySelector(".searchwrap").offsetHeight + 10; }
-function placeTabs() {                               // 電腦版：零件分類放到左邊側欄；手機版放回零件區上方
-  const t = $("ptabs");
-  if (wideMQ.matches) { if (t.parentNode !== $("sideCats")) $("sideCats").append(t); }
-  else if (t.parentNode !== $("secParts")) $("secParts").insertBefore(t, $("pbrands"));
+function placeTabs() {                               // 電腦版：零件分類、站點切換、我的車款放到左邊側欄，實車輪播放進頁首；手機版放回原位
+  const t = $("ptabs"), nav = $("siteNav"), car = $("mycar"), hero = $("hero"), head = document.querySelector("main>header");
+  if (wideMQ.matches) {
+    if (t.parentNode !== $("sideCats")) $("sideCats").append(t);
+    if (nav.parentNode !== $("sideSites")) $("sideSites").append(nav);
+    if (car.parentNode !== $("sideCar")) $("sideCar").append(car);
+    if (hero.parentNode !== head) head.insertBefore(hero, head.querySelector(".steps"));
+  } else {
+    if (t.parentNode !== $("secParts")) $("secParts").insertBefore(t, $("pbrands"));
+    if (nav.parentNode !== head) head.insertBefore(nav, head.firstChild);
+    const sw = document.querySelector(".searchwrap");
+    if (car.parentNode !== sw.parentNode) sw.parentNode.insertBefore(car, sw.nextSibling);
+    if (hero.parentNode === head) $("secStock").parentNode.insertBefore(hero, $("secStock"));
+  }
 }
 placeTabs();
 wideMQ.addEventListener ? wideMQ.addEventListener("change", placeTabs) : wideMQ.addListener(placeTabs);
 function jumpTo(target) {
-  const top = target.getBoundingClientRect().top + scrollY - stickyOffset();
+  const r = target.getBoundingClientRect().top, hide = !wideMQ.matches && innerWidth < 700 && r > 0;   // 手機往下跳時頂部會收起
+  const top = r + scrollY - (hide ? 10 : stickyOffset());
   scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 let navTargets = [];
