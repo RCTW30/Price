@@ -551,6 +551,10 @@ select:disabled{opacity:.45;cursor:not-allowed}
   .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));overflow:visible;margin:0;padding:0}
   .hero .slide{aspect-ratio:auto;height:460px;max-height:none}
 }
+/* 首頁輪播用 INJORA 官網的正方形實車照：手機一次一張（4:3），平板兩張、電腦三張並排 */
+.hero.sq .slide{aspect-ratio:4/3;height:auto;max-height:none}
+@media (min-width:700px){.hero.sq .slide{flex-basis:50%;aspect-ratio:1/1}}
+@media (min-width:1100px){.hero.sq .slide{flex-basis:33.3333%;aspect-ratio:1/1;height:auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -4540,6 +4544,7 @@ function renderHero(list) {
   const track = $("heroTrack"), dots = $("heroDots");
   track.replaceChildren(); dots.replaceChildren(); clearInterval(heroTimer);
   $("hero").hidden = !list.length; if (!list.length) return;
+  $("hero").classList.toggle("sq", list.every(isHttp));    // 網路上的正方形照片：改成多張並排
   list.forEach((u, i) => {
     const im = el("img", { src: u, alt: "實車照片 " + (i + 1), loading: i ? "lazy" : "eager" });
     im.addEventListener("error", () => im.closest(".slide").remove());
@@ -4552,10 +4557,12 @@ function renderHero(list) {
   if (multi && !matchMedia("(prefers-reduced-motion: reduce)").matches)
     heroTimer = setInterval(() => { if (!heroPaused && !document.hidden) heroGo(heroIdx() + 1); }, Math.max(2, HERO_SECONDS) * 1000);
 }
-const heroIdx = () => Math.round($("heroTrack").scrollLeft / Math.max(1, $("heroTrack").clientWidth));
+const heroStep = () => { const t = $("heroTrack"); return Math.max(1, (t.firstElementChild && t.firstElementChild.offsetWidth) || t.clientWidth); };
+const heroIdx = () => Math.round($("heroTrack").scrollLeft / heroStep());
 function heroGo(i) {
-  const t = $("heroTrack"), n = t.children.length; if (!n) return;
-  i = (i + n) % n; t.scrollTo({ left: i * t.clientWidth, behavior: "smooth" });
+  const t = $("heroTrack"), step = heroStep();
+  const n = Math.max(1, t.children.length - Math.round(t.clientWidth / step) + 1);   // 一次看得到幾張，就少幾個停點
+  i = (i + n) % n; t.scrollTo({ left: i * step, behavior: "smooth" });
 }
 $("heroTrack").addEventListener("scroll", () => { const i = heroIdx(); [...$("heroDots").children].forEach((d, k) => d.classList.toggle("on", k === i)); }, { passive: true });
 $("heroPrev").onclick = () => heroGo(heroIdx() - 1);

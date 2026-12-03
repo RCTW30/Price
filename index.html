@@ -551,6 +551,10 @@ select:disabled{opacity:.45;cursor:not-allowed}
   .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));overflow:visible;margin:0;padding:0}
   .hero .slide{aspect-ratio:auto;height:460px;max-height:none}
 }
+/* 首頁輪播用 INJORA 官網的正方形實車照：手機一次一張（4:3），平板兩張、電腦三張並排 */
+.hero.sq .slide{aspect-ratio:4/3;height:auto;max-height:none}
+@media (min-width:700px){.hero.sq .slide{flex-basis:50%;aspect-ratio:1/1}}
+@media (min-width:1100px){.hero.sq .slide{flex-basis:33.3333%;aspect-ratio:1/1;height:auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -748,7 +752,7 @@ select:disabled{opacity:.45;cursor:not-allowed}
 <script type="application/json" id="site">{"id": "scx30", "model": "Axial SCX30", "short": "SCX30", "cars": [["Bronco", "Bronco"], ["JLU", "JLU 牧馬人"], ["K10", "K10"], ["Tacoma", "Tacoma"], ["CJ-7", "CJ-7"]], "links": [["SCX30", "./", 1], ["SCX24", "scx24/"], ["TRX-4M", "trx4m/"], ["改裝攻略", "guide/"], ["自組KIT選配表", "kit/"], ["會員權益", "vip/"]]}</script>
 <script type="application/json" id="data">
 {
- "version": "1.24",
+ "version": "1.25",
  "updated": "2026-12-03",
  "footnote": "價格依各品牌官網售價換算，若官網調價或匯率大幅變動，會在確認訂單時先告知；山陵RC選物保留最終報價權利。",
  "imageBase": "https://www.injora.com/cdn/shop/files/",
@@ -5294,11 +5298,14 @@ select:disabled{opacity:.45;cursor:not-allowed}
   }
  ],
  "hero": [
-  "images/hero/IMG_7038.JPG",
-  "images/hero/IMG_7942.JPG",
-  "images/hero/IMG_8060.JPG",
-  "images/hero/JLUSLIDER.PNG",
-  "images/hero/TACOSLIDER.JPG"
+  "https://www.injora.com/cdn/shop/files/DSC00795_14a31736-86c5-4caf-9f85-22ed167475b4.jpg?v=1787640334&width=800",
+  "https://www.injora.com/cdn/shop/files/DSC01538-1_723c7e06-1607-457d-9968-a572455aeac5.jpg?v=1787640328&width=800",
+  "https://www.injora.com/cdn/shop/files/DSC06742-1.jpg?v=1790061884&width=800",
+  "https://www.injora.com/cdn/shop/files/DSC01256_90edcd9d-1299-49ea-929e-2275b09de0ae.jpg?v=1787640329&width=800",
+  "https://www.injora.com/cdn/shop/files/DSC02877-1_0f97a96e-6116-469c-b0d2-d3360b929677.jpg?v=1787640305&width=800",
+  "https://www.injora.com/cdn/shop/files/DSC02611_38b7cd90-2eb7-4763-a610-ff4adcc8ae47.jpg?v=1787640319&width=800",
+  "https://www.injora.com/cdn/shop/files/DSC07018.jpg?v=1790062046&width=800",
+  "https://www.injora.com/cdn/shop/files/DSC02651_5c86124c-0d52-402a-908a-1a4522976a23.jpg?v=1787640319&width=800"
  ],
  "real": []
 }
@@ -6561,6 +6568,7 @@ function renderHero(list) {
   const track = $("heroTrack"), dots = $("heroDots");
   track.replaceChildren(); dots.replaceChildren(); clearInterval(heroTimer);
   $("hero").hidden = !list.length; if (!list.length) return;
+  $("hero").classList.toggle("sq", list.every(isHttp));    // 網路上的正方形照片：改成多張並排
   list.forEach((u, i) => {
     const im = el("img", { src: u, alt: "實車照片 " + (i + 1), loading: i ? "lazy" : "eager" });
     im.addEventListener("error", () => im.closest(".slide").remove());
@@ -6573,10 +6581,12 @@ function renderHero(list) {
   if (multi && !matchMedia("(prefers-reduced-motion: reduce)").matches)
     heroTimer = setInterval(() => { if (!heroPaused && !document.hidden) heroGo(heroIdx() + 1); }, Math.max(2, HERO_SECONDS) * 1000);
 }
-const heroIdx = () => Math.round($("heroTrack").scrollLeft / Math.max(1, $("heroTrack").clientWidth));
+const heroStep = () => { const t = $("heroTrack"); return Math.max(1, (t.firstElementChild && t.firstElementChild.offsetWidth) || t.clientWidth); };
+const heroIdx = () => Math.round($("heroTrack").scrollLeft / heroStep());
 function heroGo(i) {
-  const t = $("heroTrack"), n = t.children.length; if (!n) return;
-  i = (i + n) % n; t.scrollTo({ left: i * t.clientWidth, behavior: "smooth" });
+  const t = $("heroTrack"), step = heroStep();
+  const n = Math.max(1, t.children.length - Math.round(t.clientWidth / step) + 1);   // 一次看得到幾張，就少幾個停點
+  i = (i + n) % n; t.scrollTo({ left: i * step, behavior: "smooth" });
 }
 $("heroTrack").addEventListener("scroll", () => { const i = heroIdx(); [...$("heroDots").children].forEach((d, k) => d.classList.toggle("on", k === i)); }, { passive: true });
 $("heroPrev").onclick = () => heroGo(heroIdx() - 1);
