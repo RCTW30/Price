@@ -585,7 +585,7 @@ select:disabled{opacity:.45;cursor:not-allowed}
 @media (min-width:700px){.fab.cat{display:none}.fabs{left:auto;right:20px;align-items:flex-end}}
 /* 電腦版第三版（參考 citiesocial）：最上面文字跑馬燈、頂部列（Logo／搜尋／訂單／購物車）、橫向導覽、全寬輪播、LINE 浮動按鈕 */
 .annc,.dtop,.fab.line{display:none}
-@media (min-width:1100px){
+@media (min-width:700px){                                   /* 平板（iPad 直放）也用同一套頂部列＋跑馬燈 */
   .annc{display:block;background:var(--accent);color:var(--accent-ink);font-size:13px;font-weight:700;overflow:hidden;white-space:nowrap;height:34px;line-height:34px}
   .annc[hidden]{display:none}
   .annc .mq{display:inline-flex;animation:mq 45s linear infinite;padding-left:0}
@@ -624,14 +624,27 @@ select:disabled{opacity:.45;cursor:not-allowed}
   main>.searchwrap{display:none}
   main>.hero{margin:0 0 18px}
   main>header{margin:0}
-  .hero.sq .slide{flex-basis:25%}
   main>.mycar{margin:16px 0 26px;flex-wrap:wrap}
   .dsearch input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
   .cartbar{display:none}
   .fab.line{display:flex;width:56px;height:56px;padding:0;justify-content:center;border-radius:50%;background:#06c755;border-color:#06c755;color:#fff;text-decoration:none;font-size:12px;font-weight:900;letter-spacing:.02em}
   .fab.line svg{width:30px;height:30px}
+}
+@media (min-width:1100px){
+  .hero.sq .slide{flex-basis:25%}
   #stockGrid .sgrid{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:calc((100% - 50px) / 6);grid-template-columns:none;overflow-x:auto;overflow-y:hidden;padding:2px 2px 10px;margin:0 -2px;scroll-snap-type:x mandatory}
   #stockGrid .sgrid .scard{flex:none;width:auto;scroll-snap-align:start}
+}
+@media (min-width:700px) and (max-width:1099px){            /* 平板：頂部列精簡（訂單、會員只留圖示），導覽列可左右滑 */
+  .dtin{gap:16px;padding:10px 20px 6px}
+  .dlogo img{width:44px;height:44px}.dlogo b{font-size:19px}.dlogo small{display:none}
+  #dMem,#dOrd{font-size:0;gap:0;padding:8px}
+  .dnav{padding:0 20px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;gap:12px}
+  .dnav::-webkit-scrollbar{display:none}
+  .dnav>div{flex:none}
+  .dnav .sitenav,.dnav .catnav{overflow:visible}
+  main{padding-left:20px;padding-right:20px}
+  .hero.sq .slide{flex-basis:33.3333%}
 }
 /* 手機版第二版（參考 citiesocial 手機版）：精簡頂部列（☰／Logo／搜尋／購物車）、文字導覽列、露出左右的輪播、圓形快捷按鈕、底部選單列 */
 .dmenu,.dsrch,.qlinks,.tabbar{display:none}
@@ -754,7 +767,7 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
 .mbmsg{font-size:13px;color:var(--mute);margin:0}.mbmsg:empty{display:none}
 .mbacts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mbacts .btn{justify-content:center;text-align:center}
 .mbmore{width:100%}
-@media (min-width:1100px){.fab.ig{display:flex;width:56px;height:56px;padding:0;justify-content:center;border-radius:50%;border:0;color:#fff;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);text-decoration:none}.fab.ig svg{width:28px;height:28px}}
+@media (min-width:700px){.fab.ig{display:flex;width:56px;height:56px;padding:0;justify-content:center;border-radius:50%;border:0;color:#fff;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);text-decoration:none}.fab.ig svg{width:28px;height:28px}}
 @media (max-width:699px){.fab.ig{display:flex;width:50px;height:50px;padding:0;justify-content:center;border-radius:50%;border:0;color:#fff;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);text-decoration:none}.fab.ig svg{width:26px;height:26px}#dMem{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.annc .mq{animation:none!important}}
 </style>
@@ -6055,10 +6068,10 @@ function setOnlyStock() {}                                            // 舊功�
 
 /* ---------- 分類導覽 ---------- */
 const wideMQ = matchMedia("(min-width:1100px)"), phoneMQ = matchMedia("(max-width:699px)");
-function stickyOffset() { return (wideMQ.matches || phoneMQ.matches) ? $("dtop").offsetHeight + 10 : document.querySelector(".searchwrap").offsetHeight + 10; }
+function stickyOffset() { return $("dtop").offsetHeight + 10; }
 function placeTabs() {                               // 電腦版、手機版：搜尋、站點切換放進頂部列，輪播放在最上面；平板維持原本排法
   const nav = $("siteNav"), car = $("mycar"), hero = $("hero"), head = document.querySelector("main>header"), sw = document.querySelector(".searchwrap"), srch = $("search"), cn = $("catnav");
-  const wide = wideMQ.matches, phone = phoneMQ.matches;
+  const phone = phoneMQ.matches, wide = !phone;                       // 平板和電腦用同一套頂部列
   if (wide || phone) {
     if (srch.parentNode !== $("dSearch")) $("dSearch").append(srch);
     if (nav.parentNode !== $("dNavL")) $("dNavL").append(nav);
