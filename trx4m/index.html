@@ -443,6 +443,12 @@ select:disabled{opacity:.45;cursor:not-allowed}
 .paybox .pdue{font-family:var(--disp);font-weight:800;font-size:22px;color:var(--accent)}
 .paybox .prow,.ord .prow{display:flex;gap:8px;flex-wrap:wrap}
 .paybox .jko{border-top:1px dashed var(--line);padding-top:8px}
+.paybox .jkoon{display:grid;gap:6px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.jkobtn{background:#e6002d!important;border-color:#e6002d!important;color:#fff!important;font-weight:800;min-height:48px;font-size:16px;justify-content:center;text-decoration:none;display:flex;align-items:center;gap:6px}
+.jkobtn b{font-weight:900;letter-spacing:.04em}
+.jkoqr{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.jkoqr img{width:200px;height:200px;background:#fff;border-radius:12px;padding:6px}
+.jkoqr b{display:block;margin-bottom:4px}.jkoqr a{color:var(--accent);font-size:13.5px}
+
 .paybox .jko summary{cursor:pointer;font-weight:700;color:#ff4d5e;padding:4px 0}
 .paybox .jkobody{display:grid;gap:8px;justify-items:start;margin-top:8px}
 .paybox .jkobody img{width:240px;height:auto;border-radius:10px;background:#fff;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;pointer-events:auto}
@@ -3223,7 +3229,7 @@ function renderOrders() {
       acts.append(b);
     }
     const extra = el("div", { className: "extra" }), dt = o.detail || {};
-    if (dt.pay && o.status !== "已取消") {                               // 店家確認後才會收到匯款資訊
+    if (dt.pay && o.status !== "已取消" && !dt.paid) {                  // 店家確認後才會收到匯款資訊（付款完成就不再顯示）
       const inp = el("input", { inputMode: "numeric", maxLength: 5, placeholder: "後五碼", value: dt.last5 || "" });
       inp.setAttribute("aria-label", "匯款帳號後五碼");
       const pmsg = el("div", { className: "omsg", textContent: dt.last5 ? "已回報後五碼 " + dt.last5 + "，等待店家對帳確認。" : "" });
@@ -3242,7 +3248,16 @@ function renderOrders() {
             el("li", {}, "輸入金額 ", el("b", { textContent: dueTxt }), "，付款備註填訂單編號 ", el("b", { textContent: o.id })),
             el("li", { textContent: "付款完成後，把街口的「交易序號」後五碼填在下面的回報欄（或用 LINE 回覆）" })),
           el("div", { className: "omsg", textContent: "👆 長按收款碼圖片即可存到相簿" })));
+      const jkoOn = dt.jko && !dt.paid && o.token;                       // 街口線上付款（店家開通後才會出現）
+      const jkoArea = jkoOn ? el("div", { className: "jkoon" }) : null;
+      if (jkoOn) {
+        const b = el("button", { className: "btn jkobtn", type: "button" }, el("b", { textContent: "街口支付" }), " 線上付款 " + dueTxt);
+        b.addEventListener("click", () => jkoStart(o, b, jkoArea));
+        jkoArea.append(b, el("div", { className: "omsg", textContent: "按下後直接開啟街口 App 付款（電腦會顯示 QR Code），付款完成自動確認，不用回報後五碼。" }));
+      }
+      if (jkoOn && jko) jko.querySelector("summary").textContent = "沒辦法線上付款？改用掃描收款碼";
       extra.append(el("div", { className: "paybox" }, el("h4", { textContent: "付款資訊" }),
+        ...(jkoArea ? [jkoArea, el("div", { className: "omsg", textContent: "或用銀行轉帳：" })] : []),
         el("div", { className: "ptxt", textContent: dt.pay }),
         el("div", {}, "應付金額 ", el("span", { className: "pdue", textContent: dueTxt })),
         el("div", { className: "prow" }, cp),
@@ -3287,7 +3302,7 @@ async function refreshStatus(force) {
     myOrders.forEach(o => {
       if (j.statuses && j.statuses[o.id]) o.status = String(j.statuses[o.id]).slice(0, 20);
       const dt = j.details && j.details[o.id];
-      if (dt) o.detail = { line: !!dt.line, pickup: !!dt.pickup, paid: !!dt.paid, last5: String(dt.last5 || "").slice(0, 5), tracking: String(dt.tracking || "").slice(0, 40), due: +dt.due || 0, pay: String(dt.pay || "").slice(0, 300) };
+      if (dt) o.detail = { jko: !!dt.jko, line: !!dt.line, pickup: !!dt.pickup, paid: !!dt.paid, last5: String(dt.last5 || "").slice(0, 5), tracking: String(dt.tracking || "").slice(0, 40), due: +dt.due || 0, pay: String(dt.pay || "").slice(0, 300) };
     });
     if (j.ref) setMyRef(j.ref);
     saveOrders(); renderOrders(); fetchBindCodes();
@@ -3502,6 +3517,68 @@ $("tbHome").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
 $("tbStock").onclick = () => { if (!$("secStock").hidden) jumpTo($("secStock")); else jumpTo($("secParts")); };
 $("dSrch").onclick = () => { const on = document.body.classList.toggle("srchopen"); if (on) setTimeout(() => $("q").focus(), 30); else $("q").blur(); };
 $("ordClose").onclick = () => closeD();
+/* ---------- 街口支付線上付款 ---------- */
+const isPhoneUA = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+let jkoTimer = null;
+async function jkoStart(o, btn, box) {
+  const old = btn.innerHTML; btn.disabled = true; btn.textContent = "連線街口支付中…";
+  const fail = t => { btn.disabled = false; btn.innerHTML = old; const m = box.querySelector(".jkomsg") || box.appendChild(el("div", { className: "omsg jkomsg" })); m.textContent = t; };
+  try {
+    const j = await api({ action: "jkopay", id: o.id, token: o.token, back: location.origin + location.pathname });
+    if (j && j.ok && j.url) {
+      track("begin_checkout", { payment_type: "jkopay", value: +j.due || 0, currency: "TWD" });
+      if (isPhoneUA) {
+        const a = el("a", { className: "btn jkobtn", href: j.url, textContent: "沒有自動開啟？點這裡前往街口支付" });
+        box.replaceChildren(el("div", { className: "omsg", textContent: "正在開啟街口支付 App…付款完成後回到這個頁面，會自動確認。" }), a);
+        jkoPoll(o, box);
+        location.href = j.url;
+      } else {
+        box.replaceChildren(el("div", { className: "jkoqr" },
+          el("img", { src: j.qr, alt: "街口支付 QR Code", width: 220, height: 220 }),
+          el("div", {}, el("b", { textContent: "用手機打開街口支付 App 掃描付款" }),
+            el("div", { className: "omsg", textContent: "QR Code 20 分鐘內有效；付款完成後這裡會自動顯示，不用回報後五碼。" }),
+            el("a", { href: j.url, target: "_blank", rel: "noopener", textContent: "QR Code 沒顯示？開啟街口付款頁" }))));
+        jkoPoll(o, box);
+      }
+      return;
+    }
+    if (j && j.reason === "paid") { box.replaceChildren(el("div", { className: "okline", textContent: "✅ 這張訂單已經付款完成" })); refreshStatus(true); return; }
+    fail(j && j.reason === "state" ? "訂單目前不能付款（" + (j.status || "") + "），請重新整理或用 LINE 詢問。" : j && j.reason === "busy" ? "操作太頻繁，請稍後再試。"
+      : j && j.reason === "off" ? "街口線上付款暫停中，請改用下方的收款碼或銀行轉帳。" : "暫時無法建立街口付款，請稍後再試，或改用下方的收款碼／銀行轉帳。");
+  } catch (e) { fail("無法連線，請稍後再試。"); }
+}
+function jkoPoll(o, box) {                                         // 每 4 秒問一次是否付款成功（最多 20 分鐘）
+  clearInterval(jkoTimer);
+  const until = Date.now() + 20 * 60000;
+  const tick = async () => {
+    if (Date.now() > until) { clearInterval(jkoTimer); return; }
+    if (document.hidden) return;
+    try {
+      const j = await api({ action: "jkocheck", id: o.id, token: o.token });
+      if (j && j.ok && j.paid) {
+        clearInterval(jkoTimer);
+        box.replaceChildren(el("div", { className: "okline", textContent: "✅ 街口付款成功！我們會盡快備貨出貨。" }));
+        track("purchase_paid", { payment_type: "jkopay", transaction_id: o.id });
+        refreshStatus(true);
+      }
+    } catch (e) {}
+  };
+  jkoTimer = setInterval(tick, 4000);
+}
+setTimeout(async function jkoReturn() {                                      // 從街口付完回來：網址有 ?jko=訂單編號
+  const id = new URLSearchParams(location.search).get("jko");
+  if (!id) return;
+  history.replaceState(null, "", location.pathname + location.hash);
+  const o = myOrders.find(x => x.id === id && x.token);
+  openOrders();
+  if (!o) return;
+  for (let i = 0; i < 6; i++) {                                    // 街口通知可能晚幾秒，最多等約 20 秒
+    try { const j = await api({ action: "jkocheck", id: o.id, token: o.token }); if (j && j.ok && j.paid) { refreshStatus(true); return; } } catch (e) {}
+    await new Promise(r => setTimeout(r, 3500));
+  }
+  refreshStatus(true);
+}, 300);
+
 /* ---------- 會員中心：手機＋任一張訂單編號登入，看等級、累積消費、購物金、歷史訂單 ---------- */
 const MB_KEY = "slrc_member_v1";
 let mbSess = (() => { try { const o = JSON.parse(localStorage.getItem(MB_KEY) || "null"); return o && isTwMobile(o.phone) && o.id ? o : null; } catch (e) { return null; } })();
