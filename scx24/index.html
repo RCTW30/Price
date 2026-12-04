@@ -760,6 +760,7 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
 .mbord .r3{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .mbord .amt{font-family:var(--disp);font-size:19px;color:var(--accent)}
 .mbord .btn{min-height:34px;padding:0 12px;font-size:13px}
+.mbord .rbtns{display:flex;gap:6px}
 .mbord.cx{opacity:.55}
 .mbform{display:grid;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
 .mbform label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
@@ -5016,6 +5017,22 @@ function mbItemName(it) {
   for (const r of rows) { const y = r.cat.items.find(y => brandOf(y) === it.brand && y.label === it.label); if (y) return nameOf(y); }
   return it.label;
 }
+function mbFind(it) {                                                 // 歷史訂單的品項 → 這個網站目前的商品
+  for (const r of rows) { const y = r.cat.items.find(y => brandOf(y) === (it.brand || NO_BRAND) && y.label === it.label); if (y) return { cat: r.cat.name, it: y }; }
+  return null;
+}
+function mbReorder(o, btn) {                                          // 再買一次：同樣的品項和數量放回購物車
+  const got = (o.items || []).map(x => ({ hit: mbFind(x), qty: clampQ(x.qty || 1) })).filter(x => x.hit);
+  const miss = (o.items || []).length - got.length;
+  if (!got.length) { btn.textContent = "這張的商品不在這個網站"; btn.disabled = true; return; }
+  got.forEach(({ hit, qty }) => {
+    const c = cart.find(c => c.cat === hit.cat && c.brand === brandOf(hit.it) && c.label === hit.it.label);
+    if (c) c.qty = Math.min(MAXQ, c.qty + qty); else cart.push({ cat: hit.cat, brand: brandOf(hit.it), label: hit.it.label, qty });
+  });
+  saveCart(); renderCart(); track("reorder", { items: got.map(g => gaItem(g.hit.it, g.qty)) });
+  openCart();
+  if (miss) { const m = $("cartMsg"); if (m) m.textContent = "已加入 " + got.length + " 項；另外 " + miss + " 項已下架或在其他車款網站，沒有加入。"; }
+}
 async function mbFetch(sess, fromForm) {
   if (!ORDER_ENDPOINT) { mbErr = "目前無法連線會員系統，請用 LINE 詢問。"; renderMember(); return; }
   mbBusy = true; mbErr = ""; renderMember();
@@ -5106,7 +5123,7 @@ function renderMember() {
     return el("article", { className: "mbord" + (o.status === "已取消" ? " cx" : "") },
       el("div", { className: "r1" }, el("span", {}, el("b", { textContent: ymd(o.at) }), " ", el("span", { className: "oid", textContent: o.id })), el("span", { className: "st " + stClass(o.status), textContent: o.status })),
       its.length ? el("div", { className: "its", textContent: its.slice(0, 4).join("、") + (its.length > 4 ? " 等 " + its.length + " 項" : "") }) : "",
-      el("div", { className: "r3" }, el("span", { className: "amt", textContent: fmt(+o.due || +o.amt || 0) }), look));
+      el("div", { className: "r3" }, el("span", { className: "amt", textContent: fmt(+o.due || +o.amt || 0) }), el("span", { className: "rbtns" }, ...(o.status !== "已取消" && (o.items || []).some(mbFind) ? [(() => { const b = el("button", { className: "btn primary", type: "button", textContent: "再買一次" }); b.addEventListener("click", () => mbReorder(o, b)); return b; })()] : []), look)));
   });
   out.push(...cards.slice(0, SHOW));
   if (cards.length > SHOW) { const more = el("button", { className: "btn mbmore", type: "button", textContent: "看更多訂單（" + (cards.length - SHOW) + "）" }); more.addEventListener("click", () => more.replaceWith(...cards.slice(SHOW))); out.push(more); }
