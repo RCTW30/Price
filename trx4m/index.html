@@ -828,6 +828,9 @@ body.returning main>header+.mycar{margin-top:10px}
   .pi .pc{margin-top:0}
 }
 #secFaq,footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.line .lwarn{grid-column:1/-1;font-size:12.5px;color:#ffb347;margin-top:-2px}
+.line .lwarn[hidden]{display:none}
+.line .lmore{grid-column:1/-1;justify-self:start;background:none;border:1px dashed var(--line);color:var(--accent);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -3316,6 +3319,19 @@ document.addEventListener("click", e => { if (!$("search").contains(e.target)) $
 
 /* ---------- 購物車 ---------- */
 function setQty(c, v) { c.qty = clampQ(v); saveCart(); renderCart(); }
+// 商品有好幾種顏色時，列出中文顏色給客人參考（例如「黑 / 銀」）
+const COLOR_WORDS = ["黑", "銀", "鈦", "灰", "紅", "藍", "金", "綠", "橘", "橙", "紫", "白", "黃銅", "黃", "粉", "透明", "原色"];
+function colorOpts(it) {
+  const t = String(it.color || "");
+  if (!/[\/／、]/.test(t)) return "";
+  const m = t.match(/[（(]([^()（）]+)[)）]/), z = (m ? m[1] : t).replace(/\s+/g, " ").trim();
+  return z.length <= 40 ? z : "";
+}
+function colorCount(v) {
+  let n = 0, t = String(v || "");
+  COLOR_WORDS.forEach(w => { if (t.indexOf(w) >= 0) { n++; t = t.split(w).join(" "); } });
+  return n;
+}
 function renderCart() {
   const { count, total } = cartTotals();
   const m = shipMethod(), fee = feeFor(total, m);
@@ -3349,16 +3365,29 @@ function renderCart() {
     const inp = el("input", { type: "number", min: 1, max: MAXQ, value: c.qty }); inp.setAttribute("aria-label", "數量");
     minus.onclick = () => setQty(c, c.qty - 1); plus.onclick = () => setQty(c, c.qty + 1);
     inp.onchange = () => setQty(c, inp.value);
-    const lnote = el("input", { className: "lnote", maxLength: 100, value: c.note || "", placeholder: "這項的顏色／備註（例如：想要綠色）" });
+    const opts = it ? colorOpts(it) : "";
+    const lnote = el("input", { className: "lnote", maxLength: 100, value: c.note || "", placeholder: opts ? "要哪個顏色？（" + opts + "）" : "這項的顏色／備註（例如：想要綠色）" });
     lnote.setAttribute("aria-label", "顏色或備註");
-    lnote.addEventListener("input", () => { c.note = lnote.value; saveCart(); });
+    const warn = el("div", { className: "lwarn", hidden: true, textContent: "要兩種顏色？請按「＋ 另一個顏色」分開填，數量才不會弄錯。" });
+    const chk = () => { warn.hidden = !(opts && colorCount(lnote.value) >= 2); };
+    lnote.addEventListener("input", () => { c.note = lnote.value; saveCart(); chk(); });
+    chk();
+    let more = null;
+    if (it && opts && !c.q) {                                            // 同一個商品要不同顏色：分成兩行，各自填顏色和數量
+      more = el("button", { className: "lmore", type: "button", textContent: "＋ 另一個顏色" });
+      more.onclick = () => {
+        const i = cart.indexOf(c), nc = { cat: c.cat, brand: c.brand, label: c.label, qty: 1, note: "" };
+        cart.splice(i + 1, 0, nc); saveCart(); renderCart();
+        const ins = $("cartLines").querySelectorAll(".lnote"); if (ins[i + 1]) ins[i + 1].focus();
+      };
+    }
     const del = el("button", { className: "btn del danger", type: "button", textContent: "刪除" });
     del.onclick = () => { cart = cart.filter(x => x !== c); saveCart(); renderCart(); };
     body.append(el("div", { className: "line" },
       el("div", { className: "who" }, ...[thumb(it, "thumb", true)].filter(Boolean), el("div", {}, el("div", { className: "name", textContent: it ? nameOf(it) : c.label }),
         el("div", { className: "meta" + (it ? "" : " bad") }, ...(it ? [lineStk(it, c.qty)] : []), it ? c.brand + "｜" + c.cat + (it.stock === "缺貨" ? "｜⚠ 官網缺貨，暫停訂購，請刪除" : it.stockQty != null && c.qty > it.stockQty ? "｜現貨剩 " + it.stockQty + "，其餘為預購" : "") : "此品項已下架或改名，不列入合計，請刪除"))),
       el("div", { className: "sub2" }, it ? fmt(it.price * c.qty) : "—", it ? el("small", { textContent: "單價 " + fmt(it.price) }) : ""),
-      el("div", { className: "stepper" }, minus, inp, plus), del, lnote));
+      el("div", { className: "stepper" }, minus, inp, plus), del, lnote, ...[warn, more].filter(Boolean)));
   });
   // 出貨時間：全部現貨 → 3 天內；有預購 → 到齊後一起寄
   const ls = cartLines().filter(x => x.it), pre = ls.filter(x => !isNow(x.it, x.c.qty));
