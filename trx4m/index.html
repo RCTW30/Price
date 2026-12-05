@@ -778,6 +778,11 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
 @media (min-width:700px){.fab.ig{display:flex;width:56px;height:56px;padding:0;justify-content:center;border-radius:50%;border:0;color:#fff;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);text-decoration:none}.fab.ig svg{width:28px;height:28px}}
 @media (max-width:699px){.fab.ig{display:flex;width:50px;height:50px;padding:0;justify-content:center;border-radius:50%;border:0;color:#fff;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);text-decoration:none}.fab.ig svg{width:26px;height:26px}#dMem{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.annc .mq{animation:none!important}}
+.pdlinks{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:4px 0 6px}
+.pdlinks .plink{margin:0}
+.pshare{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--line,#333);color:var(--ink,#eee);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+.pshare::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z'/%3E%3C/svg%3E") center/contain no-repeat}
+.pshare:hover{border-color:var(--accent);color:var(--accent)}
 </style>
 </head>
 <body>
@@ -2793,6 +2798,7 @@ function openPd(catName, it) {
   const info = [["型號", it.sku], ["顏色", it.color], ["官網價", it.usd]].filter(v => v[1]);
   const link = isHttp(it.url) ? el("a", { className: "plink", href: it.url, target: "_blank", rel: "noopener noreferrer", textContent: "查看官網商品頁 ↗" }) : null;
   const pairs = pairsOf(it);
+  const share = it.slug ? pdShareBtn(it) : null;
   track("view_item", { currency: "TWD", value: it.price, items: [gaItem(it, 1, catName)] });
   $("pdCard").replaceChildren(...[x, big, stockTag(it, true) ? el("div", {}, stockTag(it, true)) : null, el("h3", { textContent: nameOf(it) }),
     it.short ? el("p", { className: "pdfull", textContent: it.label }) : null,
@@ -2802,12 +2808,29 @@ function openPd(catName, it) {
     it.note ? el("p", { className: "pddesc", textContent: it.note }) : null,
     it.feat && it.feat.length ? el("div", { className: "pdfeat" }, el("b", { textContent: "產品特點" }), el("ul", {}, ...it.feat.map(t => el("li", { textContent: t })))) : null,
     info.length ? el("dl", {}, ...info.flatMap(v => [el("dt", { textContent: v[0] }), el("dd", { textContent: v[1] })])) : null,
-    link, el("small", { textContent: "顏色或其他需求，可以在購物車裡每一項的備註欄填寫。" }), notifyBox(it),
+    link || share ? el("div", { className: "pdlinks" }, link, share) : null, el("small", { textContent: "顏色或其他需求，可以在購物車裡每一項的備註欄填寫。" }), notifyBox(it),
     pairs.length ? el("div", { className: "pdpair" }, el("b", { textContent: "搭配加購" }), ...pairs.map(p => pairRow(p.cat, p.it))) : null,
     el("div", { className: "pdbuy" }, el("div", { className: "pdtop" }, el("div", { className: "pdp", textContent: fmt(it.price) }), el("span", { className: "sold", textContent: soldTxt(it) })),
       el("div", { className: "pdrow" }, qty, add))].filter(Boolean));
   $("pd").hidden = false; lockScroll(true);
   $("pdCard").scrollTop = 0;
+}
+// 分享這個商品：手機叫出分享選單（LINE、IG…），電腦複製商品頁網址（貼到 LINE 會有商品圖預覽）
+function pdShareBtn(it) {
+  const url = new URL("p/" + it.slug + ".html", location.origin + location.pathname.replace(/[^/]*$/, "")).href;
+  const b = el("button", { className: "pshare", type: "button", textContent: "分享這個商品" });
+  b.addEventListener("click", async () => {
+    const title = nameOf(it) + "｜" + fmt(it.price) + "｜山陵RC選物";
+    if (navigator.share && matchMedia("(pointer:coarse)").matches) {
+      try { await navigator.share({ title: title, text: title, url: url }); track("share", { method: "native", content_type: "product", item_id: it.sku || it.slug }); } catch (e) {}
+      return;
+    }
+    const ok = await copyText(url);
+    b.textContent = ok ? "✓ 已複製商品連結" : url;
+    if (ok) setTimeout(() => { b.textContent = "分享這個商品"; }, 2000);
+    track("share", { method: "copy", content_type: "product", item_id: it.sku || it.slug });
+  });
+  return b;
 }
 function closePd() { $("pd").hidden = true; if (!curD) lockScroll(false); }
 /* ---------- 手機版：浮動「分類」按鈕＋分類面板、回到頂端、往下捲自動收起頂部 ---------- */
