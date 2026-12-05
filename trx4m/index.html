@@ -783,6 +783,8 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
 .pshare{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--line,#333);color:var(--ink,#eee);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
 .pshare::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z'/%3E%3C/svg%3E") center/contain no-repeat}
 .pshare:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary.oos,.btn.primary.oos:disabled{background:#3a3a3a;color:#bbb;border-color:#3a3a3a;cursor:not-allowed;opacity:1}
+.padd.oos{background:#3a3a3a;color:#ddd;font-size:13px;font-weight:700}
 </style>
 </head>
 <body>
@@ -2677,9 +2679,17 @@ function addedToast(text) {
   clearTimeout(atTimer); atTimer = setTimeout(() => { t.hidden = true; }, 2200);
 }
 $("atGo").onclick = () => { $("addToast").hidden = true; if (!$("pd").hidden) closePd(); openCart(); };
+// 官網缺貨（每天早上自動檢查官網）：暫停訂購，只能按「有現貨時通知我」；自己有現貨的照常賣
+const isOut = it => !!it && it.stock === "缺貨";
+function oosToast(text) {
+  $("atTxt").textContent = "⚠ 官網缺貨，暫停訂購：" + text;
+  const t = $("addToast"); t.hidden = true; void t.offsetWidth; t.hidden = false;
+  clearTimeout(atTimer); atTimer = setTimeout(() => { t.hidden = true; }, 2600);
+}
 function setCartQty(catName, it, q, say) {
   const hit = cartKeyOf(catName, it), was = hit ? hit.qty : 0;
   q = Math.max(0, Math.min(MAXQ, q));
+  if (q > was && isOut(it)) { oosToast(nameOf(it)); return; }
   if (q > was) track("add_to_cart", { currency: "TWD", value: it.price * (q - was), items: [gaItem(it, q - was, catName)] });
   if (hit) { if (q) hit.qty = q; else cart = cart.filter(c => c !== hit); }
   else if (q) cart.push({ cat: catName, brand: brandOf(it), label: it.label, qty: q });
@@ -2689,6 +2699,12 @@ function setCartQty(catName, it, q, say) {
 }
 function qtyCtl(catName, it) {
   const hit = cartKeyOf(catName, it);
+  if (!hit && isOut(it)) {
+    const b = el("button", { className: "padd oos", type: "button", textContent: "缺" });
+    b.setAttribute("aria-label", "官網缺貨，暫停訂購：" + nameOf(it));
+    b.addEventListener("click", e => { e.stopPropagation(); openPd(catName, it); });
+    return b;
+  }
   if (!hit) {
     const b = el("button", { className: "padd", type: "button", textContent: "＋" });
     b.setAttribute("aria-label", "加入購物車：" + nameOf(it));
@@ -2793,6 +2809,7 @@ function openPd(catName, it) {
     setCartQty(catName, it, (hit ? hit.qty : 0) + clampQ(qty.value), true);
     add.textContent = "已加入 ✓"; setTimeout(() => closePd(), 500);
   });
+  if (isOut(it)) { add.disabled = true; qty.disabled = true; add.textContent = "官網缺貨・暫停訂購"; add.classList.add("oos"); }
   const x = el("button", { className: "x", type: "button", textContent: "✕" }); x.setAttribute("aria-label", "關閉");
   x.addEventListener("click", closePd);
   const info = [["型號", it.sku], ["顏色", it.color], ["官網價", it.usd]].filter(v => v[1]);
@@ -2803,7 +2820,7 @@ function openPd(catName, it) {
   $("pdCard").replaceChildren(...[x, big, stockTag(it, true) ? el("div", {}, stockTag(it, true)) : null, el("h3", { textContent: nameOf(it) }),
     it.short ? el("p", { className: "pdfull", textContent: it.label }) : null,
     el("div", { className: "sm", textContent: brandOf(it) + "｜" + catName }), fitLine(it),
-    it.stock === "缺貨" ? el("p", { className: "fitline bad", textContent: "⚠ " + brandOf(it) + " 官網目前缺貨，補貨時間未定。可以按下方「有現貨時通知我」，或用 LINE 詢問。" }) : null,
+    it.stock === "缺貨" ? el("p", { className: "fitline bad", textContent: "⚠ " + brandOf(it) + " 官網目前缺貨，暫停訂購，補貨時間未定。可以按下方「有現貨時通知我」，一到貨就通知你。" }) : null,
     it.offOut && it.offOut.length ? el("p", { className: "fitline bad", textContent: "⚠ 官網目前缺貨的規格：" + it.offOut.join("、") + "（其他規格可正常訂購）" }) : null,
     it.note ? el("p", { className: "pddesc", textContent: it.note }) : null,
     it.feat && it.feat.length ? el("div", { className: "pdfeat" }, el("b", { textContent: "產品特點" }), el("ul", {}, ...it.feat.map(t => el("li", { textContent: t })))) : null,
@@ -3274,7 +3291,7 @@ function renderCart() {
     del.onclick = () => { cart = cart.filter(x => x !== c); saveCart(); renderCart(); };
     body.append(el("div", { className: "line" },
       el("div", { className: "who" }, ...[thumb(it, "thumb", true)].filter(Boolean), el("div", {}, el("div", { className: "name", textContent: it ? nameOf(it) : c.label }),
-        el("div", { className: "meta" + (it ? "" : " bad") }, ...(it ? [lineStk(it, c.qty)] : []), it ? c.brand + "｜" + c.cat + (it.stock === "缺貨" ? "｜官網缺貨，補貨時間未定" : it.stockQty != null && c.qty > it.stockQty ? "｜現貨剩 " + it.stockQty + "，其餘為預購" : "") : "此品項已下架或改名，不列入合計，請刪除"))),
+        el("div", { className: "meta" + (it ? "" : " bad") }, ...(it ? [lineStk(it, c.qty)] : []), it ? c.brand + "｜" + c.cat + (it.stock === "缺貨" ? "｜⚠ 官網缺貨，暫停訂購，請刪除" : it.stockQty != null && c.qty > it.stockQty ? "｜現貨剩 " + it.stockQty + "，其餘為預購" : "") : "此品項已下架或改名，不列入合計，請刪除"))),
       el("div", { className: "sub2" }, it ? fmt(it.price * c.qty) : "—", it ? el("small", { textContent: "單價 " + fmt(it.price) }) : ""),
       el("div", { className: "stepper" }, minus, inp, plus), del, lnote));
   });
@@ -3621,6 +3638,12 @@ function gcrOptIn(id, email, items) {
 async function sendOrder() {
   const msg = $("cartMsg");
   if (!cartTotals().count) return;
+  const oos = cartLines().filter(x => isOut(x.it));
+  if (oos.length) {
+    renderCart();
+    msg.textContent = "⚠️ 購物車裡有官網缺貨、暫停訂購的商品：" + oos.map(x => nameOf(x.it)).join("、") + "。請先刪除再送出；可以到商品頁按「有現貨時通知我」，到貨會通知你。";
+    return;
+  }
   if (!contactEls.name.value.trim()) { msg.textContent = "請填寫姓名。"; contactEls.name.focus(); return; }
   if (!isTwMobile(contactEls.phone.value)) { msg.textContent = "請填寫手機（09 開頭的 10 碼號碼）。"; contactEls.phone.focus(); return; }
   const idProb = lineIdProblem(contactEls.contact.value);
