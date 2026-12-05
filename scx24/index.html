@@ -731,6 +731,7 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
 /* 會員中心 */
 .mbline{display:flex;align-items:center;justify-content:center;gap:8px;background:#06c755!important;border-color:#06c755!important;color:#fff!important;font-weight:800;min-height:50px;font-size:16px;text-decoration:none}
 .mbline .li svg{width:24px;height:24px;display:block}
+.mbmsg.ok{color:var(--ink);background:rgba(6,199,85,.12);border-radius:10px;padding:10px 12px}
 .mbtip{margin:0;font-size:12.5px;color:var(--mute);line-height:1.6}
 .mbtip b{color:var(--ink)}.mbtip .mbcode{color:var(--accent);letter-spacing:.04em}
 .mbalt summary{cursor:pointer;color:var(--mute);font-size:13.5px;padding:4px 0 10px}
@@ -935,6 +936,7 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
       <h3 class="ship">2. 聯絡資料</h3>
       <label>姓名（必填）<input id="cName" maxlength="40" autocomplete="name"></label>
       <label>手機（必填）<input id="cPhone" maxlength="12" inputmode="tel" autocomplete="tel" placeholder="例如 0912345678"></label>
+      <label>Email（選填）<input id="cEmail" type="email" maxlength="80" inputmode="email" autocomplete="email" placeholder="例如 name@gmail.com"><small class="hint">只用來讓 Google 在你收到貨後寄一封購物評價邀請，送出訂單後可以選擇要不要參加。</small></label>
       <div class="contact" id="shipBox" hidden style="padding:0">
       <h3>寄件資料</h3>
       <label class="chk"><input type="checkbox" id="sSame"> 收件人姓名、手機同上</label>
@@ -1010,8 +1012,8 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
 <script type="application/json" id="site">{"id": "scx24", "model": "Axial SCX24", "short": "SCX24", "cars": [["C10", "C10"], ["JLU", "JLU 牧馬人"], ["Bronco", "Bronco"], ["BaseCamp", "Base Camp"], ["4Runner", "4Runner"], ["Gladiator", "Gladiator"], ["PowerWagon", "Power Wagon"], ["Deadbolt", "Deadbolt"], ["Betty", "B-17 Betty"], ["GX470", "GX470"]], "links": [["SCX30", "../"], ["SCX24", "./", 1], ["TRX-4M", "../trx4m/"], ["改裝攻略", "../guide/"], ["自組KIT選配表", "../kit/"], ["會員權益", "../vip/"]], "asset": "../"}</script>
 <script type="application/json" id="data">
 {
- "version": "1.7",
- "updated": "2026-12-03",
+ "version": "1.8",
+ "updated": "2026-12-05",
  "footnote": "價格依 INJORA 官網售價換算，若官網調價或匯率大幅變動，會在確認訂單時先告知；山陵RC選物保留最終報價權利。",
  "imageBase": "https://www.injora.com/cdn/shop/files/",
  "categories": [
@@ -1038,7 +1040,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "image": "https://www.injora.com/cdn/shop/files/0_6ebcc70a-fbc8-4619-8f81-f9b901b81f8d.jpg?v=1793671569&width=600",
      "url": "https://www.injora.com/products/injora-ir60-24-pickup-hard-body-for-1-24-scx24-c10-jlu-bronco-base-camp",
-     "slug": "ir60-24-1d5c8f"
+     "slug": "ir60-24-1d5c8f",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/0_6ebcc70a-fbc8-4619-8f81-f9b901b81f8d.jpg?v=1793671569&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07270_2_0f456db6-65ff-46b2-81ab-540e07af3938.jpg?v=1787640756&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/o_ea8eb284-fc01-491c-9e7d-b67bfd01d1d0.jpg?v=1787640757&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01060_1_735de3d3-47be-401c-a5f7-b3b536156c85.jpg?v=1787640757&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/4_2_ef29108f-1558-4594-ac05-c46c9d272fa9.jpg?v=1787640756&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01153_1_664ff131-1c62-472c-b36c-7f5bc5b8776d.jpg?v=1787640756&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1053,7 +1063,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      "sub": "車殼",
      "image": "https://www.injora.com/cdn/shop/files/1_dee429d1-1f99-461a-8174-141dc538d75b.jpg?v=1792055700&width=600",
      "url": "https://www.injora.com/products/injora-bug24-body-with-interior-for-1-24-scx24",
-     "slug": "bug24-2de5f2"
+     "slug": "bug24-2de5f2",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_dee429d1-1f99-461a-8174-141dc538d75b.jpg?v=1792055700&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07013.jpg?v=1787640692&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/7a96918c5a4111f5106ad2b0941050e0_7c9aebd3-3bb6-43a4-b89a-d7f84ddd7085.jpg?v=1787640692&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07977.jpg?v=1787640692&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07972.jpg?v=1787640692&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC06560.jpg?v=1787640692&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1072,7 +1090,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "image": "https://www.injora.com/cdn/shop/files/1_6cd9458e-6791-4084-8f09-dc4b398d44cc.jpg?v=1787993265&width=600",
      "url": "https://www.injora.com/products/injora-ir90-24-body-for-1-24-scx24-155mm-wheelbase-polycarbonate",
-     "slug": "ir90-24cl-b3c4b2"
+     "slug": "ir90-24cl-b3c4b2",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_6cd9458e-6791-4084-8f09-dc4b398d44cc.jpg?v=1787993265&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC02474.jpg?v=1787993212&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC02482.jpg?v=1787993305&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC02505-1.jpg?v=1787993305&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC02507.jpg?v=1787993305&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC02508.jpg?v=1787993305&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1087,7 +1113,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      "sub": "車殼",
      "image": "https://www.injora.com/cdn/shop/files/1_2ca7edc0-ed66-4d06-ba7c-9fbb1be7edab.jpg?v=1787640389&width=600",
      "url": "https://www.injora.com/products/injora-ir40-24-half-truck-hard-body-with-cage-for-1-24-scx24",
-     "slug": "ir40-24-8ad8ae"
+     "slug": "ir40-24-8ad8ae",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_2ca7edc0-ed66-4d06-ba7c-9fbb1be7edab.jpg?v=1787640389&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC06836.jpg?v=1787640389&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07527-1.jpg?v=1787640389&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07529-1.jpg?v=1787640389&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC06820.jpg?v=1787640389&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_f3392a57-6697-407e-8eb4-10a5541d1d15.jpg?v=1787640390&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1136,7 +1170,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "image": "https://www.injora.com/cdn/shop/files/DSC05359_bab97374-c5a3-484a-a86e-0e4b716884e4.jpg?v=1787640703&width=600",
      "url": "https://www.injora.com/products/injora-ir60-body-front-bumper-rear-mount-for-1-24-scx24-gladiator-power-wagon",
-     "slug": "item-7c357e"
+     "slug": "item-7c357e",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05359_bab97374-c5a3-484a-a86e-0e4b716884e4.jpg?v=1787640703&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05362_222157c7-e6cb-458e-9828-e5282dfcb198.jpg?v=1787640703&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/AXI00005T1_A22_SRXOMVN0_2a6c1d72-d40d-41ec-9980-79cd08924e64.jpg?v=1787640703&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05366_ef9f0827-9870-4c43-8dfa-bfd889c1b118.jpg?v=1787640703&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05311_60e74ef4-9770-437a-9ea1-ca3a33af1b21.jpg?v=1787640703&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05350_24276040-5a8b-4b51-aa2b-ec1a6e11bebd.jpg?v=1787640703&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1155,7 +1197,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "image": "https://www.injora.com/cdn/shop/files/H8b7b76f43007472ab6823917ee27fd86e.jpg?v=1787641193&width=600",
      "url": "https://www.injora.com/products/injora-metal-front-bumper-with-lights-for-axial-scx24-jeep-wrangler",
-     "slug": "item-c388ae"
+     "slug": "item-c388ae",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/H8b7b76f43007472ab6823917ee27fd86e.jpg?v=1787641193&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/H48ebaa34fbfb40c0a0db733293e00970o.jpg?v=1787641193&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/H10b394f6d0a94fd8a6a1f87a3ec918b8D.jpg?v=1787641193&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/H9d322789d79140e1bbc3e73e72cfa383m.jpg?v=1787641193&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/Ha5feb99b7ca8459493093a7236bd7977F.jpg?v=1787641193&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/H3523ea238dbf42c7bc6dc46971531556s.jpg?v=1787641193&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1170,7 +1220,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      "sub": "保險桿",
      "image": "https://www.injora.com/cdn/shop/files/H4dafe6fe83db461496a40992d49f321c8.jpg?v=1787641182&width=600",
      "url": "https://www.injora.com/products/4pcs-7-10mm-metal-d-ring-tow-hook-for-scx24-bumper",
-     "slug": "item-e96982"
+     "slug": "item-e96982",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/H4dafe6fe83db461496a40992d49f321c8.jpg?v=1787641182&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/Hf8f27e6708014732b440c79db529ef0eN.jpg?v=1787641183&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/Ha6c32928cb8440ceb7c23fb27b414489a.jpg?v=1787641183&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/H6551da5c84064e828cb73dbe65d7ffa7g.jpg?v=1787641183&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/Heee6a64a87bc4704844d65238ed3514fo.jpg?v=1787641183&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/Hf805be589fb4408fbe51ee35f0999e37r.jpg?v=1787641183&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1190,7 +1248,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "image": "https://www.injora.com/cdn/shop/files/S9cd0fb6ba20f4b95b4402d74d7c6603aQ.jpg?v=1787641179&width=600",
      "url": "https://www.injora.com/products/2pcs-metal-rock-sliders-side-pedal-for-1-24-rc-crawler-car-axial-scx24-upgrade-parts",
-     "slug": "item-15119c"
+     "slug": "item-15119c",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/S9cd0fb6ba20f4b95b4402d74d7c6603aQ.jpg?v=1787641179&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/INJORA-Metal-Rock-Sliders-Side-Pedal-for-RC-Crawler-Car-Axial-SCX24-Jeep-Wrangler-JLU-Deadbolt1.jpg?v=1787641179&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/S257b9ec609d34bf0b8961ff4031ac511z.jpg?v=1787641179&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/S9eb4dec40d8a43fca1a872b583e44beca.jpg?v=1787641179&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/Sb1ba9fe855154feea21ecd0a5e4241cek.jpg?v=1787641179&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/S27ce74cb02574aad8cb8ac990b14edc4o.jpg?v=1787641179&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1208,7 +1274,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "image": "https://www.injora.com/cdn/shop/files/rocksliders_3.jpg?v=1787641169&width=600",
      "url": "https://www.injora.com/products/injora-2pcs-metal-rock-sliders-side-pedal-for-axial-scx24-jeep-gladiator",
-     "slug": "item-661238"
+     "slug": "item-661238",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/rocksliders_3.jpg?v=1787641169&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/Sa9a638100993460e998186d42cbf824by.jpg?v=1787641169&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/Se1639485993d437aa084e0de05100596n.jpg?v=1787641169&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/Sab05c85c047444debfcfee167cbd4ebc2.jpg?v=1787641169&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/S37cf9b85a46b4322977ee4e58db7b286R.jpg?v=1787641169&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/S5bcf74f534124b23addfc0fd1b887987H.jpg?v=1787641169&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1226,7 +1300,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "image": "https://www.injora.com/cdn/shop/files/rocksliders_2.jpg?v=1787641168&width=600",
      "url": "https://www.injora.com/products/injora-metal-rock-sliders-side-pedal-for-axial-scx24-chevrolet-c10",
-     "slug": "item-e61428"
+     "slug": "item-e61428",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/rocksliders_2.jpg?v=1787641168&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/S9ddad7be2ebe4c369c8c0d1b5bc72a38h.jpg?v=1787641168&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/Sef463dfe84a843519ba1c1e840e1260dJ.jpg?v=1787641169&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/IMG_3594.jpg?v=1787641168&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/S68a10a14d8144ebe9c4c48b2d5f63137A.jpg?v=1787641168&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/S91cb7b0887d0455aa3874faae7a8769dp.jpg?v=1787641168&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1244,7 +1326,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "image": "https://www.injora.com/cdn/shop/files/S190d672a54cd434eb3f71a94b5994188j.jpg?v=1787641180&width=600",
      "url": "https://www.injora.com/products/injora-cnc-aluminum-spare-tire-carrier-wheel-mount-for-axial-scx24-jeep",
-     "slug": "item-fc876d"
+     "slug": "item-fc876d",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/S190d672a54cd434eb3f71a94b5994188j.jpg?v=1787641180&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/Sea35315488b74d158c08b68b14fee664S.jpg?v=1787641180&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/Sa95b154af0ed4653a1c95add241c2cfcu.jpg?v=1787641180&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/S2c52bb71e7e1429eac58bad4fee07cc4l.jpg?v=1787641180&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/Sb5a0404e34f14015988aacf424aabee1L.jpg?v=1787641180&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/S5a92b8e2bfd24ac48fee55682f5b3c443_7ad3c5ec-5665-47b1-a7c8-ccf77fc8a123.jpg?v=1787641180&width=800"
+     ]
     }
    ]
   },
@@ -1264,7 +1354,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      "sub": "車架",
      "image": "https://www.injora.com/cdn/shop/files/DSC05221.jpg?v=1789099794&width=600",
      "url": "https://www.injora.com/products/injora-titanium-lcg-chassis-kit-for-1-24-scx24-156mm-wheelbase-18-skid-angle",
-     "slug": "item-a7e721"
+     "slug": "item-a7e721",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05221.jpg?v=1789099794&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_6d846083-bf1c-4334-b5e6-d2895fa90172.jpg?v=1789099806&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_e1a676ef-df7a-4363-9fea-f84a9466da49.jpg?v=1789099806&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/3_3d4a2fe3-1f31-437a-91eb-6b9a8ef58827.jpg?v=1789099806&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/4_68eb756b-bd76-4b70-aba9-07279ad56a67.jpg?v=1789099806&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/5_112c9f39-2ae9-4fcc-bfd2-bba6fc2f230e.jpg?v=1789099806&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1279,7 +1377,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      "sub": "車架",
      "image": "https://www.injora.com/cdn/shop/files/DSC04846_cfa5d5fa-64a2-4ce5-95ca-6b0dcba42f72.jpg?v=1787987351&width=600",
      "url": "https://www.injora.com/products/injora-carbon-fiber-lcg-chassis-kit-for-1-24-scx24-132mm-wheelbase-12-skid-angle",
-     "slug": "item-f1fa23"
+     "slug": "item-f1fa23",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC04846_cfa5d5fa-64a2-4ce5-95ca-6b0dcba42f72.jpg?v=1787987351&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_2d1fa7fb-6f55-42b9-a120-34faa3ab1b69.jpg?v=1787987370&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_e385f376-9611-4842-8a73-cb0078e6214a.jpg?v=1787987370&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/3.jpg?v=1787987370&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/4.jpg?v=1787987370&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/5_91b3a0d6-9259-4910-bb39-81e4fc1b9db4.jpg?v=1787987370&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1294,7 +1400,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      "sub": "車架",
      "image": "https://www.injora.com/cdn/shop/files/DSC04915.jpg?v=1787988142&width=600",
      "url": "https://www.injora.com/products/injora-carbon-fiber-lcg-chassis-kit-for-1-24-scx24-155mm-wheelbase-12-skid-angle",
-     "slug": "item-ebf6ab"
+     "slug": "item-ebf6ab",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC04915.jpg?v=1787988142&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_b1dae546-0aab-4fd4-8dad-3c5be874853d.jpg?v=1787988152&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_09d2578f-194b-4dc4-a95a-d54fc9e92714.jpg?v=1787988152&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/3_59c8a02e-e461-4944-bc39-b5119a5c8e05.jpg?v=1787988152&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/4_ec521963-314b-4c12-8c13-1b2d39e75840.jpg?v=1787988152&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/5_b2156ee0-fe66-4350-a8c2-ee3cd83aebcd.jpg?v=1787988152&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1309,7 +1423,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      "sub": "車架",
      "image": "https://www.injora.com/cdn/shop/files/SCX24-182_7b806b80-78e2-472a-a90a-e7a51c4a27bb.jpg?v=1787640753&width=600",
      "url": "https://www.injora.com/products/injora-universal-lcg-carbon-fiber-chassis-frame-kit-for-1-24-scx24",
-     "slug": "item-de9cac"
+     "slug": "item-de9cac",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/SCX24-182_7b806b80-78e2-472a-a90a-e7a51c4a27bb.jpg?v=1787640753&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_5a49c02f-d44f-4976-8f5b-13528f11e3dc.jpg?v=1787640753&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/3_5f494586-6006-4e83-949e-ffa9cd4e452a.jpg?v=1787640753&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/4_d030e83b-daae-406e-98d7-6eceb589c70b.jpg?v=1787640754&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/5_bff831c5-9eb8-405a-b0fd-7b7405ace331.jpg?v=1787640753&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01946_a3c1e0b4-138e-4985-bbb7-e2a86b52ec22.jpg?v=1787640754&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1324,7 +1446,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      "sub": "底盤護板",
      "image": "https://www.injora.com/cdn/shop/files/brassscx24skidplate.jpg?v=1787641149&width=600",
      "url": "https://www.injora.com/products/injora-brass-skid-plate-gearbox-transmission-mount-for-axial-scx24",
-     "slug": "item-80b9d7"
+     "slug": "item-80b9d7",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/brassscx24skidplate.jpg?v=1787641149&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/S5fd7796492ae497b931d51ebf8fc6a8dq.jpg?v=1787641149&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/Scb987fb75b5842d5a7992efcc3f763097.jpg?v=1787641149&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/S310304289b4f4860bdac87bde64670022.jpg?v=1787641148&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/S570b38748dc443b19c68b5929c9d02b7J_496309e4-1fad-46c0-88b5-45c03951de05.jpg?v=1787641149&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/S39eaad7392984f3db0afa68e7f94b4238.jpg?v=1787641148&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1339,7 +1469,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      "sub": "底盤護板",
      "image": "https://www.injora.com/cdn/shop/files/0-2_1_f436690b-7d00-45d7-94cc-b24a4231f6fc.jpg?v=1787641225&width=600",
      "url": "https://www.injora.com/products/aluminum-gearbox-mount-transmission-skid-plate-for-axial-scx24",
-     "slug": "item-1bbfbb"
+     "slug": "item-1bbfbb",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/0-2_1_f436690b-7d00-45d7-94cc-b24a4231f6fc.jpg?v=1787641225&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/IMG_8073_1_498afa1f-54e9-4839-b421-f5dbde5bbb6b.jpg?v=1787641225&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/IMG_8092_1_9881effc-73b3-4d7e-a6fd-20b03d8cd3c6.jpg?v=1787641225&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/IMG_8103_1.jpg?v=1787641225&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/Grey_1.jpg?v=1787641225&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/Grey_2.jpg?v=1787641225&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1354,7 +1492,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      "sub": "底盤護板",
      "image": "https://www.injora.com/cdn/shop/files/1_1a3fcd53-d052-4d68-acbd-90ef003091e2.jpg?v=1787640782&width=600",
      "url": "https://www.injora.com/products/injora-aluminium-forward-reverse-skid-plate-for-1-24-scx24",
-     "slug": "item-a72e24"
+     "slug": "item-a72e24",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_1a3fcd53-d052-4d68-acbd-90ef003091e2.jpg?v=1787640782&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC02671_a2caf10e-4d9c-4878-99b9-08417e844d85.jpg?v=1787640782&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC02713_00f4d72f-89c0-4883-9497-910402910e5c.jpg?v=1787640782&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC02707_6d0389b0-4c37-48cd-9393-8b614f19abb6.jpg?v=1787640782&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC02718_98c9d9c2-8bbd-4e75-84ba-82af4960d100.jpg?v=1787640782&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC02720_c2db7dd0-01b7-4190-83ad-daf89dea0cc6.jpg?v=1787640782&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1369,7 +1515,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      "sub": "車殼固定",
      "image": "https://www.injora.com/cdn/shop/files/DSC01528_86ce5c7c-a99f-4d92-b24a-e4054dac3327.jpg?v=1787640867&width=600",
      "url": "https://www.injora.com/products/injora-magnetic-body-mount-invisible-body-post-set-for-stock-scx24",
-     "slug": "item-f49bc2"
+     "slug": "item-f49bc2",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01528_86ce5c7c-a99f-4d92-b24a-e4054dac3327.jpg?v=1787640867&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01543_1.jpg?v=1787640868&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01549_e70545bb-a918-44a4-ad2c-c78511f396d4.jpg?v=1787640868&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01561_1_psd.jpg?v=1787640868&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01557.jpg?v=1787640867&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01563_acc238bb-5bfe-4f63-b5d0-fb0556dd9979.jpg?v=1787640867&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1384,7 +1538,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      "sub": "車殼固定",
      "image": "https://www.injora.com/cdn/shop/files/DSC03304_ae171609-40de-473e-b40e-ce5305801829.jpg?v=1787640845&width=600",
      "url": "https://www.injora.com/products/injora-magnetic-body-mount-invisible-body-post-for-1-24-scx24-lcg-chassis",
-     "slug": "item-378694"
+     "slug": "item-378694",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC03304_ae171609-40de-473e-b40e-ce5305801829.jpg?v=1787640845&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC03307.jpg?v=1787640845&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC03308_78879023-4aa9-4e5d-81df-fdb08e084ae7.jpg?v=1787640845&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC03458_1_2817c7a8-6d8e-49e7-bb03-b8142181bfbc.jpg?v=1787640845&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC03439_ce39f59c-5801-4578-a74b-c8151d1c5f77.jpg?v=1787640845&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC03315_3e17b60a-36df-40eb-921f-4578a8d3a326.jpg?v=1787640845&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1399,7 +1561,14 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      "sub": "車殼固定",
      "image": "https://www.injora.com/cdn/shop/files/DSC06076_1_c02e3562-42ae-4e57-9fbd-4243c2e8e727.jpg?v=1787640816&width=600",
      "url": "https://www.injora.com/products/injora-2pcs-metal-side-plates-esc-receiver-tray-for-1-24-axial-scx24",
-     "slug": "item-5f19ff"
+     "slug": "item-5f19ff",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC06076_1_c02e3562-42ae-4e57-9fbd-4243c2e8e727.jpg?v=1787640816&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_252dd3ae-2d27-429c-99b3-f03a7edb8e03.jpg?v=1787640816&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05821.jpg?v=1787640816&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC06078_1.jpg?v=1787640816&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC06075_e20275e6-e9e4-4ac6-b593-a114c5c75fd7.jpg?v=1787640816&width=800"
+     ]
     }
    ]
   },
@@ -1426,7 +1595,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "image": "https://www.injora.com/cdn/shop/files/SCX24-90_1_36268775-86d1-4bde-a28f-6e9a9014ffbc.jpg?v=1787641160&width=600",
      "url": "https://www.injora.com/products/8pcs-stainless-steel-high-clearance-4-links-set-for-axial-scx24-c10-jeep-wrangler-bronco",
-     "slug": "item-6471ba"
+     "slug": "item-6471ba",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/SCX24-90_1_36268775-86d1-4bde-a28f-6e9a9014ffbc.jpg?v=1787641160&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/SCX24-90_3_694dfa77-97ec-4fc7-828b-89ae7addd09f.jpg?v=1787641159&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_3_cba9f153-eb0f-4707-9e55-87bf6d872cb8.jpg?v=1787641160&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_5_7e0c5712-af89-48bb-9b7e-315ad9d34805.jpg?v=1787641160&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_6_5b86e2f0-3633-4d3c-9319-fb8e291a2423.jpg?v=1787641160&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_4_0fb225d5-37d3-4f19-b125-d1f3acc4d5b5.jpg?v=1787641160&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1448,7 +1625,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "image": "https://www.injora.com/cdn/shop/files/DSC02132.jpg?v=1794289375&width=600",
      "url": "https://www.injora.com/products/injora-stainless-steel-double-bent-high-clearance-chassis-links-for-1-24-scx24-c10-jlu-bronco-base-camp-4runner",
-     "slug": "item-770fd2"
+     "slug": "item-770fd2",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC02132.jpg?v=1794289375&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_75102d9c-7212-4097-8648-198bb1a05127.jpg?v=1794289398&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_ca5b82f2-7eea-42c4-aa74-e8f9fd3861cd.jpg?v=1794289398&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/3_b35515a2-b09c-486a-b2c4-1c4781d60b0f.jpg?v=1794289398&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/4_44216ec6-2256-42ee-a12c-4ab8d3e71cad.jpg?v=1794289398&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC02375-1.jpg?v=1794289398&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -4325,7 +4510,7 @@ function renderCart() {
 }
 
 // 聯絡與寄件資料只存在客人自己的瀏覽器，方便下次不用重填
-const contactEls = { name: $("cName"), phone: $("cPhone"), contact: $("cContact"), remark: $("cRemark"), shipName: $("sName"), shipPhone: $("sPhone"), shipStore: $("sStore") };
+const contactEls = { name: $("cName"), phone: $("cPhone"), email: $("cEmail"), contact: $("cContact"), remark: $("cRemark"), shipName: $("sName"), shipPhone: $("sPhone"), shipStore: $("sStore") };
 const shipRadios = [...document.querySelectorAll('input[name="shipm"]')];
 const shipMethod = () => (shipRadios.find(r => r.checked) || {}).value || "";
 function feeFor(total, m) {                                            // 運費：面交 0；7-11 依設定，滿額免運；沒設定回傳 null（另計）
@@ -4627,6 +4812,25 @@ window.tsReady = function () {
 };
 function tsReset() { tsToken = ""; try { if (window.turnstile && tsId != null) window.turnstile.reset(tsId); } catch (e) {} }
 
+/* ---------- Google 顧客評論：下單成功後跳出「要不要參加購物評價」（客人有填 Email 才會出現） ---------- */
+const GCR_MERCHANT_ID = 5923991415;
+function gcrOptIn(id, email, items) {
+  email = String(email || "").trim();
+  if (!GCR_MERCHANT_ID || !id || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return;
+  const allStock = (items || []).every(x => { const it = findItem({ cat: x.category, brand: x.brand, label: x.label }); return it && inStock(it); });
+  const d = new Date(Date.now() + (allStock ? 7 : 30) * 86400000);           // 現貨約一週內到、預購抓一個月
+  const due = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const go = () => window.gapi.load("surveyoptin", () => {
+    try { window.gapi.surveyoptin.render({ merchant_id: GCR_MERCHANT_ID, order_id: String(id), email: email, delivery_country: "TW", estimated_delivery_date: due, opt_in_style: "CENTER_DIALOG" }); } catch (e) {}
+  });
+  if (window.gapi && window.gapi.load) { go(); return; }
+  window.___gcfg = { lang: "zh_TW" };
+  window.gcrReady = go;
+  const s = document.createElement("script");
+  s.src = "https://apis.google.com/js/platform.js?onload=gcrReady"; s.async = true; s.defer = true;
+  document.head.append(s);
+}
+
 async function sendOrder() {
   const msg = $("cartMsg");
   if (!cartTotals().count) return;
@@ -4670,6 +4874,7 @@ async function sendOrder() {
     { const pl = orderPayload(), f = feeFor(pl.total, pl.shipMethod);
       track("purchase", { transaction_id: j.id || "", currency: "TWD", value: pl.total, shipping: f || 0,
         items: pl.items.map(x => ({ item_id: x.sku || x.label, item_name: x.label, item_brand: x.brand, item_category: x.category, price: x.unitPrice, quantity: x.qty })) }); }
+    gcrOptIn(j.id, contactEls.email.value, orderPayload().items);
     cart = []; saveCart(); contactEls.remark.value = ""; saveContact();
     coupon = null; saveCoupon(); $("cpCode").value = ""; $("cpBox").open = false;
     const refNote = j.refOff ? "推薦碼折抵 " + fmt(j.refOff) : refCode && j.refFail ? ({ notnew: "推薦碼只限第一次下單使用，這張訂單沒有折抵", self: "不能使用自己的推薦碼", min: "商品未滿 " + fmt(REF_MIN) + "，推薦碼沒有折抵", invalid: "推薦碼無效，這張訂單沒有折抵" })[j.refFail] || "" : "";
@@ -5114,11 +5319,14 @@ async function mbFetch(sess, fromForm) {
   if (!ORDER_ENDPOINT) { mbErr = "目前無法連線會員系統，請用 LINE 詢問。"; renderMember(); return; }
   mbBusy = true; mbErr = ""; renderMember();
   try {
-    const j = await api({ action: "member", phone: sess.phone, id: sess.id });
+    const q = { action: "member", phone: sess.phone, id: sess.id };
+    if (fromForm && mbTicket) q.lt = mbTicket;
+    const j = await api(q);
     if (j && j.ok) {
       mbSess = sess; saveMb(); mbData = j;
       if (j.ref) { setMyRef(j.ref); renderCart(); }
-      track("login", { method: "phone_order" });
+      if (q.lt) { mbTicket = ""; mbLLName = ""; mbNote = j.linked ? "✅ 已綁定 LINE，下次按「用 LINE 登入」就能直接登入。" : ""; }
+      track("login", { method: q.lt ? "line_bind" : "phone_order" });
     } else {
       mbErr = j && j.reason === "busy" ? "查詢太頻繁，請稍後再試。" : j && j.reason === "off" ? "會員中心還在準備中，請稍後再試。"
         : j && j.reason === "notfound" ? "找不到這張訂單，請確認訂單編號和下單時填的手機。" : "目前無法查詢，請稍後再試。";
@@ -5143,13 +5351,29 @@ function renderMember() {
     };
     go.addEventListener("click", submit);
     [ph, id].forEach(x => x.addEventListener("keydown", e => { if (e.key === "Enter") submit(); }));
-    const form = el("details", { className: "mbalt" }, el("summary", { textContent: LINE_OA_ID ? "沒有綁定過 LINE？改用手機＋訂單編號登入" : "用手機＋訂單編號登入" }),
+    if (mbTicket) {                                                    // 第一次用 LINE 登入：綁定一次
+      go.textContent = mbBusy ? "綁定中…" : "綁定並登入";
+      const x = el("button", { className: "btn", type: "button", textContent: "取消" });
+      x.addEventListener("click", () => { mbTicket = ""; mbLLName = ""; mbErr = ""; renderMember(); });
+      box.replaceChildren(el("div", { className: "mbhero" }, el("div", { className: "mt" }, el("span", { className: "mic", textContent: "👋" }),
+          el("div", {}, el("div", { className: "mlv", textContent: (mbLLName ? mbLLName + "，" : "") + "歡迎！" }), el("div", { className: "mph", textContent: "第一次用 LINE 登入，綁定一次就好" }))),
+          el("p", { className: "mnx", textContent: "請輸入下單時填的手機＋任一張訂單編號，確認是你本人後就會跟這個 LINE 綁定，之後按「用 LINE 登入」直接進來。" })),
+        msg, el("div", { className: "mbform" }, el("label", {}, "下單時填的手機", ph), el("label", {}, "任一張訂單編號", id), go, x),
+        el("p", { className: "ohint", textContent: "還沒下過單？下第一張訂單後就能綁定。訂單編號在下單完成畫面或 LINE 通知裡。" }));
+      return;
+    }
+    const form = el("details", { className: "mbalt" }, el("summary", { textContent: LINE_OA_ID ? "不用 LINE？改用手機＋訂單編號登入" : "用手機＋訂單編號登入" }),
       el("div", { className: "mbform" }, el("label", {}, "下單時填的手機", ph), el("label", {}, "任一張訂單編號", id), go));
     if (!LINE_OA_ID || mbFormOpen) form.open = true;
     const parts = [el("div", { className: "mbhero" }, el("div", { className: "mt" }, el("span", { className: "mic", textContent: "⛰️" }),
         el("div", {}, el("div", { className: "mlv", textContent: "山陵會員" }), el("div", { className: "mph", textContent: "下過一次單就自動成為會員" }))),
         el("p", { className: "mnx", textContent: "累積消費升等級，享購物金回饋、免運門檻降低、升級禮。" }))];
-    if (LINE_OA_ID) {
+    if (LINE_OA_ID && !mbLLOff) {                                      // 用 LINE 登入（LINE Login 授權）
+      const a = el("button", { className: "btn mbline", type: "button" }, el("span", { className: "li", innerHTML: $("fabLine").innerHTML }), mbBusy ? "前往 LINE…" : "用 LINE 登入");
+      a.disabled = mbBusy;
+      a.addEventListener("click", mbLL);
+      parts.push(el("div", { className: "mbform mblinebox" }, a, el("p", { className: "mbtip", textContent: "會開啟 LINE 授權畫面，按「允許」後回到這裡自動登入。第一次使用要輸入手機＋訂單編號綁定一次。" })));
+    } else if (LINE_OA_ID) {
       if (!mbCode) mbCode = mbNewCode();
       const txt = "會員登入 " + mbCode;
       const a = el("a", { className: "btn mbline", href: "https://line.me/R/oaMessage/" + encodeURIComponent(LINE_OA_ID) + "/?" + encodeURIComponent(txt), target: "_blank", rel: "noopener noreferrer" },
@@ -5207,9 +5431,52 @@ function renderMember() {
   const ord = el("button", { className: "btn", type: "button", textContent: "付款回報／LINE 通知（我的訂單）" }); ord.addEventListener("click", openOrders);
   out.push(el("div", { className: "mbacts" }, ord, el("a", { className: "btn", href: "/vip/", textContent: "會員權益說明" })), mbLogout());
   if (mbErr) out.unshift(el("p", { className: "mbmsg", textContent: mbErr }));
+  if (mbNote) out.unshift(el("p", { className: "mbmsg ok", textContent: mbNote }));
   box.replaceChildren(...out);
 }
 let mbCode = "", mbWait = false, mbTimer = null, mbUntil = 0, mbFormOpen = false;
+let mbLLOff = false, mbTicket = "", mbLLName = "", mbNote = "";
+const LL_KEY = "slrc_ll_v1";
+async function mbLL() {                                               // 用 LINE 登入：向後台要授權網址 → 跳到 LINE
+  if (mbBusy || !ORDER_ENDPOINT) return;
+  mbBusy = true; mbErr = ""; renderMember();
+  try {
+    const j = await api({ action: "llstart", redirect: location.origin + "/" });
+    if (j && j.ok && j.url) {
+      try { sessionStorage.setItem(LL_KEY, JSON.stringify({ s: j.state, back: location.pathname, t: Date.now() })); } catch (e) {}
+      track("login_start", { method: "line" });
+      location.href = j.url; return;
+    }
+    if (j && (j.reason === "off" || j.reason === "redirect")) { mbLLOff = true; mbErr = ""; }
+    else mbErr = j && j.reason === "busy" ? "使用人數較多，請稍後再試。" : "暫時無法用 LINE 登入，請稍後再試或改用手機＋訂單編號。";
+  } catch (e) { mbErr = "無法連線，請稍後再試。"; }
+  mbBusy = false; renderMember();
+}
+setTimeout(async function mbLLReturn() {                             // LINE 授權完回來：網址有 ?code=…&state=…
+  const u = new URL(location.href), code = u.searchParams.get("code"), state = u.searchParams.get("state"), err = u.searchParams.get("error");
+  if (u.searchParams.get("mb") === "1") { u.searchParams.delete("mb"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); openMember(); return; }
+  if (!state || !(code || err)) return;
+  let saved = null; try { saved = JSON.parse(sessionStorage.getItem(LL_KEY) || "null"); sessionStorage.removeItem(LL_KEY); } catch (e) {}
+  ["code", "state", "error", "error_description", "friendship_status_changed", "liffClientId", "liffRedirectUri"].forEach(k => u.searchParams.delete(k));
+  history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+  if (!saved || saved.s !== state) return;                         // 不是從這個瀏覽器發起的登入
+  mbSess = null; mbData = null; mbNote = ""; mbTicket = "";
+  openD("mdrawer");
+  if (err) { mbErr = "已取消 LINE 登入。"; renderMember(); return; }
+  mbBusy = true; mbErr = ""; $("mbBody").replaceChildren(el("p", { className: "mbmsg", textContent: "LINE 登入中…" }));
+  let j = null;
+  try { j = await api({ action: "lldone", code: code, state: state }); } catch (e) {}
+  mbBusy = false;
+  if (j && j.ok && j.state === "ok" && j.sess) {
+    mbSess = { phone: phoneOf(j.sess.phone), id: String(j.sess.id) }; saveMb(); mbData = j;
+    if (j.ref) { setMyRef(j.ref); renderCart(); }
+    track("login", { method: "line" });
+    if (saved.back && saved.back !== location.pathname) { location.replace(saved.back + "?mb=1"); return; }   // 從車款網站登入的：回原本的網站
+  } else if (j && j.ok && j.state === "bind") { mbTicket = j.ticket || ""; mbLLName = j.name || ""; }
+  else if (j && j.reason === "off") { mbLLOff = true; mbErr = "LINE 登入還在準備中，請先用其他方式登入。"; }
+  else mbErr = j && j.reason === "expired" ? "登入逾時了，請再按一次「用 LINE 登入」。" : "LINE 登入沒有成功，請再試一次。";
+  renderMember(); $("mbBody").scrollTop = 0;
+}, 200);
 function mbNewCode() {
   const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", b = new Uint8Array(8);
   (window.crypto || window.msCrypto).getRandomValues(b);
@@ -5243,7 +5510,7 @@ async function mbPoll() {
 document.addEventListener("visibilitychange", () => { if (!document.hidden && mbWait) mbPoll(); });
 function mbLogout() {
   const b = el("button", { className: "btn", type: "button", textContent: "登出（換一支手機查詢）" });
-  b.addEventListener("click", () => { mbSess = null; mbData = null; mbErr = ""; mbCode = ""; mbStopLine(); saveMb(); renderMember(); });
+  b.addEventListener("click", () => { mbSess = null; mbData = null; mbErr = ""; mbCode = ""; mbNote = ""; mbTicket = ""; mbStopLine(); saveMb(); renderMember(); });
   return b;
 }
 function openMember() {

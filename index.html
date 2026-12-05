@@ -731,6 +731,7 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
 /* 會員中心 */
 .mbline{display:flex;align-items:center;justify-content:center;gap:8px;background:#06c755!important;border-color:#06c755!important;color:#fff!important;font-weight:800;min-height:50px;font-size:16px;text-decoration:none}
 .mbline .li svg{width:24px;height:24px;display:block}
+.mbmsg.ok{color:var(--ink);background:rgba(6,199,85,.12);border-radius:10px;padding:10px 12px}
 .mbtip{margin:0;font-size:12.5px;color:var(--mute);line-height:1.6}
 .mbtip b{color:var(--ink)}.mbtip .mbcode{color:var(--accent);letter-spacing:.04em}
 .mbalt summary{cursor:pointer;color:var(--mute);font-size:13.5px;padding:4px 0 10px}
@@ -935,6 +936,7 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
       <h3 class="ship">2. 聯絡資料</h3>
       <label>姓名（必填）<input id="cName" maxlength="40" autocomplete="name"></label>
       <label>手機（必填）<input id="cPhone" maxlength="12" inputmode="tel" autocomplete="tel" placeholder="例如 0912345678"></label>
+      <label>Email（選填）<input id="cEmail" type="email" maxlength="80" inputmode="email" autocomplete="email" placeholder="例如 name@gmail.com"><small class="hint">只用來讓 Google 在你收到貨後寄一封購物評價邀請，送出訂單後可以選擇要不要參加。</small></label>
       <div class="contact" id="shipBox" hidden style="padding:0">
       <h3>寄件資料</h3>
       <label class="chk"><input type="checkbox" id="sSame"> 收件人姓名、手機同上</label>
@@ -1010,8 +1012,8 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
 <script type="application/json" id="site">{"id": "scx30", "model": "Axial SCX30", "short": "SCX30", "cars": [["Bronco", "Bronco"], ["JLU", "JLU 牧馬人"], ["K10", "K10"], ["Tacoma", "Tacoma"], ["CJ-7", "CJ-7"]], "links": [["SCX30", "./", 1], ["SCX24", "scx24/"], ["TRX-4M", "trx4m/"], ["改裝攻略", "guide/"], ["自組KIT選配表", "kit/"], ["會員權益", "vip/"]]}</script>
 <script type="application/json" id="data">
 {
- "version": "1.30",
- "updated": "2026-12-04",
+ "version": "1.31",
+ "updated": "2026-12-05",
  "footnote": "價格依各品牌官網售價換算，若官網調價或匯率大幅變動，會在確認訂單時先告知；山陵RC選物保留最終報價權利。",
  "imageBase": "https://www.injora.com/cdn/shop/files/",
  "categories": [
@@ -1449,7 +1451,13 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "image": "https://www.meusracing.com/cdn/shop/files/IMG_8580_5ca5a1f4-65ec-4793-999a-4b81333b7222.jpg?v=1772446067",
      "url": "https://www.meusracing.com/products/scx30-front-aluminum-bumper",
-     "slug": "meus-01-ky1260-dd09cf"
+     "slug": "meus-01-ky1260-dd09cf",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/IMG_8580_5ca5a1f4-65ec-4793-999a-4b81333b7222.jpg?v=1772446067&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/IMG_8584_eae163a9-0610-499b-8100-74d65626c0c2.jpg?v=1772446067&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/IMG_8587_33eca6f1-fbc1-4373-a7af-5d51404d57c1.jpg?v=1772446067&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/IMG_8592_40a77822-80c5-4705-b799-ace5113e3c8d.jpg?v=1772446067&width=800"
+     ]
     },
     {
      "brand": "MEUS",
@@ -1473,7 +1481,14 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "image": "https://www.meusracing.com/cdn/shop/files/SCX30_Bronco_Front_Rear_Bumpers.jpg?v=1778487650",
      "url": "https://www.meusracing.com/products/scx30-bronco-front-rear-bumpers",
-     "slug": "item-88dd49"
+     "slug": "item-88dd49",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30_Bronco_Front_Rear_Bumpers.jpg?v=1778487650&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30_Bronco_Front_Rear_Bumpers_1.jpg?v=1778487661&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30_Bronco_Front_Rear_Bumpers_2.jpg?v=1778487684&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30_Bronco_Rear_Bumper.jpg?v=1778487700&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30_Bronco_Front_Bumper.jpg?v=1778487717&width=800"
+     ]
     },
     {
      "brand": "MEUS",
@@ -1497,7 +1512,14 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "image": "https://www.meusracing.com/cdn/shop/files/SCX30_Wrangler_Bumpers.jpg?v=1778487430",
      "url": "https://www.meusracing.com/products/scx30-wrangler-front-rear-bumper",
-     "slug": "item-e40b9f"
+     "slug": "item-e40b9f",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30_Wrangler_Bumpers.jpg?v=1778487430&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30_Wrangler_Front_Rear_Bumpers.jpg?v=1778487446&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30_Wrangler_Front_Rear_Bumpers_1.jpg?v=1778487462&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30_Wrangler_Front_Bumper.jpg?v=1778487480&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30_Wrangler_Rear_Bumper.jpg?v=1778487494&width=800"
+     ]
     },
     {
      "brand": "HobbyDetail",
@@ -1579,7 +1601,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
       "INJORA|INJORA Nylon Rock Sliders for 1/30 SCX30",
       "INJORA|INJORA 26mm Aluminum Oil Shocks for 1/30 Axial SCX30"
      ],
-     "slug": "scx30-40-46af09"
+     "slug": "scx30-40-46af09",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00629_e2b15747-4f22-40c9-8596-208f8e5a5fe6.jpg?v=1793434931&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/SCX30-40-19_5a96008a-fd55-4089-9396-57ba9b23f0f8.jpg?v=1793434984&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00784-1_4203c4dd-68e1-4fdb-9dd5-c15e1e985765.jpg?v=1793435031&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00804-1_9b0bd03a-5188-4b54-89e0-5f83621445b8.jpg?v=1793435031&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/6-1.jpg?v=1793435025&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/SCX30-40_ccae1faa-9c25-4777-8b70-42837cf3d075.jpg?v=1793434988&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1613,7 +1643,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
       "INJORA|INJORA 26mm Aluminum Oil Shocks for 1/30 Axial SCX30",
       "INJORA|INJORA Brass Skid Plate for 1/30 SCX30 (17.9g) (Black Brass 黑黃銅塗層)"
      ],
-     "slug": "scx30-40-19-d2b34e"
+     "slug": "scx30-40-19-d2b34e",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00629_e2b15747-4f22-40c9-8596-208f8e5a5fe6.jpg?v=1793434931&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/SCX30-40-19_5a96008a-fd55-4089-9396-57ba9b23f0f8.jpg?v=1793434984&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00784-1_4203c4dd-68e1-4fdb-9dd5-c15e1e985765.jpg?v=1793435031&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00804-1_9b0bd03a-5188-4b54-89e0-5f83621445b8.jpg?v=1793435031&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/6-1.jpg?v=1793435025&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/SCX30-40_ccae1faa-9c25-4777-8b70-42837cf3d075.jpg?v=1793434988&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1645,7 +1683,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
       "INJORA|INJORA 26mm Aluminum Oil Shocks for 1/30 Axial SCX30"
      ],
      "slug": "scx30-18-213b3f",
-     "image": "DSC01558_fd96e762-fc1d-4ee9-b5b2-bfb2bd7671f8.jpg?v=1787640325"
+     "image": "DSC01558_fd96e762-fc1d-4ee9-b5b2-bfb2bd7671f8.jpg?v=1787640325",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01558_fd96e762-fc1d-4ee9-b5b2-bfb2bd7671f8.jpg?v=1787640325&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/SCX30-18-19.jpg?v=1792378161&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC09557_16a5c48b-a29f-4e4e-b782-7f75547e2457.jpg?v=1792378199&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC09574-1_4adb1ca1-808c-4c41-b264-3dbbe2628185.jpg?v=1792378217&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01643-1.jpg?v=1787640325&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01669-1.jpg?v=1787640325&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1677,7 +1723,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
       "INJORA|INJORA Brass Skid Plate for 1/30 SCX30 (17.9g) (Black Brass 黑黃銅塗層)"
      ],
      "slug": "scx30-18-19-4e021a",
-     "image": "DSC01558_fd96e762-fc1d-4ee9-b5b2-bfb2bd7671f8.jpg?v=1787640325"
+     "image": "DSC01558_fd96e762-fc1d-4ee9-b5b2-bfb2bd7671f8.jpg?v=1787640325",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01558_fd96e762-fc1d-4ee9-b5b2-bfb2bd7671f8.jpg?v=1787640325&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/SCX30-18-19.jpg?v=1792378161&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC09557_16a5c48b-a29f-4e4e-b782-7f75547e2457.jpg?v=1792378199&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC09574-1_4adb1ca1-808c-4c41-b264-3dbbe2628185.jpg?v=1792378217&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01643-1.jpg?v=1787640325&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01669-1.jpg?v=1787640325&width=800"
+     ]
     },
     {
      "brand": "MEUS",
@@ -1696,7 +1750,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "image": "https://www.meusracing.com/cdn/shop/files/SCX30_LCG_Chassis_Titanium_Frame_1.jpg?v=1784883512",
      "url": "https://www.meusracing.com/products/scx30-lcg-chassis-tc4-titanium-frame",
-     "slug": "item-e88bab"
+     "slug": "item-e88bab",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30_LCG_Chassis_Titanium_Frame_1.jpg?v=1784883512&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30_LCG_Chassis_Titanium_Frame_Size.jpg?v=1784883523&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30_LCG_Chassis_Titanium_Frame_2.jpg?v=1784883533&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30_LCG_Chassis_Titanium_Frame_3.jpg?v=1784883541&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30_LCG_Chassis_Titanium_Frame_4.jpg?v=1784883549&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30_LCG_Chassis_Titanium_Frame_5.jpg?v=1784883557&width=800"
+     ]
     },
     {
      "brand": "HR",
@@ -1775,7 +1837,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "url": "https://www.injora.com/products/injora-black-brass-high-clearance-chassis-links-for-1-30-scx30-cj-7",
      "slug": "scx30-44bb-042db7",
-     "image": "DSC02999.jpg?v=1794897352"
+     "image": "DSC02999.jpg?v=1794897352",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC02999.jpg?v=1794897352&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_3eaa4380-7d9a-48b4-b3ce-2eaf4d23a412.jpg?v=1794897352&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_f1cdf6a1-7e34-4295-8c14-8789efda3ef8.jpg?v=1794897351&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/3_da28aa68-0d1a-45b7-bf64-0cff435123cd.jpg?v=1794897352&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC02995.jpg?v=1794897352&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC03127-1.jpg?v=1794897352&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1804,7 +1874,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
       "INJORA|INJORA Rod End Replacement Kit for INJORA SCX30 Chassis Links (Link Ball End Screw Set 含五金螺絲包)"
      ],
      "slug": "scx30-43-5c0bc8",
-     "image": "SCX30-43-29.jpg?v=1793260206"
+     "image": "SCX30-43-29.jpg?v=1793260206",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/SCX30-43-29.jpg?v=1793260206&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01690.jpg?v=1793260469&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05084_a1a9d78c-20c1-4116-b53f-3318fb452ee6.jpg?v=1793260487&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01733-1_89a32848-0332-42ed-8d2b-14d9b5572316.jpg?v=1793260468&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01758-1_80cd3f66-b036-49db-89cb-81c6695ddf06.jpg?v=1793260468&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01746-1_ed22de73-426c-42b2-99b1-aa762c4980f0.jpg?v=1793260469&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1833,7 +1911,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
       "INJORA|INJORA Rod End Replacement Kit for INJORA SCX30 Chassis Links (Link Ball End Screw Set 含五金螺絲包)"
      ],
      "slug": "scx30-43-29-074b8e",
-     "image": "SCX30-43-29.jpg?v=1793260206"
+     "image": "SCX30-43-29.jpg?v=1793260206",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/SCX30-43-29.jpg?v=1793260206&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01690.jpg?v=1793260469&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05084_a1a9d78c-20c1-4116-b53f-3318fb452ee6.jpg?v=1793260487&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01733-1_89a32848-0332-42ed-8d2b-14d9b5572316.jpg?v=1793260468&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01758-1_80cd3f66-b036-49db-89cb-81c6695ddf06.jpg?v=1793260468&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01746-1_ed22de73-426c-42b2-99b1-aa762c4980f0.jpg?v=1793260469&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1858,7 +1944,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "url": "https://www.injora.com/products/injora-black-coating-brass-high-clearance-chassis-links-for-1-30-scx30-tacoma",
      "slug": "scx30-41bb-30829d",
-     "image": "DSC01303.jpg?v=1793172665"
+     "image": "DSC01303.jpg?v=1793172665",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01303.jpg?v=1793172665&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_3e3495a7-f507-49f3-b9bb-4b24e9247f78.jpg?v=1793172675&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_792d53a9-aa95-48ec-9ae9-2cd21f3d89c5.jpg?v=1793172675&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/3_18d998cf-d0f9-4868-a0da-fe42c2721c91.jpg?v=1793172675&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01339-1.jpg?v=1793172675&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01351-1.jpg?v=1793172675&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1888,7 +1982,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
       "INJORA|INJORA Rod End Replacement Kit for INJORA SCX30 Chassis Links (Link Ball End Screw Set 含五金螺絲包)"
      ],
      "slug": "scx30-39-d472e5",
-     "image": "SCX30-39-29.jpg?v=1792742830"
+     "image": "SCX30-39-29.jpg?v=1792742830",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/SCX30-39-29.jpg?v=1792742830&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00533_7d7439d7-4fff-417d-be8a-d7edb09bc86b.jpg?v=1792742969&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05084_4513b634-ea5a-4802-9194-cbd917602b47.jpg?v=1792742998&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01153-1.jpg?v=1792742926&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01116-1.jpg?v=1792742926&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01121-1.jpg?v=1792742926&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1918,7 +2020,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
       "INJORA|INJORA Rod End Replacement Kit for INJORA SCX30 Chassis Links (Link Ball End Screw Set 含五金螺絲包)"
      ],
      "slug": "scx30-39-29-e203d5",
-     "image": "SCX30-39-29.jpg?v=1792742830"
+     "image": "SCX30-39-29.jpg?v=1792742830",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/SCX30-39-29.jpg?v=1792742830&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00533_7d7439d7-4fff-417d-be8a-d7edb09bc86b.jpg?v=1792742969&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05084_4513b634-ea5a-4802-9194-cbd917602b47.jpg?v=1792742998&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01153-1.jpg?v=1792742926&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01116-1.jpg?v=1792742926&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01121-1.jpg?v=1792742926&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1948,7 +2058,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
       "INJORA|INJORA 100Pcs Rubber O-rings for INJORA SCX30 Links"
      ],
      "slug": "scx30-02bb-26c872",
-     "image": "DSC00159_98c88aba-59df-4b2c-9eae-bc820009466b.jpg?v=1787640302"
+     "image": "DSC00159_98c88aba-59df-4b2c-9eae-bc820009466b.jpg?v=1787640302",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00159_98c88aba-59df-4b2c-9eae-bc820009466b.jpg?v=1787640302&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00151.jpg?v=1787640302&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/3_3cca03d7-7a9a-4cbc-9fff-420274b7b7e3.jpg?v=1787640302&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/5_56bb7701-bb34-44af-80a7-7d9a07b72f54.jpg?v=1787640302&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_5fca0168-f48b-4a42-b826-b6b6a3af5442.jpg?v=1787640302&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00161_1411f796-34d7-44d8-9039-cdd48b6aa96e.jpg?v=1787640302&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -1978,7 +2096,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
       "INJORA|INJORA 100Pcs Rubber O-rings for INJORA SCX30 Links"
      ],
      "slug": "scx30-02bk-b07d4a",
-     "image": "DSC07243.jpg?v=1787640382"
+     "image": "DSC07243.jpg?v=1787640382",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07243.jpg?v=1787640382&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07814.jpg?v=1787640382&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/img_v3_02st_5d627584-3bf2-4ef8-a2ab-77cf6dd8677g_8aea12f1-82ec-457e-899c-e0340db14c8b.jpg?v=1787640382&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/3_761cc6d5-948e-4177-bdc2-09d8a0cf746e.jpg?v=1787640382&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/20251212-100812-2.jpg?v=1787640382&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/20251212-100800-1.jpg?v=1787640382&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -2010,7 +2136,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
       "INJORA|INJORA Rod End Replacement Kit for INJORA SCX30 Chassis Links (Link Ball End Screw Set 含五金螺絲包)"
      ],
      "slug": "scx30-28-5c0a75",
-     "image": "SCX30-28-29_77de2a4d-8672-4688-91ee-4762ba962418.jpg?v=1787640272"
+     "image": "SCX30-28-29_77de2a4d-8672-4688-91ee-4762ba962418.jpg?v=1787640272",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/SCX30-28-29_77de2a4d-8672-4688-91ee-4762ba962418.jpg?v=1787640272&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/SCX30-28-29_b15cb09b-62b4-4986-964c-ee1f1051bc85.jpg?v=1787640272&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_44391bf4-e57d-4a1a-ae24-4560b16964c8.jpg?v=1787640272&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/3_c40d0d4a-98d5-4b0d-82f0-4b2ddfd13bc1.jpg?v=1791772610&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/5_96205635-77c2-464b-8e80-dfed5459d8e2.jpg?v=1787640272&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC03459_8e3c44db-116d-45f5-85f8-49aa5bb20ee4.jpg?v=1787640272&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -2042,7 +2176,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
       "INJORA|INJORA Rod End Replacement Kit for INJORA SCX30 Chassis Links (Link Ball End Screw Set 含五金螺絲包)"
      ],
      "slug": "scx30-28-29-775855",
-     "image": "SCX30-28-29_77de2a4d-8672-4688-91ee-4762ba962418.jpg?v=1787640272"
+     "image": "SCX30-28-29_77de2a4d-8672-4688-91ee-4762ba962418.jpg?v=1787640272",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/SCX30-28-29_77de2a4d-8672-4688-91ee-4762ba962418.jpg?v=1787640272&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/SCX30-28-29_b15cb09b-62b4-4986-964c-ee1f1051bc85.jpg?v=1787640272&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_44391bf4-e57d-4a1a-ae24-4560b16964c8.jpg?v=1787640272&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/3_c40d0d4a-98d5-4b0d-82f0-4b2ddfd13bc1.jpg?v=1791772610&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/5_96205635-77c2-464b-8e80-dfed5459d8e2.jpg?v=1787640272&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC03459_8e3c44db-116d-45f5-85f8-49aa5bb20ee4.jpg?v=1787640272&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -2073,7 +2215,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
       "INJORA|INJORA Rod End Replacement Kit for INJORA SCX30 Chassis Links (Link Ball End Screw Set 含五金螺絲包)"
      ],
      "slug": "scx30-36-282d18",
-     "image": "DSC08693_0f91f00a-c499-423a-8bbf-2a953e0cf2ba.jpg?v=1791540742"
+     "image": "DSC08693_0f91f00a-c499-423a-8bbf-2a953e0cf2ba.jpg?v=1791540742",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08693_0f91f00a-c499-423a-8bbf-2a953e0cf2ba.jpg?v=1791540742&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08690_250722df-f748-425f-b6ff-9135985eeccc.jpg?v=1791540783&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_521ae5f8-f1fc-4132-acc5-2f82e7534d96.jpg?v=1791540783&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_14775fe3-6413-4fd8-b315-0ac352d46a30.jpg?v=1791540783&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/3_93b45ab6-21a5-4e9d-be46-ad5e23b79739.jpg?v=1791540783&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08371-1.jpg?v=1791540783&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -2095,7 +2245,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "url": "https://www.injora.com/products/injora-stainless-steel-steering-links-for-1-30-axial-scx30",
      "slug": "scx30-29-20966c",
-     "image": "DSC05567.jpg?v=1789723105"
+     "image": "DSC05567.jpg?v=1789723105",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05567.jpg?v=1789723105&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05084.jpg?v=1789723118&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05631.jpg?v=1789723118&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05633.jpg?v=1789723118&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05585.jpg?v=1789723118&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05558.jpg?v=1789723118&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -2120,7 +2278,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
       "INJORA|INJORA 100Pcs Rubber O-rings for INJORA SCX30 Links"
      ],
      "slug": "scx30-05bk-c74ee6",
-     "image": "DSC08115_a98f9ac8-d2f7-4ab7-8946-abace68a2655.jpg?v=1787640371"
+     "image": "DSC08115_a98f9ac8-d2f7-4ab7-8946-abace68a2655.jpg?v=1787640371",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08115_a98f9ac8-d2f7-4ab7-8946-abace68a2655.jpg?v=1787640371&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08106_62f0074d-e265-418c-911d-a5fc11f99590.jpg?v=1787640371&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08270_e0077e56-3b46-42ee-8302-977cc5ea7aa7.jpg?v=1787640371&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08261_0c8e5256-9591-4031-801a-8ebcf2d782cd.jpg?v=1787640371&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08114_b8a8115d-b0ac-4216-9dd0-f2dd2f0db0f3.jpg?v=1787640371&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08129_96b49cc0-2215-40b1-89d0-844befa9eb2c.jpg?v=1787640371&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -2141,7 +2307,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "url": "https://www.injora.com/products/injora-rod-end-replacement-kit-for-injora-scx30-chassis-links",
      "slug": "scx30-35-nylon-ball-ends-796bdc",
-     "image": "DSC03458_9644164e-5813-481b-9782-1b4adabf1437.jpg?v=1791881572"
+     "image": "DSC03458_9644164e-5813-481b-9782-1b4adabf1437.jpg?v=1791881572",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC03458_9644164e-5813-481b-9782-1b4adabf1437.jpg?v=1791881572&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05148.jpg?v=1789796741&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05143.jpg?v=1789796741&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05142_57081b6a-2c25-4c0a-80f2-4c3547d660dd.jpg?v=1789796741&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05147.jpg?v=1789796741&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC09094.jpg?v=1791881583&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -2162,7 +2336,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "url": "https://www.injora.com/products/injora-rod-end-replacement-kit-for-injora-scx30-chassis-links",
      "slug": "scx30-35-screw-set-a2d4b6",
-     "image": "DSC03458_9644164e-5813-481b-9782-1b4adabf1437.jpg?v=1791881572"
+     "image": "DSC03458_9644164e-5813-481b-9782-1b4adabf1437.jpg?v=1791881572",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC03458_9644164e-5813-481b-9782-1b4adabf1437.jpg?v=1791881572&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05148.jpg?v=1789796741&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05143.jpg?v=1789796741&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05142_57081b6a-2c25-4c0a-80f2-4c3547d660dd.jpg?v=1789796741&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05147.jpg?v=1789796741&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC09094.jpg?v=1791881583&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -2182,7 +2364,11 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "url": "https://www.injora.com/products/injora-100pcs-rubber-o-rings-for-scx30-links",
      "slug": "scx30-30-scx30-o-100-70d59e",
-     "image": "SCX30-30_23a9d56c-2327-4a61-be1f-c2385e62090a.jpg?v=1787640270"
+     "image": "SCX30-30_23a9d56c-2327-4a61-be1f-c2385e62090a.jpg?v=1787640270",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/SCX30-30_23a9d56c-2327-4a61-be1f-c2385e62090a.jpg?v=1787640270&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_47d1c791-a549-474a-b122-22de2e6ec8ff.jpg?v=1787640270&width=800"
+     ]
     },
     {
      "brand": "OP",
@@ -2230,7 +2416,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "image": "https://www.meusracing.com/cdn/shop/files/SCX30_High_Clearance_Linkages.jpg?v=1778482264",
      "url": "https://www.meusracing.com/products/scx30-high-clearance-linkages",
-     "slug": "item-69e459"
+     "slug": "item-69e459",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30_High_Clearance_Linkages.jpg?v=1778482264&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30_High_Clearance_Linkages_8.jpg?v=1778579879&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30_steering_linkage_1.jpg?v=1778482305&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30_High_Clearance_REAR_Linkages.jpg?v=1778482378&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30_High_Clearance_Front_Linkages.jpg?v=1778482393&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30_High_Clearance_Linkages_Installation.jpg?v=1778482411&width=800"
+     ]
     },
     {
      "brand": "MEUS",
@@ -2256,7 +2450,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "image": "https://www.meusracing.com/cdn/shop/files/SCX30_Chassis_Links_for_107mm_Wheelbase-1.jpg?v=1792840212",
      "url": "https://www.meusracing.com/products/chassis-links-for-107mm-wheelbase-scx30-toyota-tacoma",
-     "slug": "item-956450"
+     "slug": "item-956450",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30_Chassis_Links_for_107mm_Wheelbase-1.jpg?v=1792840212&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30-Chassis-links-size.jpg?v=1792839948&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30-Chassis-links-sizes.jpg?v=1792839948&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30-Chassis-links-107mm-wheelbase.jpg?v=1792839052&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30-Front-Chassis-links.jpg?v=1792839948&width=800",
+      "https://cdn.shopify.com/s/files/1/0592/3215/7833/files/SCX30-Rear-Chassis-links.jpg?v=1792839948&width=800"
+     ]
     }
    ]
   },
@@ -2287,7 +2489,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
       "OP|KOSWORK 避震油 50WT (640cst) 10ml分裝瓶"
      ],
      "slug": "scx30-08bs-26mm-047c7b",
-     "image": "DSC08766_582abcbc-c3f4-4ec6-96fd-e7ad12f4017c.jpg?v=1787640369"
+     "image": "DSC08766_582abcbc-c3f4-4ec6-96fd-e7ad12f4017c.jpg?v=1787640369",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08766_582abcbc-c3f4-4ec6-96fd-e7ad12f4017c.jpg?v=1787640369&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08769.jpg?v=1787640368&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08766.jpg?v=1787640368&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08771_730b995b-7d7e-4687-9a4d-d8915abb01bc.jpg?v=1787640368&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08632_57a4bf3f-15da-498d-976b-6248597adbc1.jpg?v=1787640368&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08776_fdd2a41f-e540-4d30-916f-81da5dd12129.jpg?v=1787640368&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -2313,7 +2523,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
       "OP|KOSWORK 避震油 50WT (640cst) 10ml分裝瓶"
      ],
      "slug": "scx30-07bs-23mm-22-5mm-e15aa1",
-     "image": "DSC08766_7b47ea59-863e-4a58-b589-539d8a707569.jpg?v=1787640369"
+     "image": "DSC08766_7b47ea59-863e-4a58-b589-539d8a707569.jpg?v=1787640369",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08766_7b47ea59-863e-4a58-b589-539d8a707569.jpg?v=1787640369&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08795.jpg?v=1787640369&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08797.jpg?v=1787640370&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08598.jpg?v=1787640369&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08613.jpg?v=1787640369&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08800.jpg?v=1787640370&width=800"
+     ]
     },
     {
      "brand": "HR",
@@ -2372,7 +2590,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "url": "https://www.injora.com/products/injora-stainless-steel-drive-shafts-for-1-30-scx30-cj-7",
      "slug": "scx30-42-62e615",
-     "image": "1_3d7864f6-a45c-400a-a0e2-847996460600.jpg?v=1793173233"
+     "image": "1_3d7864f6-a45c-400a-a0e2-847996460600.jpg?v=1793173233",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_3d7864f6-a45c-400a-a0e2-847996460600.jpg?v=1793173233&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_2b739405-07a0-4149-9d9d-70f2b92c8f8d.jpg?v=1793173246&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/4_6365f634-2c39-4ea6-bbdf-ffe77710949c.jpg?v=1793173246&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01554-1.jpg?v=1793173246&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01562-1.jpg?v=1793173246&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/5_89815ca3-e034-455d-9be7-ea8bd96fd458.jpg?v=1793173246&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -2397,7 +2623,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "url": "https://www.injora.com/products/injora-stainless-steel-drive-shafts-for-1-30-scx30-tacoma",
      "slug": "scx30-38-2fc5bc",
-     "image": "DSC00812.jpg?v=1792737487"
+     "image": "DSC00812.jpg?v=1792737487",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00812.jpg?v=1792737487&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00823.jpg?v=1792737498&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00847-1.jpg?v=1792737498&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00866-1.jpg?v=1792737498&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00833.jpg?v=1792737497&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00829.jpg?v=1792737498&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -2424,7 +2658,15 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
      ],
      "url": "https://www.injora.com/products/injora-stainless-steel-drive-shafts-for-1-30-axial-scx30",
      "slug": "scx30-01-4f916f",
-     "image": "DSC07208.jpg?v=1787640383"
+     "image": "DSC07208.jpg?v=1787640383",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07208.jpg?v=1787640383&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07226.jpg?v=1787640383&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/20251212-095552-1.jpg?v=1787640383&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07215.jpg?v=1787640383&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07213.jpg?v=1787640383&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07222.jpg?v=1787640383&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -6474,7 +6716,7 @@ function renderCart() {
 }
 
 // 聯絡與寄件資料只存在客人自己的瀏覽器，方便下次不用重填
-const contactEls = { name: $("cName"), phone: $("cPhone"), contact: $("cContact"), remark: $("cRemark"), shipName: $("sName"), shipPhone: $("sPhone"), shipStore: $("sStore") };
+const contactEls = { name: $("cName"), phone: $("cPhone"), email: $("cEmail"), contact: $("cContact"), remark: $("cRemark"), shipName: $("sName"), shipPhone: $("sPhone"), shipStore: $("sStore") };
 const shipRadios = [...document.querySelectorAll('input[name="shipm"]')];
 const shipMethod = () => (shipRadios.find(r => r.checked) || {}).value || "";
 function feeFor(total, m) {                                            // 運費：面交 0；7-11 依設定，滿額免運；沒設定回傳 null（另計）
@@ -6776,6 +7018,25 @@ window.tsReady = function () {
 };
 function tsReset() { tsToken = ""; try { if (window.turnstile && tsId != null) window.turnstile.reset(tsId); } catch (e) {} }
 
+/* ---------- Google 顧客評論：下單成功後跳出「要不要參加購物評價」（客人有填 Email 才會出現） ---------- */
+const GCR_MERCHANT_ID = 5923991415;
+function gcrOptIn(id, email, items) {
+  email = String(email || "").trim();
+  if (!GCR_MERCHANT_ID || !id || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return;
+  const allStock = (items || []).every(x => { const it = findItem({ cat: x.category, brand: x.brand, label: x.label }); return it && inStock(it); });
+  const d = new Date(Date.now() + (allStock ? 7 : 30) * 86400000);           // 現貨約一週內到、預購抓一個月
+  const due = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const go = () => window.gapi.load("surveyoptin", () => {
+    try { window.gapi.surveyoptin.render({ merchant_id: GCR_MERCHANT_ID, order_id: String(id), email: email, delivery_country: "TW", estimated_delivery_date: due, opt_in_style: "CENTER_DIALOG" }); } catch (e) {}
+  });
+  if (window.gapi && window.gapi.load) { go(); return; }
+  window.___gcfg = { lang: "zh_TW" };
+  window.gcrReady = go;
+  const s = document.createElement("script");
+  s.src = "https://apis.google.com/js/platform.js?onload=gcrReady"; s.async = true; s.defer = true;
+  document.head.append(s);
+}
+
 async function sendOrder() {
   const msg = $("cartMsg");
   if (!cartTotals().count) return;
@@ -6819,6 +7080,7 @@ async function sendOrder() {
     { const pl = orderPayload(), f = feeFor(pl.total, pl.shipMethod);
       track("purchase", { transaction_id: j.id || "", currency: "TWD", value: pl.total, shipping: f || 0,
         items: pl.items.map(x => ({ item_id: x.sku || x.label, item_name: x.label, item_brand: x.brand, item_category: x.category, price: x.unitPrice, quantity: x.qty })) }); }
+    gcrOptIn(j.id, contactEls.email.value, orderPayload().items);
     cart = []; saveCart(); contactEls.remark.value = ""; saveContact();
     coupon = null; saveCoupon(); $("cpCode").value = ""; $("cpBox").open = false;
     const refNote = j.refOff ? "推薦碼折抵 " + fmt(j.refOff) : refCode && j.refFail ? ({ notnew: "推薦碼只限第一次下單使用，這張訂單沒有折抵", self: "不能使用自己的推薦碼", min: "商品未滿 " + fmt(REF_MIN) + "，推薦碼沒有折抵", invalid: "推薦碼無效，這張訂單沒有折抵" })[j.refFail] || "" : "";
@@ -7263,11 +7525,14 @@ async function mbFetch(sess, fromForm) {
   if (!ORDER_ENDPOINT) { mbErr = "目前無法連線會員系統，請用 LINE 詢問。"; renderMember(); return; }
   mbBusy = true; mbErr = ""; renderMember();
   try {
-    const j = await api({ action: "member", phone: sess.phone, id: sess.id });
+    const q = { action: "member", phone: sess.phone, id: sess.id };
+    if (fromForm && mbTicket) q.lt = mbTicket;
+    const j = await api(q);
     if (j && j.ok) {
       mbSess = sess; saveMb(); mbData = j;
       if (j.ref) { setMyRef(j.ref); renderCart(); }
-      track("login", { method: "phone_order" });
+      if (q.lt) { mbTicket = ""; mbLLName = ""; mbNote = j.linked ? "✅ 已綁定 LINE，下次按「用 LINE 登入」就能直接登入。" : ""; }
+      track("login", { method: q.lt ? "line_bind" : "phone_order" });
     } else {
       mbErr = j && j.reason === "busy" ? "查詢太頻繁，請稍後再試。" : j && j.reason === "off" ? "會員中心還在準備中，請稍後再試。"
         : j && j.reason === "notfound" ? "找不到這張訂單，請確認訂單編號和下單時填的手機。" : "目前無法查詢，請稍後再試。";
@@ -7292,13 +7557,29 @@ function renderMember() {
     };
     go.addEventListener("click", submit);
     [ph, id].forEach(x => x.addEventListener("keydown", e => { if (e.key === "Enter") submit(); }));
-    const form = el("details", { className: "mbalt" }, el("summary", { textContent: LINE_OA_ID ? "沒有綁定過 LINE？改用手機＋訂單編號登入" : "用手機＋訂單編號登入" }),
+    if (mbTicket) {                                                    // 第一次用 LINE 登入：綁定一次
+      go.textContent = mbBusy ? "綁定中…" : "綁定並登入";
+      const x = el("button", { className: "btn", type: "button", textContent: "取消" });
+      x.addEventListener("click", () => { mbTicket = ""; mbLLName = ""; mbErr = ""; renderMember(); });
+      box.replaceChildren(el("div", { className: "mbhero" }, el("div", { className: "mt" }, el("span", { className: "mic", textContent: "👋" }),
+          el("div", {}, el("div", { className: "mlv", textContent: (mbLLName ? mbLLName + "，" : "") + "歡迎！" }), el("div", { className: "mph", textContent: "第一次用 LINE 登入，綁定一次就好" }))),
+          el("p", { className: "mnx", textContent: "請輸入下單時填的手機＋任一張訂單編號，確認是你本人後就會跟這個 LINE 綁定，之後按「用 LINE 登入」直接進來。" })),
+        msg, el("div", { className: "mbform" }, el("label", {}, "下單時填的手機", ph), el("label", {}, "任一張訂單編號", id), go, x),
+        el("p", { className: "ohint", textContent: "還沒下過單？下第一張訂單後就能綁定。訂單編號在下單完成畫面或 LINE 通知裡。" }));
+      return;
+    }
+    const form = el("details", { className: "mbalt" }, el("summary", { textContent: LINE_OA_ID ? "不用 LINE？改用手機＋訂單編號登入" : "用手機＋訂單編號登入" }),
       el("div", { className: "mbform" }, el("label", {}, "下單時填的手機", ph), el("label", {}, "任一張訂單編號", id), go));
     if (!LINE_OA_ID || mbFormOpen) form.open = true;
     const parts = [el("div", { className: "mbhero" }, el("div", { className: "mt" }, el("span", { className: "mic", textContent: "⛰️" }),
         el("div", {}, el("div", { className: "mlv", textContent: "山陵會員" }), el("div", { className: "mph", textContent: "下過一次單就自動成為會員" }))),
         el("p", { className: "mnx", textContent: "累積消費升等級，享購物金回饋、免運門檻降低、升級禮。" }))];
-    if (LINE_OA_ID) {
+    if (LINE_OA_ID && !mbLLOff) {                                      // 用 LINE 登入（LINE Login 授權）
+      const a = el("button", { className: "btn mbline", type: "button" }, el("span", { className: "li", innerHTML: $("fabLine").innerHTML }), mbBusy ? "前往 LINE…" : "用 LINE 登入");
+      a.disabled = mbBusy;
+      a.addEventListener("click", mbLL);
+      parts.push(el("div", { className: "mbform mblinebox" }, a, el("p", { className: "mbtip", textContent: "會開啟 LINE 授權畫面，按「允許」後回到這裡自動登入。第一次使用要輸入手機＋訂單編號綁定一次。" })));
+    } else if (LINE_OA_ID) {
       if (!mbCode) mbCode = mbNewCode();
       const txt = "會員登入 " + mbCode;
       const a = el("a", { className: "btn mbline", href: "https://line.me/R/oaMessage/" + encodeURIComponent(LINE_OA_ID) + "/?" + encodeURIComponent(txt), target: "_blank", rel: "noopener noreferrer" },
@@ -7356,9 +7637,52 @@ function renderMember() {
   const ord = el("button", { className: "btn", type: "button", textContent: "付款回報／LINE 通知（我的訂單）" }); ord.addEventListener("click", openOrders);
   out.push(el("div", { className: "mbacts" }, ord, el("a", { className: "btn", href: "/vip/", textContent: "會員權益說明" })), mbLogout());
   if (mbErr) out.unshift(el("p", { className: "mbmsg", textContent: mbErr }));
+  if (mbNote) out.unshift(el("p", { className: "mbmsg ok", textContent: mbNote }));
   box.replaceChildren(...out);
 }
 let mbCode = "", mbWait = false, mbTimer = null, mbUntil = 0, mbFormOpen = false;
+let mbLLOff = false, mbTicket = "", mbLLName = "", mbNote = "";
+const LL_KEY = "slrc_ll_v1";
+async function mbLL() {                                               // 用 LINE 登入：向後台要授權網址 → 跳到 LINE
+  if (mbBusy || !ORDER_ENDPOINT) return;
+  mbBusy = true; mbErr = ""; renderMember();
+  try {
+    const j = await api({ action: "llstart", redirect: location.origin + "/" });
+    if (j && j.ok && j.url) {
+      try { sessionStorage.setItem(LL_KEY, JSON.stringify({ s: j.state, back: location.pathname, t: Date.now() })); } catch (e) {}
+      track("login_start", { method: "line" });
+      location.href = j.url; return;
+    }
+    if (j && (j.reason === "off" || j.reason === "redirect")) { mbLLOff = true; mbErr = ""; }
+    else mbErr = j && j.reason === "busy" ? "使用人數較多，請稍後再試。" : "暫時無法用 LINE 登入，請稍後再試或改用手機＋訂單編號。";
+  } catch (e) { mbErr = "無法連線，請稍後再試。"; }
+  mbBusy = false; renderMember();
+}
+setTimeout(async function mbLLReturn() {                             // LINE 授權完回來：網址有 ?code=…&state=…
+  const u = new URL(location.href), code = u.searchParams.get("code"), state = u.searchParams.get("state"), err = u.searchParams.get("error");
+  if (u.searchParams.get("mb") === "1") { u.searchParams.delete("mb"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); openMember(); return; }
+  if (!state || !(code || err)) return;
+  let saved = null; try { saved = JSON.parse(sessionStorage.getItem(LL_KEY) || "null"); sessionStorage.removeItem(LL_KEY); } catch (e) {}
+  ["code", "state", "error", "error_description", "friendship_status_changed", "liffClientId", "liffRedirectUri"].forEach(k => u.searchParams.delete(k));
+  history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+  if (!saved || saved.s !== state) return;                         // 不是從這個瀏覽器發起的登入
+  mbSess = null; mbData = null; mbNote = ""; mbTicket = "";
+  openD("mdrawer");
+  if (err) { mbErr = "已取消 LINE 登入。"; renderMember(); return; }
+  mbBusy = true; mbErr = ""; $("mbBody").replaceChildren(el("p", { className: "mbmsg", textContent: "LINE 登入中…" }));
+  let j = null;
+  try { j = await api({ action: "lldone", code: code, state: state }); } catch (e) {}
+  mbBusy = false;
+  if (j && j.ok && j.state === "ok" && j.sess) {
+    mbSess = { phone: phoneOf(j.sess.phone), id: String(j.sess.id) }; saveMb(); mbData = j;
+    if (j.ref) { setMyRef(j.ref); renderCart(); }
+    track("login", { method: "line" });
+    if (saved.back && saved.back !== location.pathname) { location.replace(saved.back + "?mb=1"); return; }   // 從車款網站登入的：回原本的網站
+  } else if (j && j.ok && j.state === "bind") { mbTicket = j.ticket || ""; mbLLName = j.name || ""; }
+  else if (j && j.reason === "off") { mbLLOff = true; mbErr = "LINE 登入還在準備中，請先用其他方式登入。"; }
+  else mbErr = j && j.reason === "expired" ? "登入逾時了，請再按一次「用 LINE 登入」。" : "LINE 登入沒有成功，請再試一次。";
+  renderMember(); $("mbBody").scrollTop = 0;
+}, 200);
 function mbNewCode() {
   const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", b = new Uint8Array(8);
   (window.crypto || window.msCrypto).getRandomValues(b);
@@ -7392,7 +7716,7 @@ async function mbPoll() {
 document.addEventListener("visibilitychange", () => { if (!document.hidden && mbWait) mbPoll(); });
 function mbLogout() {
   const b = el("button", { className: "btn", type: "button", textContent: "登出（換一支手機查詢）" });
-  b.addEventListener("click", () => { mbSess = null; mbData = null; mbErr = ""; mbCode = ""; mbStopLine(); saveMb(); renderMember(); });
+  b.addEventListener("click", () => { mbSess = null; mbData = null; mbErr = ""; mbCode = ""; mbNote = ""; mbTicket = ""; mbStopLine(); saveMb(); renderMember(); });
   return b;
 }
 function openMember() {
