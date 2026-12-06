@@ -2552,7 +2552,7 @@ body.returning main>header+.mycar{margin-top:10px}
 const ORDER_ENDPOINT = "https://script.google.com/macros/s/AKfycbyFyfzId_sfVWiiSOylGzvNSjED6ogTNArkLXe_knjgWuld6S-QU14loyX87CJH-r_j/exec"; // 訂單接收網址（Google Apps Script）
 const REF_ON = true;            // 推薦好友＋購物金（規則在 Apps Script 的「推薦.gs」；下面金額要跟那邊一致）
 const REF_REWARD = 100, REF_MIN = 1000, CREDIT_STEP = 500, CREDIT_PER_STEP = 50;
-const COUPON_ON = false;        // 結帳要不要顯示「使用折扣碼」（折扣碼本身設定在 Apps Script 的 LINE通知.gs）
+const COUPON_ON = true;         // 結帳要不要顯示「使用折扣碼」（折扣碼本身設定在 Apps Script 的 LINE通知.gs）
 const TURNSTILE_SITEKEY = "0x4AAAAAAGSvmR2V3lESv5Ue";   // 防機器人灌單：Cloudflare Turnstile 的 Site Key（沒填＝不啟用）
 const LINE_OA_ID = "@293ljwzr";                                                  // LINE 官方帳號 ID
 const SHIP_FEE_711 = 60;                                                         // 7-11 店到店運費（要和 Apps Script 後台一致）
@@ -2576,7 +2576,7 @@ const SITE = (() => { try { const o = JSON.parse(document.getElementById("site")
 SITE.id = /^[a-z0-9]{2,20}$/.test(SITE.id) ? SITE.id : "scx30"; SITE.model = String(SITE.model || "Axial SCX30"); SITE.short = String(SITE.short || "SCX30");
 const MAIN_SITE = SITE.id === "scx30";
 // 購物車和「我的車」每個站分開；聯絡資料和「我的訂單」各站共用（同一個網域）
-const NO_BRAND = "其他", MAXQ = 99, CART_KEY = MAIN_SITE ? "injora_cart_v1" : "cart_" + SITE.id + "_v1", CONTACT_KEY = "injora_contact_v1", ORDERS_KEY = "injora_orders_v1";
+const NO_BRAND = "其他", MAXQ = 99, CART_KEY = "slrc_cart_v2", OLD_CART_KEY = MAIN_SITE ? "injora_cart_v1" : "cart_" + SITE.id + "_v1", CONTACT_KEY = "injora_contact_v1", ORDERS_KEY = "injora_orders_v1";
 const brandOf = it => it.brand || NO_BRAND;
 const nameOf = it => (it && it.short) || (it && it.label) || "";      // 有「顯示名稱」就用精簡名稱
 const clampQ = v => Math.min(MAXQ, Math.max(1, parseInt(v, 10) || 1));
@@ -2688,12 +2688,30 @@ $("lb").addEventListener("click", e => { if (e.target === $("lb")) closeLb(); })
 document.addEventListener("keydown", e => { if (!$("lb").hidden && (e.key === "Escape" || e.key === "Tab")) { e.preventDefault(); e.stopImmediatePropagation(); if (e.key === "Escape") closeLb(); } }, true);
 
 /* ---------- 購物車資料（存在客人自己的瀏覽器） ---------- */
+// 三個車款網站共用同一個購物車：每一行記住是哪個網站的（s），以及當時的品名、價格、圖片（snap），換到別的網站也看得到、能一起結帳
+const mine = c => !c.s || c.s === SITE.id;
 function loadCart() {
-  try { const a = JSON.parse(localStorage.getItem(CART_KEY) || "[]"); return Array.isArray(a) ? a.filter(x => x && x.label && x.qty > 0) : []; }
-  catch (e) { return []; }
+  let a = [];
+  try { const x = JSON.parse(localStorage.getItem(CART_KEY) || "[]"); if (Array.isArray(x)) a = x; } catch (e) {}
+  try {                                                                   // 舊版各網站分開的購物車：搬進共用購物車
+    const o = JSON.parse(localStorage.getItem(OLD_CART_KEY) || "[]");
+    if (Array.isArray(o) && o.length) { o.forEach(x => { if (x && x.label) { x.s = SITE.id; a.push(x); } }); }
+    localStorage.removeItem(OLD_CART_KEY);
+  } catch (e) {}
+  return a.filter(x => x && x.label && x.qty > 0);
 }
-function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} }
+function cartSnap(c) {                                                  // 這個網站的商品：記下品名、價格、圖片，給其他網站顯示用
+  if (!mine(c)) return;
+  c.s = SITE.id;
+  const it = c.q ? null : findItem(c);
+  if (!it) return;
+  const im = imgUrl(it);
+  c.snap = { label: it.label, short: it.short || "", brand: it.brand || "", sku: it.sku || "", price: it.price, color: it.color || "", slug: it.slug || "",
+             image: im ? new URL(im, location.href).href : "", ss: SITE.short, home: location.pathname.replace(/[^/]*$/, "") };
+}
+function saveCart() { try { cart.forEach(cartSnap); localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} }
 function findItem(c) {
+  if (!mine(c)) return c.snap && c.snap.label && c.snap.price > 0 ? c.snap : null;   // 其他車款網站的商品：用加入時記下的資料
   if (c.q) return c.qi && c.qi.label ? c.qi : null;                     // 專屬報價的品項：資料存在購物車裡（伺服器下單時會核對價格）
   const cat = data.categories.find(x => x.name === c.cat);
   return cat && cat.items.find(it => brandOf(it) === c.brand && it.label === c.label);
@@ -2725,7 +2743,7 @@ async function refresh() { try { render(await loadData()); } catch (e) {} }
 /* ---------- 選品區 ---------- */
 /* ---------- 全部零件：分類分頁＋品牌篩選＋商品清單 ---------- */
 let curCat = "", curBrand = "", curSub = "";
-const cartKeyOf = (catName, it) => cart.find(c => c.cat === catName && c.brand === brandOf(it) && c.label === it.label);
+const cartKeyOf = (catName, it) => cart.find(c => mine(c) && c.cat === catName && c.brand === brandOf(it) && c.label === it.label);
 let atTimer = 0;
 function addedToast(text) {
   $("atTxt").textContent = "✓ 已加入：" + text;
@@ -3052,7 +3070,7 @@ function stockCard(row, it) {
   const add = el("button", { className: "btn primary", type: "button", textContent: "加入購物車" });
   add.addEventListener("click", () => {
     const q = clampQ(qty.value), brand = brandOf(it);
-    const hit = cart.find(c => c.cat === row.cat.name && c.brand === brand && c.label === it.label);
+    const hit = cart.find(c => mine(c) && c.cat === row.cat.name && c.brand === brand && c.label === it.label);
     if (hit) hit.qty = Math.min(MAXQ, hit.qty + q); else cart.push({ cat: row.cat.name, brand, label: it.label, qty: q });
     track("add_to_cart", { currency: "TWD", value: it.price * q, items: [gaItem(it, q, row.cat.name)] });
     saveCart(); renderCart(); qty.value = 1; addedToast(nameOf(it));
@@ -3165,7 +3183,7 @@ function renderBundles() {
     const btn = el("button", { className: "btn primary", type: "button", textContent: "整組加入購物車" });
     btn.addEventListener("click", () => {
       lines.forEach(({ x, it }) => {
-        const hit = cart.find(c => c.cat === x.cat && c.brand === brandOf(it) && c.label === it.label);
+        const hit = cart.find(c => mine(c) && c.cat === x.cat && c.brand === brandOf(it) && c.label === it.label);
         if (hit) hit.qty = Math.min(MAXQ, hit.qty + x.qty); else cart.push({ cat: x.cat, brand: brandOf(it), label: it.label, qty: x.qty });
       });
       track("add_to_cart", { currency: "TWD", value: total, items: lines.map(({ x, it }) => gaItem(it, x.qty, x.cat)) });
@@ -3376,7 +3394,7 @@ function renderCart() {
     if (it && opts && !c.q) {                                            // 同一個商品要不同顏色：分成兩行，各自填顏色和數量
       more = el("button", { className: "lmore", type: "button", textContent: "＋ 另一個顏色" });
       more.onclick = () => {
-        const i = cart.indexOf(c), nc = { cat: c.cat, brand: c.brand, label: c.label, qty: 1, note: "" };
+        const i = cart.indexOf(c), nc = { cat: c.cat, brand: c.brand, label: c.label, qty: 1, note: "", s: c.s, snap: c.snap };
         cart.splice(i + 1, 0, nc); saveCart(); renderCart();
         const ins = $("cartLines").querySelectorAll(".lnote"); if (ins[i + 1]) ins[i + 1].focus();
       };
@@ -3385,7 +3403,7 @@ function renderCart() {
     del.onclick = () => { cart = cart.filter(x => x !== c); saveCart(); renderCart(); };
     body.append(el("div", { className: "line" },
       el("div", { className: "who" }, ...[thumb(it, "thumb", true)].filter(Boolean), el("div", {}, el("div", { className: "name", textContent: it ? nameOf(it) : c.label }),
-        el("div", { className: "meta" + (it ? "" : " bad") }, ...(it ? [lineStk(it, c.qty)] : []), it ? c.brand + "｜" + c.cat + (it.stock === "缺貨" ? "｜⚠ 官網缺貨，暫停訂購，請刪除" : it.stockQty != null && c.qty > it.stockQty ? "｜現貨剩 " + it.stockQty + "，其餘為預購" : "") : "此品項已下架或改名，不列入合計，請刪除"))),
+        el("div", { className: "meta" + (it ? "" : " bad") }, ...(it ? [lineStk(it, c.qty)] : []), it ? (mine(c) ? "" : "🔗 " + (c.snap.ss || c.s) + "｜") + c.brand + "｜" + c.cat + (it.stock === "缺貨" ? "｜⚠ 官網缺貨，暫停訂購，請刪除" : it.stockQty != null && c.qty > it.stockQty ? "｜現貨剩 " + it.stockQty + "，其餘為預購" : "") : "此品項已下架或改名，不列入合計，請刪除"))),
       el("div", { className: "sub2" }, it ? fmt(it.price * c.qty) : "—", it ? el("small", { textContent: "單價 " + fmt(it.price) }) : ""),
       el("div", { className: "stepper" }, minus, inp, plus), del, lnote, ...[warn, more].filter(Boolean)));
   });
@@ -3450,9 +3468,10 @@ function shipCheck() {
 /* ---------- 折扣碼（代碼與門檻由 Apps Script 驗證，網頁不存任何代碼） ---------- */
 const COUPON_KEY = "slrc_coupon_v1";
 let coupon = null;                                                     // { code, min, rate, label }
-try { const o = JSON.parse(localStorage.getItem(COUPON_KEY) || "null"); if (o && typeof o.code === "string" && o.rate > 0 && o.rate < 1) coupon = o; } catch (e) {}
+const cpOk = o => o && typeof o.code === "string" && ((o.rate > 0 && o.rate < 1) || o.off > 0);
+try { const o = JSON.parse(localStorage.getItem(COUPON_KEY) || "null"); if (cpOk(o)) coupon = o; } catch (e) {}
 const saveCoupon = () => { try { coupon ? localStorage.setItem(COUPON_KEY, JSON.stringify(coupon)) : localStorage.removeItem(COUPON_KEY); } catch (e) {} };
-function couponDisc(total) { return COUPON_ON && coupon && total >= coupon.min ? total - Math.round(total * coupon.rate) : 0; }
+function couponDisc(total) { return COUPON_ON && coupon && total >= coupon.min ? (coupon.off > 0 ? Math.min(coupon.off, total) : total - Math.round(total * coupon.rate)) : 0; }
 /* ---------- 推薦碼＋購物金（實際折多少以伺服器為準，這裡是購物車上的預估） ---------- */
 const REF_KEY = "slrc_ref_v1", MYREF_KEY = "slrc_myref_v1";
 let refCode = (() => { try { return localStorage.getItem(REF_KEY) || ""; } catch (e) { return ""; } })();
@@ -3591,11 +3610,11 @@ async function applyCoupon() {
   if (!ORDER_ENDPOINT) { m.className = "hint bad"; m.textContent = "目前無法使用折扣碼，請用 LINE 聯繫我們。"; return; }
   $("cpGo").disabled = true; m.className = "hint"; m.textContent = "確認中…";
   try {
-    const j = await api({ action: "coupon", code });
-    if (j && j.ok && typeof j.code === "string" && j.rate > 0 && j.rate < 1) {
-      coupon = { code: j.code, min: Number(j.min) || 0, rate: Number(j.rate), label: String(j.label || "") }; saveCoupon(); renderCart();
+    const j = await api({ action: "coupon", code, phone: phoneOf(contactEls.phone.value) || "" });
+    if (j && j.ok && typeof j.code === "string" && cpOk(j)) {
+      coupon = { code: j.code, min: Number(j.min) || 0, rate: Number(j.rate) || 1, off: Number(j.off) || 0, first: !!j.first, label: String(j.label || "") }; saveCoupon(); renderCart();
       track("select_promotion", { promotion_id: coupon.code, promotion_name: coupon.label });
-    } else { m.className = "hint bad"; m.textContent = j && j.reason === "busy" ? "使用的人太多，請稍後再試。" : "這個折扣碼無效，請確認後再輸入。"; }
+    } else { m.className = "hint bad"; m.textContent = j && j.reason === "busy" ? "使用的人太多，請稍後再試。" : j && j.reason === "used" ? "這個折扣碼限第一次下單使用，這支手機之前已經有訂單了。" : "這個折扣碼無效，請確認後再輸入。"; }
   } catch (e) { m.className = "hint bad"; m.textContent = "無法連線，請稍後再試。"; }
   $("cpGo").disabled = false;
 }
@@ -3634,7 +3653,7 @@ function orderPayload() {
     ts: tsToken, name: v("name"), phone: phoneOf(v("phone")), contact: v("contact").replace(/^@/, "") || "未填", remark: v("remark"), website: $("cHp").value,
     shipMethod: shipMethod(),
     shipName: shipMethod() === "711" ? v("shipName") : "", shipPhone: shipMethod() === "711" ? phoneOf(v("shipPhone")) : "", shipStore: shipMethod() === "711" ? v("shipStore") : "",
-    items: lines.map(({ c, it }) => ({ category: (MAIN_SITE ? "" : SITE.short + "｜") + c.cat, brand: c.brand, label: it.label, sku: it.sku || "", qty: c.qty, unitPrice: it.price, subtotal: it.price * c.qty, note: (c.note || "").trim(), quote: c.q || "" })),
+    items: lines.map(({ c, it }) => ({ category: (mine(c) ? (MAIN_SITE ? "" : SITE.short + "｜") : (c.s === "scx30" ? "" : (c.snap.ss || c.s) + "｜")) + c.cat, brand: c.brand, label: it.label, sku: it.sku || "", qty: c.qty, unitPrice: it.price, subtotal: it.price * c.qty, note: (c.note || "").trim(), quote: c.q || "" })),
     total, coupon: couponDisc(total) ? coupon.code : "", ref: REF_ON && !isReturning() ? refCode : "", text: orderText() };
 }
 /* ---------- LINE ID 檢查：很多人會填成 LINE 名稱 ---------- */
@@ -3743,6 +3762,12 @@ async function sendOrder() {
   const idProb = lineIdProblem(contactEls.contact.value);
   if (idProb) { msg.textContent = idProb; $("lineIdBox").open = true; checkIdHint(true); contactEls.contact.focus(); return; }
   const sc = shipCheck(); if (sc) { msg.textContent = sc[1]; sc[0].focus(); return; }
+  if (COUPON_ON && coupon && coupon.first && couponDisc(cartTotals().total)) {   // 首購碼：用填好的手機再確認一次是不是第一次下單
+    try {
+      const j = await api({ action: "coupon", code: coupon.code, phone: phoneOf(contactEls.phone.value) });
+      if (j && !j.ok && j.reason === "used") { coupon = null; saveCoupon(); renderCart(); msg.textContent = "⚠️ 首購折扣碼限第一次下單使用，這支手機之前已經有訂單了，已幫你移除折扣。確認金額後再按一次送出。"; return; }
+    } catch (e) {}
+  }
   if (TURNSTILE_SITEKEY && window.turnstile && !tsToken) { msg.textContent = "請等下方「確認您是真人」的驗證完成再送出（通常 1～2 秒）。"; $("tsBox").scrollIntoView({ block: "center", behavior: "smooth" }); return; }
   $("cartSend").disabled = true; msg.textContent = "確認最新價格中…";
   // 送出前再抓一次最新價格：店家剛好更新了價格（或商品下架），先更新購物車請客人確認，不用舊價格送出
@@ -4005,7 +4030,7 @@ function readShared() {
   const total = got.reduce((s, g) => s + g.it.price * g.qty, 0);
   const add = el("button", { className: "btn primary", type: "button", textContent: "全部加入購物車", disabled: !got.length });
   add.addEventListener("click", () => {
-    got.forEach(g => { const hit = cart.find(c => c.cat === g.cat && c.brand === brandOf(g.it) && c.label === g.it.label);
+    got.forEach(g => { const hit = cart.find(c => mine(c) && c.cat === g.cat && c.brand === brandOf(g.it) && c.label === g.it.label);
       if (hit) hit.qty = Math.min(MAXQ, hit.qty + g.qty); else cart.push({ cat: g.cat, brand: brandOf(g.it), label: g.it.label, qty: g.qty }); });
     saveCart(); renderCart(); closeShared(); openCart();
   });
@@ -4213,7 +4238,7 @@ function mbReorder(o, btn) {                                          // 再買�
   const miss = (o.items || []).length - got.length;
   if (!got.length) { btn.textContent = "這張的商品不在這個網站"; btn.disabled = true; return; }
   got.forEach(({ hit, qty }) => {
-    const c = cart.find(c => c.cat === hit.cat && c.brand === brandOf(hit.it) && c.label === hit.it.label);
+    const c = cart.find(c => mine(c) && c.cat === hit.cat && c.brand === brandOf(hit.it) && c.label === hit.it.label);
     if (c) c.qty = Math.min(MAXQ, c.qty + qty); else cart.push({ cat: hit.cat, brand: brandOf(hit.it), label: hit.it.label, qty });
   });
   saveCart(); renderCart(); track("reorder", { items: got.map(g => gaItem(g.hit.it, g.qty)) });
@@ -4445,6 +4470,7 @@ if (!ORDER_ENDPOINT) {   // 沒有設定訂單網址時，直接在購物車說�
 }
 if (!ORDER_ENDPOINT) $("cartCopy").classList.add("primary");          // 沒有後台時，「複製訂單內容」當主要按鈕
 if (LINE_OA_ID) { ["cartOA", "footOA", "fabLine"].forEach(id => { $(id).href = lineUrl(); $(id).hidden = false; }); }
+addEventListener("storage", e => { if (e.key === CART_KEY) { cart = loadCart(); renderCart(); if (typeof render === "function") try { render(); } catch (x) {} } });
 $("cartClear").onclick = () => { if (confirm("確定清空購物車？")) { cart = []; saveCart(); renderCart(); } };
 loadContact();
 if (contactEls.contact.value.trim()) $("lineIdBox").open = true;
