@@ -831,6 +831,7 @@ body.returning main>header+.mycar{margin-top:10px}
 .line .lwarn{grid-column:1/-1;font-size:12.5px;color:#ffb347;margin-top:-2px}
 .line .lwarn[hidden]{display:none}
 .line .lmore{grid-column:1/-1;justify-self:start;background:none;border:1px dashed var(--line);color:var(--accent);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.mbord .sts{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.mbord .pay{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}.mbord .pay.ok{background:rgba(46,160,67,.14);color:#2ea043}.mbord .pay.no{background:rgba(127,127,127,.14);opacity:.75}
 </style>
 </head>
 <body>
@@ -7556,6 +7557,11 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("pd").h
 addEventListener("resize", () => { const t = $("ptabs"); if (t) t.style.top = stickyOffset() - 10 + "px"; });
 /* ---------- 即時庫存：店家在後台設定的現貨數量，會蓋過 Excel 的庫存文字 ---------- */
 let liveStock = null, liveOut = {}, liveSold = {};                                     // liveOut：官網缺貨（1＝整個缺貨，陣列＝缺貨的規格）
+// 上次讀到的即時庫存先記在這台裝置：下次打開網站立刻顯示，不會先看到「只有 1 項現貨」再跳出其他
+const LIVE_KEY = "slrc_live_v1";
+try { const c = JSON.parse(localStorage.getItem(LIVE_KEY) || "null"); if (c && c.stock && Date.now() - c.t < 3 * 86400e3) { liveStock = c.stock; liveOut = c.out || {}; liveSold = c.sold || {}; } } catch (e) {}
+let liveReady = !!liveStock || !ORDER_ENDPOINT;                           // 還沒拿到即時庫存前，現貨區先顯示「讀取中」
+setTimeout(() => { if (!liveReady) { liveReady = true; if (rows.length) renderStockGrid(); } }, 6000);
 const stockKey = it => brandOf(it) + "|" + it.label;
 function applyLive(raw) {
   if (!liveStock) return raw;
@@ -7587,8 +7593,11 @@ async function loadLiveStock() {
     if (j.sold && typeof j.sold === "object") Object.keys(j.sold).forEach(k => { const n = Math.floor(Number(j.sold[k])); if (n > 0 && n < 100000 && k.length < 300) liveSold[k] = n; });
     const m = {};
     Object.keys(j.stock).forEach(k => { const n = Math.floor(Number(j.stock[k])); if (n >= 0 && k.length < 300) m[k] = n; });
-    liveStock = m; render(data); renderCart();
+    liveStock = m;
+    try { localStorage.setItem(LIVE_KEY, JSON.stringify({ t: Date.now(), stock: m, out: liveOut, sold: liveSold })); } catch (e) {}
+    liveReady = true; render(data); renderCart();
   } catch (e) {}
+  if (!liveReady) { liveReady = true; if (rows.length) renderStockGrid(); }
 }
 function render(raw) {
   data = applyLive(raw);
@@ -7620,6 +7629,7 @@ function applyStockFilter() {
 }/* 只看現貨：直接列出商品卡，不用再選分類、品牌 */
 function renderStockGrid() {
   const box = $("stockGrid"), sec = $("secStock");
+  if (!liveReady) { sec.hidden = false; box.replaceChildren(el("h3", { textContent: "讀取現貨中…" })); return; }
   const all = rows.reduce((n, r) => n + r.cat.items.filter(inStock).length, 0);
   sec.hidden = !all;
   if (!all) { box.replaceChildren(); return; }
@@ -8909,8 +8919,6 @@ function renderMember() {
     el("div", {}, el("small", { textContent: "訂單數" }), el("b", { textContent: (st.orders || 0) + " 張" })),
     el("div", {}, el("small", { textContent: "購物金回饋" }), el("b", { textContent: rate })));
   const out = [hero, stats];
-  const vc = vipCard(); if (vc) { vc.querySelector("h4").textContent = "等級與權益"; out.push(vc); }
-  const rc = refCard(); if (rc) out.push(rc);
   const list = Array.isArray(d.orders) ? d.orders : [];
   out.push(el("h3", { className: "mbsec" }, "歷史訂單", el("small", { textContent: list.length ? "共 " + list.length + " 張" : "" })));
   if (!list.length) out.push(el("p", { className: "ohint", textContent: "還沒有訂單紀錄。" }));
@@ -8924,12 +8932,14 @@ function renderMember() {
       look.disabled = false; if (look.textContent === "開啟中…") look.textContent = "查看詳情";
     });
     return el("article", { className: "mbord" + (o.status === "已取消" ? " cx" : "") },
-      el("div", { className: "r1" }, el("span", {}, el("b", { textContent: ymd(o.at) }), " ", el("span", { className: "oid", textContent: o.id })), el("span", { className: "st " + stClass(o.status), textContent: o.status })),
+      el("div", { className: "r1" }, el("span", {}, el("b", { textContent: ymd(o.at) }), " ", el("span", { className: "oid", textContent: o.id })), el("span", { className: "sts" }, o.status !== "已取消" ? el("span", { className: "pay " + (o.paid ? "ok" : "no"), textContent: o.paid ? "✓ 已付款" : "未付款" }) : "", el("span", { className: "st " + stClass(o.status), textContent: o.status }))),
       its.length ? el("div", { className: "its", textContent: its.slice(0, 4).join("、") + (its.length > 4 ? " 等 " + its.length + " 項" : "") }) : "",
       el("div", { className: "r3" }, el("span", { className: "amt", textContent: fmt(+o.due || +o.amt || 0) }), el("span", { className: "rbtns" }, ...(o.status !== "已取消" && (o.items || []).some(mbFind) ? [(() => { const b = el("button", { className: "btn primary", type: "button", textContent: "再買一次" }); b.addEventListener("click", () => mbReorder(o, b)); return b; })()] : []), look)));
   });
   out.push(...cards.slice(0, SHOW));
   if (cards.length > SHOW) { const more = el("button", { className: "btn mbmore", type: "button", textContent: "看更多訂單（" + (cards.length - SHOW) + "）" }); more.addEventListener("click", () => more.replaceWith(...cards.slice(SHOW))); out.push(more); }
+  const vc = vipCard(); if (vc) { vc.querySelector("h4").textContent = "等級與權益"; out.push(vc); }   // 等級權益放在歷史訂單下面
+  const rc = refCard(); if (rc) out.push(rc);
   const ord = el("button", { className: "btn", type: "button", textContent: "付款回報／LINE 通知（我的訂單）" }); ord.addEventListener("click", openOrders);
   out.push(el("div", { className: "mbacts" }, ord, el("a", { className: "btn", href: "/vip/", textContent: "會員權益說明" })), mbLogout());
   if (mbErr) out.unshift(el("p", { className: "mbmsg", textContent: mbErr }));
