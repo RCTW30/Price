@@ -832,6 +832,7 @@ body.returning main>header+.mycar{margin-top:10px}
 .line .lwarn[hidden]{display:none}
 .line .lmore{grid-column:1/-1;justify-self:start;background:none;border:1px dashed var(--line);color:var(--accent);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
 .mbord .sts{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.mbord .pay{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}.mbord .pay.ok{background:rgba(46,160,67,.14);color:#2ea043}.mbord .pay.no{background:rgba(127,127,127,.14);opacity:.75}
+.paylogos{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px;color:var(--mute);font-size:13px}.paylogos img{height:38px;width:auto;display:block}.paylogos .pm{border:1px solid var(--line);border-radius:999px;padding:4px 10px}.jkologo{height:38px;width:auto;display:block;margin:0 0 8px}
 </style>
 </head>
 <body>
@@ -921,6 +922,7 @@ body.returning main>header+.mycar{margin-top:10px}
     <span class="footbtns"><button class="btn" type="button" id="footMem">會員中心</button><button class="btn" type="button" id="footOrders">查詢訂單</button><a class="btn" href="https://www.instagram.com/slrc_tw/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="btn lineapp lineoa" id="footOA" href="#" target="_blank" rel="noopener noreferrer" hidden>LINE 官方帳號</a></span>
   </div>
     <nav class="footlinks" aria-label="網站導覽"><a href="p/">全部零件目錄</a><a href="/guide/">改裝攻略</a><a href="/kit/">自組KIT選配表</a><a href="/vip/">會員權益</a><a href="/returns/">退換貨政策</a></nav>
+    <div class="paylogos" aria-label="付款方式"><span class="pl">付款方式</span><img src="/images/jkopay-logo.png" alt="街口支付" width="92" height="38" loading="lazy" decoding="async"><span class="pm">銀行轉帳</span><span class="pm">面交付款</span></div>
 </main>
 
 <div class="fabs" id="fabs">
@@ -3898,7 +3900,7 @@ function renderOrders() {
       if (jkoOn) {
         const b = el("button", { className: "btn jkobtn", type: "button" }, el("b", { textContent: "街口支付" }), " 線上付款 " + dueTxt);
         b.addEventListener("click", () => jkoStart(o, b, jkoArea));
-        jkoArea.append(b, el("div", { className: "omsg", textContent: "按下後直接開啟街口 App 付款（電腦會顯示 QR Code），付款完成自動確認，不用回報後五碼。" }));
+        jkoArea.append(el("img", { className: "jkologo", src: "/images/jkopay-logo.png", alt: "街口支付", width: 92, height: 38 }), b, el("div", { className: "omsg", textContent: "按下後直接開啟街口 App 付款（電腦會顯示 QR Code），付款完成自動確認，不用回報後五碼。" }));
       }
       if (jkoOn && jko) jko.querySelector("summary").textContent = "沒辦法線上付款？改用掃描收款碼";
       extra.append(el("div", { className: "paybox" }, el("h4", { textContent: "付款資訊" }),
