@@ -9083,6 +9083,17 @@ function readItemLink() {
 }
 readItemLink();
 addEventListener("hashchange", readItemLink);
+// 攻略文章連過來的網址：#cat=分類名稱（可只寫開頭，例如 #cat=1.0）直接打開那個分類
+function readCatLink() {
+  const m = location.hash.match(/^#cat=(.{1,60})$/); if (!m) return;
+  let n = ""; try { n = decodeURIComponent(m[1]); } catch (e) { return; }
+  const r = rows.find(x => x.cat.name === n) || rows.find(x => x.cat.name.startsWith(n));
+  if (!r) return;
+  history.replaceState(null, "", location.pathname + location.search);
+  setTimeout(() => selectCat(r.cat.name), 300);
+}
+readCatLink();
+addEventListener("hashchange", readCatLink);
 if (wantStock) { history.replaceState(null, "", location.pathname + location.search); setTimeout(() => { if (!$("secStock").hidden) jumpTo($("secStock")); }, 400); }
 addEventListener("hashchange", readRoute);
 loadLiveStock();
