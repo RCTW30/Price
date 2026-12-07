@@ -8934,7 +8934,7 @@ function renderMember() {
       look.disabled = false; if (look.textContent === "開啟中…") look.textContent = "查看詳情";
     });
     return el("article", { className: "mbord" + (o.status === "已取消" ? " cx" : "") },
-      el("div", { className: "r1" }, el("span", {}, el("b", { textContent: ymd(o.at) }), " ", el("span", { className: "oid", textContent: o.id })), el("span", { className: "sts" }, o.status !== "已取消" ? el("span", { className: "pay " + (o.paid ? "ok" : "no"), textContent: o.paid ? "✓ 已付款" : "未付款" }) : "", el("span", { className: "st " + stClass(o.status), textContent: o.status }))),
+      el("div", { className: "r1" }, el("span", {}, el("b", { textContent: ymd(o.at) }), " ", el("span", { className: "oid", textContent: o.id })), el("span", { className: "sts" }, o.paid ? el("span", { className: "pay ok", textContent: "✓ 已付款" }) : (o.status !== "已取消" && o.status !== "待確認" ? el("span", { className: "pay no", textContent: "未付款" }) : ""), el("span", { className: "st " + stClass(o.status), textContent: o.status }))),
       its.length ? el("div", { className: "its", textContent: its.slice(0, 4).join("、") + (its.length > 4 ? " 等 " + its.length + " 項" : "") }) : "",
       el("div", { className: "r3" }, el("span", { className: "amt", textContent: fmt(+o.due || +o.amt || 0) }), el("span", { className: "rbtns" }, ...(o.status !== "已取消" && (o.items || []).some(mbFind) ? [(() => { const b = el("button", { className: "btn primary", type: "button", textContent: "再買一次" }); b.addEventListener("click", () => mbReorder(o, b)); return b; })()] : []), look)));
   });
