@@ -771,6 +771,30 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
 .mbord .btn{min-height:34px;padding:0 12px;font-size:13px}
 .mbord .rbtns{display:flex;gap:6px}
 .mbord.cx{opacity:.55}
+.mtban{display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,var(--accent-dim),transparent 70%),var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.mtban .mtic{flex:none;width:46px;height:46px;border-radius:14px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:24px}
+.mtban div{flex:1;min-width:0}.mtban b{display:block;font-size:16px}.mtban small{display:block;color:var(--mute);font-size:13px;margin-top:2px;line-height:1.45}
+.mtban .btn{flex:none}
+@media (max-width:560px){.mtban{flex-wrap:wrap}.mtban .btn{width:100%}}
+.mtf{display:grid;gap:14px;padding:16px 16px 28px}
+.mtf p.lead{margin:0;color:var(--mute);font-size:14px;line-height:1.6}
+.mtf fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+.mtf legend{font-size:14px;font-weight:700;margin-bottom:8px;padding:0}
+.mtf legend small{font-weight:400;color:var(--mute);margin-left:6px}
+.mtf .opts{display:flex;flex-wrap:wrap;gap:8px}
+.mtf .opts label{position:relative;cursor:pointer}
+.mtf .opts input{position:absolute;opacity:0;pointer-events:none}
+.mtf .opts span{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:var(--panel2);font-size:14px}
+.mtf .opts input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.mtf .opts input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.mtf label.f{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.mtf input[type=text],.mtf input[type=tel],.mtf textarea{font:inherit;font-size:16px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);width:100%;box-sizing:border-box}
+.mtf textarea{min-height:70px;resize:vertical}
+.mtf .err{color:var(--danger);font-size:14px;margin:0}
+.mtf .ok{background:var(--accent-dim);border:1px solid var(--accent);border-radius:14px;padding:16px;display:grid;gap:10px;line-height:1.6}
+.mtf .ok b{font-size:17px}
+.mtf .ok a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--accent-ink)}
+.mtf .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .mbform{display:grid;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
 .mbform label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
 .mbform input{font:inherit;font-size:16px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
@@ -888,6 +912,10 @@ body.returning main>header+.mycar{margin-top:10px}
     <div class="bundles" id="bundles"></div>
   </section>
 
+  <section class="sec" id="secMatch" hidden>
+    <div class="mtban"><span class="mtic" aria-hidden="true">🧰</span><div><b>不知道要改什麼？讓我們幫你配</b><small>告訴我們車款、預算和想改的方向，我們挑好一整包、附價格傳給你，點開就能直接下單。</small></div><button class="btn primary" type="button" id="mtOpen">幫我配</button></div>
+  </section>
+
   <div class="hero" id="hero" hidden>
       <div class="track" id="heroTrack" aria-label="實車照片"></div>
       <button class="nav prev" id="heroPrev" type="button" aria-label="上一張">‹</button>
@@ -919,7 +947,7 @@ body.returning main>header+.mycar{margin-top:10px}
   <p class="note" id="footnote"></p>
     <div class="foot">
     <span><span class="ver" id="ver">版本載入中…</span><button id="force" class="vlink" type="button">重新整理</button></span>
-    <span class="footbtns"><button class="btn" type="button" id="footMem">會員中心</button><button class="btn" type="button" id="footOrders">查詢訂單</button><a class="btn" href="https://www.instagram.com/slrc_tw/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="btn lineapp lineoa" id="footOA" href="#" target="_blank" rel="noopener noreferrer" hidden>LINE 官方帳號</a></span>
+    <span class="footbtns"><button class="btn" type="button" id="footMem">會員中心</button><button class="btn" type="button" id="footOrders">查詢訂單</button><button class="btn" type="button" id="footMatch" hidden>幫我配</button><a class="btn" href="https://www.instagram.com/slrc_tw/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="btn lineapp lineoa" id="footOA" href="#" target="_blank" rel="noopener noreferrer" hidden>LINE 官方帳號</a></span>
   </div>
     <nav class="footlinks" aria-label="網站導覽"><a href="p/">全部零件目錄</a><a href="/guide/">改裝攻略</a><a href="/kit/">自組KIT選配表</a><a href="/vip/">會員權益</a><a href="/returns/">退換貨政策</a></nav>
     <div class="paylogos" aria-label="付款方式"><span class="pl">付款方式</span><img src="/images/jkopay-logo.png" alt="街口支付" width="92" height="38" loading="lazy" decoding="async"><span class="pm">銀行轉帳</span><span class="pm">面交付款</span></div>
@@ -954,6 +982,10 @@ body.returning main>header+.mycar{margin-top:10px}
 <aside class="drawer" id="mdrawer" role="dialog" aria-modal="true" aria-labelledby="mbTitle" aria-hidden="true">
   <div class="dhead"><h2 id="mbTitle">會員中心</h2><button id="mbClose" class="btn" type="button">關閉</button></div>
   <div class="dbody mbody" id="mbBody"></div>
+</aside>
+<aside class="drawer" id="mtdrawer" role="dialog" aria-modal="true" aria-labelledby="mtTitle" aria-hidden="true">
+  <div class="dhead"><h2 id="mtTitle">幫我配</h2><button id="mtClose" class="btn" type="button">關閉</button></div>
+  <div class="dbody" id="mtBody"></div>
 </aside>
 <aside class="drawer" id="odrawer" role="dialog" aria-modal="true" aria-labelledby="ordTitle" aria-hidden="true">
   <div class="dhead"><h2 id="ordTitle">我的訂單</h2><button id="ordClose" class="btn" type="button">關閉</button></div>
@@ -5191,7 +5223,7 @@ function renderNav() {
   if ((data.notice || []).length || (data.faq || []).length) add("須知與問答", $("secFaq"));
   markNav(); syncActive(); renderQlinks(nStock);
 }
-const QL_IC = {"mem": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6\"/>", "cat": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/>", "hot": "<path d=\"M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1.2-3.6 2.5-4.6.2 1.6.9 2.6 2 3.1C11 9 11.2 5.5 12 3z\"/>", "box": "<path d=\"M3 7l9-4 9 4-9 4-9-4z\"/><path d=\"M3 7v10l9 4 9-4V7\"/><path d=\"M12 11v10\"/>", "all": "<path d=\"M4 6h16M4 12h16M4 18h10\"/>", "cam": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.5\"/><path d=\"M8.5 7l1.5-3h4l1.5 3\"/>", "faq": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7\"/><circle cx=\"12\" cy=\"17\" r=\".6\" fill=\"currentColor\"/>", "ord": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M9 8h6M9 12h6M9 16h4\"/>"};
+const QL_IC = {"mem": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6\"/>", "cat": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/>", "hot": "<path d=\"M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1.2-3.6 2.5-4.6.2 1.6.9 2.6 2 3.1C11 9 11.2 5.5 12 3z\"/>", "box": "<path d=\"M3 7l9-4 9 4-9 4-9-4z\"/><path d=\"M3 7v10l9 4 9-4V7\"/><path d=\"M12 11v10\"/>", "all": "<path d=\"M4 6h16M4 12h16M4 18h10\"/>", "cam": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.5\"/><path d=\"M8.5 7l1.5-3h4l1.5 3\"/>", "faq": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7\"/><circle cx=\"12\" cy=\"17\" r=\".6\" fill=\"currentColor\"/>", "fix": "<path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z\"/>", "ord": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M9 8h6M9 12h6M9 16h4\"/>"};
 function renderQlinks(nStock) {                      // 手機版圓角快捷按鈕列
   const box = $("qlinks"), mk = (key, label, fn, badge) => {
     const b = el("button", { type: "button" }, el("span", { className: "qi", innerHTML: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + QL_IC[key] + "</svg>" }), el("span", { textContent: label }));
@@ -5205,6 +5237,7 @@ function renderQlinks(nStock) {                      // 手機版圓角快捷按
   if (rows.length) out.push(mk("all", "全部零件", () => jumpTo($("secParts"))));
   if (!$("secReal").hidden) out.push(mk("cam", "出貨實拍", () => jumpTo($("secReal"))));
   if (!$("secFaq").hidden) out.push(mk("faq", "須知與問答", () => jumpTo($("secFaq"))));
+  if (ORDER_ENDPOINT) out.push(mk("fix", "幫我配", () => openMatch("qlink")));
   out.push(mk("mem", "會員中心", openMember));
   out.push(mk("ord", "查詢訂單", openOrders));
   if (LINE_OA_ID) out.push(el("a", { className: "ql-line", href: lineUrl(), target: "_blank", rel: "noopener noreferrer" }, el("span", { className: "qi", innerHTML: $("fabLine").innerHTML }), el("span", { textContent: "LINE 客服" })));
@@ -6573,6 +6606,96 @@ function readCatLink() {
 }
 readCatLink();
 addEventListener("hashchange", readCatLink);
+
+/* ---------- 幫我配：客人填車款、預算、方向 → 店家用專屬報價回一整包（幫我配.gs） ---------- */
+const MT_CARS = ["SCX30", "SCX24", "TRX-4M", "FCX24", "其他"];
+const MT_BUDGET = ["NT$1,000 以內", "NT$1,000–3,000", "NT$3,000–6,000", "NT$6,000 以上", "還不確定"];
+const MT_GOALS = ["攀爬抓地力", "外觀帥氣", "動力速度", "耐用保護", "燈光", "遙控電子", "幫我建議"];
+const MT_KEY = "slrc_match_v1";
+let mtState = null, mtBusy = false, mtDone = null;
+function mtLoad() {
+  if (mtState) return mtState;
+  let o = {}; try { o = JSON.parse(localStorage.getItem(MT_KEY) || "{}") || {}; } catch (e) {}
+  const siteCar = MT_CARS.includes(SITE.short) ? SITE.short : "SCX30";
+  mtState = { car: MT_CARS.includes(o.car) ? o.car : siteCar, carOther: o.carOther || "", budget: MT_BUDGET.includes(o.budget) ? o.budget : "",
+              goals: Array.isArray(o.goals) ? o.goals.filter(g => MT_GOALS.includes(g)) : [], done: o.done || "", more: o.more || "",
+              name: o.name || contactEls.name.value || "", phone: o.phone || contactEls.phone.value || "", lineId: o.lineId || contactEls.contact.value || "" };
+  return mtState;
+}
+function mtSave() { try { localStorage.setItem(MT_KEY, JSON.stringify(mtState)); } catch (e) {} }
+function mtOpts(name, list, multi) {
+  const st = mtLoad();
+  return el("div", { className: "opts" }, ...list.map(v => {
+    const i = el("input", { type: multi ? "checkbox" : "radio", name: "mt_" + name, value: v, checked: multi ? st[name].includes(v) : st[name] === v });
+    i.addEventListener("change", () => {
+      if (multi) st[name] = [...document.querySelectorAll('#mtBody input[name="mt_' + name + '"]:checked')].map(x => x.value);
+      else st[name] = v;
+      mtSave(); if (name === "car") renderMatch();
+    });
+    return el("label", null, i, el("span", { textContent: v }));
+  }));
+}
+function mtField(key, label, extra, area) {
+  const st = mtLoad();
+  const i = el(area ? "textarea" : "input", Object.assign({ value: st[key] }, area ? {} : { type: "text" }, extra || {}));
+  i.addEventListener("input", () => { st[key] = i.value; mtSave(); });
+  return el("label", { className: "f" }, label, i);
+}
+function renderMatch(err) {
+  const box = $("mtBody"), st = mtLoad();
+  if (mtDone) {
+    const lineMsg = "幫我配 " + mtDone.id;
+    box.replaceChildren(el("div", { className: "mtf" }, el("div", { className: "ok" },
+      el("b", { textContent: "✓ 收到了！編號 " + mtDone.id }),
+      el("span", { textContent: mtDone.line
+        ? "你的手機已經綁定 LINE 通知，我們配好後會直接用 LINE 把報價連結傳給你，點開就能下單。"
+        : "我們通常 1～2 天內回覆。為了把報價連結傳給你，請加我們的 LINE 官方帳號，並傳「" + lineMsg + "」給我們。" }),
+      ...(!mtDone.line && LINE_OA_ID ? [el("a", { className: "btn primary", href: lineUrl(), target: "_blank", rel: "noopener noreferrer", textContent: "加 LINE 官方帳號" })] : []),
+      ...(!mtDone.line ? [el("button", { className: "btn", type: "button", textContent: "複製「" + lineMsg + "」", onclick: e => { try { navigator.clipboard.writeText(lineMsg); e.target.textContent = "✓ 已複製，貼到 LINE 傳給我們"; } catch (x) {} } })] : []),
+      el("button", { className: "btn", type: "button", textContent: "再填一筆", onclick: () => { mtDone = null; renderMatch(); } }))));
+    return;
+  }
+  const send = el("button", { className: "btn primary", type: "button", textContent: mtBusy ? "送出中…" : "送出，幫我配", disabled: mtBusy });
+  send.addEventListener("click", sendMatch);
+  box.replaceChildren(el("div", { className: "mtf" },
+    el("p", { className: "lead", textContent: "不用自己研究規格。告訴我們你的車和想要的感覺，我們挑好一整包、附上價格傳給你；看了喜歡再下單，不喜歡也沒關係。" }),
+    el("fieldset", null, el("legend", { textContent: "你的車" }), mtOpts("car", MT_CARS),
+      ...(st.car === "其他" ? [mtField("carOther", "車款名稱", { maxLength: 30, placeholder: "例如 Element Enduro24" })] : [])),
+    el("fieldset", null, el("legend", { textContent: "預算（這次想花多少）" }), mtOpts("budget", MT_BUDGET)),
+    el("fieldset", null, el("legend", null, "想改的方向", el("small", { textContent: "可以多選" })), mtOpts("goals", MT_GOALS, true)),
+    mtField("done", "已經改過什麼（選填，避免重複推薦）", { maxLength: 300, placeholder: "例如 換了黃銅輪框、原廠馬達" }, true),
+    mtField("more", "其他想說的（選填）", { maxLength: 300, placeholder: "例如 想要黑色系、主要在室內攀爬" }, true),
+    mtField("name", "怎麼稱呼你（必填）", { maxLength: 30, autocomplete: "name" }),
+    mtField("phone", "手機（必填，用來找你的 LINE 通知或聯絡你）", { type: "tel", maxLength: 12, inputMode: "tel", autocomplete: "tel", placeholder: "例如 0912345678" }),
+    mtField("lineId", "LINE ID（選填）", { maxLength: 40 }),
+    el("input", { className: "hp", id: "mtHp", tabIndex: -1, autocomplete: "off", "aria-hidden": "true" }),
+    ...(err ? [el("p", { className: "err", role: "alert", textContent: err })] : []),
+    send));
+}
+async function sendMatch() {
+  const st = mtLoad();
+  if (!st.budget) return renderMatch("請選一個預算範圍");
+  if (!st.goals.length) return renderMatch("請至少選一個想改的方向");
+  if (!st.name.trim()) return renderMatch("請填寫怎麼稱呼你");
+  if (!isTwMobile(st.phone)) return renderMatch("手機請填 09 開頭的 10 碼");
+  mtBusy = true; renderMatch();
+  let r = null;
+  try { r = await api({ action: "match", car: st.car, carOther: st.carOther, budget: st.budget, goals: st.goals, done: st.done, more: st.more,
+                        name: st.name.trim(), phone: phoneOf(st.phone), lineId: st.lineId.trim(), website: ($("mtHp") || {}).value || "" }); } catch (e) {}
+  mtBusy = false;
+  if (!r || !r.ok) return renderMatch((r && r.error) || "送出失敗，請稍後再試，或直接用 LINE 官方帳號聯絡我們。");
+  mtDone = { id: r.id, line: !!r.line };
+  st.done = ""; st.more = ""; mtSave();
+  track("generate_lead", { method: "match", value: 0 });
+  renderMatch();
+}
+function openMatch(from) { renderMatch(); openD("mtdrawer"); track("match_open", { from: from || "" }); }
+$("mtClose").onclick = () => closeD();
+$("mtOpen").onclick = () => openMatch("banner"); $("footMatch").onclick = () => openMatch("foot");
+if (ORDER_ENDPOINT) { $("secMatch").hidden = false; $("footMatch").hidden = false; }
+function readMatchLink() { if (location.hash !== "#match" || !ORDER_ENDPOINT) return; history.replaceState(null, "", location.pathname + location.search); setTimeout(() => openMatch("link"), 300); }
+readMatchLink();
+addEventListener("hashchange", readMatchLink);
 if (wantStock) { history.replaceState(null, "", location.pathname + location.search); setTimeout(() => { if (!$("secStock").hidden) jumpTo($("secStock")); }, 400); }
 addEventListener("hashchange", readRoute);
 loadLiveStock();

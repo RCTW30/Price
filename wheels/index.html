@@ -771,6 +771,30 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
 .mbord .btn{min-height:34px;padding:0 12px;font-size:13px}
 .mbord .rbtns{display:flex;gap:6px}
 .mbord.cx{opacity:.55}
+.mtban{display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,var(--accent-dim),transparent 70%),var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.mtban .mtic{flex:none;width:46px;height:46px;border-radius:14px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:24px}
+.mtban div{flex:1;min-width:0}.mtban b{display:block;font-size:16px}.mtban small{display:block;color:var(--mute);font-size:13px;margin-top:2px;line-height:1.45}
+.mtban .btn{flex:none}
+@media (max-width:560px){.mtban{flex-wrap:wrap}.mtban .btn{width:100%}}
+.mtf{display:grid;gap:14px;padding:16px 16px 28px}
+.mtf p.lead{margin:0;color:var(--mute);font-size:14px;line-height:1.6}
+.mtf fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+.mtf legend{font-size:14px;font-weight:700;margin-bottom:8px;padding:0}
+.mtf legend small{font-weight:400;color:var(--mute);margin-left:6px}
+.mtf .opts{display:flex;flex-wrap:wrap;gap:8px}
+.mtf .opts label{position:relative;cursor:pointer}
+.mtf .opts input{position:absolute;opacity:0;pointer-events:none}
+.mtf .opts span{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:var(--panel2);font-size:14px}
+.mtf .opts input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.mtf .opts input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.mtf label.f{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.mtf input[type=text],.mtf input[type=tel],.mtf textarea{font:inherit;font-size:16px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);width:100%;box-sizing:border-box}
+.mtf textarea{min-height:70px;resize:vertical}
+.mtf .err{color:var(--danger);font-size:14px;margin:0}
+.mtf .ok{background:var(--accent-dim);border:1px solid var(--accent);border-radius:14px;padding:16px;display:grid;gap:10px;line-height:1.6}
+.mtf .ok b{font-size:17px}
+.mtf .ok a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--accent-ink)}
+.mtf .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .mbform{display:grid;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
 .mbform label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
 .mbform input{font:inherit;font-size:16px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
@@ -888,6 +912,10 @@ body.returning main>header+.mycar{margin-top:10px}
     <div class="bundles" id="bundles"></div>
   </section>
 
+  <section class="sec" id="secMatch" hidden>
+    <div class="mtban"><span class="mtic" aria-hidden="true">🧰</span><div><b>不知道要改什麼？讓我們幫你配</b><small>告訴我們車款、預算和想改的方向，我們挑好一整包、附價格傳給你，點開就能直接下單。</small></div><button class="btn primary" type="button" id="mtOpen">幫我配</button></div>
+  </section>
+
   <div class="hero" id="hero" hidden>
       <div class="track" id="heroTrack" aria-label="實車照片"></div>
       <button class="nav prev" id="heroPrev" type="button" aria-label="上一張">‹</button>
@@ -919,7 +947,7 @@ body.returning main>header+.mycar{margin-top:10px}
   <p class="note" id="footnote"></p>
     <div class="foot">
     <span><span class="ver" id="ver">版本載入中…</span><button id="force" class="vlink" type="button">重新整理</button></span>
-    <span class="footbtns"><button class="btn" type="button" id="footMem">會員中心</button><button class="btn" type="button" id="footOrders">查詢訂單</button><a class="btn" href="https://www.instagram.com/slrc_tw/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="btn lineapp lineoa" id="footOA" href="#" target="_blank" rel="noopener noreferrer" hidden>LINE 官方帳號</a></span>
+    <span class="footbtns"><button class="btn" type="button" id="footMem">會員中心</button><button class="btn" type="button" id="footOrders">查詢訂單</button><button class="btn" type="button" id="footMatch" hidden>幫我配</button><a class="btn" href="https://www.instagram.com/slrc_tw/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="btn lineapp lineoa" id="footOA" href="#" target="_blank" rel="noopener noreferrer" hidden>LINE 官方帳號</a></span>
   </div>
     <nav class="footlinks" aria-label="網站導覽"><a href="p/">全部零件目錄</a><a href="/guide/">改裝攻略</a><a href="/kit/">自組KIT選配表</a><a href="/vip/">會員權益</a><a href="/returns/">退換貨政策</a></nav>
     <div class="paylogos" aria-label="付款方式"><span class="pl">付款方式</span><img src="/images/jkopay-logo.png" alt="街口支付" width="92" height="38" loading="lazy" decoding="async"><span class="pm">銀行轉帳</span><span class="pm">面交付款</span></div>
@@ -954,6 +982,10 @@ body.returning main>header+.mycar{margin-top:10px}
 <aside class="drawer" id="mdrawer" role="dialog" aria-modal="true" aria-labelledby="mbTitle" aria-hidden="true">
   <div class="dhead"><h2 id="mbTitle">會員中心</h2><button id="mbClose" class="btn" type="button">關閉</button></div>
   <div class="dbody mbody" id="mbBody"></div>
+</aside>
+<aside class="drawer" id="mtdrawer" role="dialog" aria-modal="true" aria-labelledby="mtTitle" aria-hidden="true">
+  <div class="dhead"><h2 id="mtTitle">幫我配</h2><button id="mtClose" class="btn" type="button">關閉</button></div>
+  <div class="dbody" id="mtBody"></div>
 </aside>
 <aside class="drawer" id="odrawer" role="dialog" aria-modal="true" aria-labelledby="ordTitle" aria-hidden="true">
   <div class="dhead"><h2 id="ordTitle">我的訂單</h2><button id="ordClose" class="btn" type="button">關閉</button></div>
@@ -1068,7 +1100,7 @@ body.returning main>header+.mycar{margin-top:10px}
 <script type="application/json" id="site">{"id": "wheels", "model": "INJORA 輪框輪胎", "short": "輪框輪胎", "cars": [], "links": [["SCX30", "../"], ["SCX24", "../scx24/"], ["TRX-4M", "../trx4m/"], ["輪框／輪胎", "./", 1], ["改裝攻略", "../guide/"], ["自組KIT選配表", "../kit/"], ["會員權益", "../vip/"]], "asset": "../"}</script>
 <script type="application/json" id="data">
 {
- "version": "1.2",
+ "version": "1.3",
  "updated": "2026-12-08",
  "footnote": "價格依各品牌官網售價換算，若官網調價或匯率大幅變動，會在確認訂單時先告知；山陵RC選物保留最終報價權利。",
  "imageBase": "https://www.injora.com/cdn/shop/files/",
@@ -2517,7 +2549,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪框輪胎組",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_193d176a-606a-4efe-8313-cd45028ef642.jpg?v=1787640241",
      "url": "https://www.injora.com/products/injora-0-75-44-16mm-aluminum-wheels-set-for-1-32-redcat-ascent-32-w7502",
-     "slug": "w7502-627f9f"
+     "slug": "w7502-627f9f",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_193d176a-606a-4efe-8313-cd45028ef642.jpg?v=1787640241&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07910_d2fd5093-2b65-4e72-b1aa-f53ebaae5f38.jpg?v=1787640241&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07930_feee49e4-0a75-4632-8fbe-338117168780.jpg?v=1787640242&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07921_c226f8c2-9bfe-42a6-880e-ff8ccc204d55.jpg?v=1787640242&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07928_81b3cf70-2ae4-4830-a1f3-736d1397d984.jpg?v=1787640242&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07929_1e8b0454-8b4e-40ad-9b08-20a7fbdf4d15.jpg?v=1787640242&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -2532,7 +2572,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪框輪胎組",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_6c2f8731-5556-4c32-b79d-fada3705e72b.jpg?v=1787640243",
      "url": "https://www.injora.com/products/injora-0-75-44-16mm-aluminum-wheels-set-for-1-32-redcat-ascent-32-w7501",
-     "slug": "w7501-00df22"
+     "slug": "w7501-00df22",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_6c2f8731-5556-4c32-b79d-fada3705e72b.jpg?v=1787640243&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07910_722ec11d-b2bd-43ac-801f-49b02391cd60.jpg?v=1787640243&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07930.jpg?v=1787640243&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07921_bbd07404-055d-4adf-95ab-fadf95b47a23.jpg?v=1787640243&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07928_ca09e261-0de0-4f70-8c82-7cc574722290.jpg?v=1787640243&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07929_68fa6399-d143-4ca8-8da9-6aa1a642584b.jpg?v=1787640243&width=800"
+     ]
     }
    ]
   },
@@ -3035,7 +3083,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪框",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_c3cfa596-ef93-4550-8bf8-9ce5e780597f.jpg?v=1794464646",
      "url": "https://www.injora.com/products/injora-1-0-talo6-aluminum-3-5mm-offset-beadlock-wheels-for-micro-crawlers-w1033",
-     "slug": "w1033-d0d208"
+     "slug": "w1033-d0d208",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_c3cfa596-ef93-4550-8bf8-9ce5e780597f.jpg?v=1794464646&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/W1033BK.jpg?v=1794464565&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01839.jpg?v=1794464698&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01887_125cce7c-7dcb-471e-8500-ed13b55dc0f0.jpg?v=1794464831&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC02046-1.jpg?v=1794464698&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC02106-1.jpg?v=1794464698&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -3050,7 +3106,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪框",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07767.jpg?v=1792138355",
      "url": "https://www.injora.com/products/injora-1-0-aluminum-beadlock-wheels-for-micro-crawlers-w1030-2-5mm-offset",
-     "slug": "w1030-8a67eb"
+     "slug": "w1030-8a67eb",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07767.jpg?v=1792138355&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07764.jpg?v=1792138409&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07768_b9831e49-3803-4ece-880f-146457f16e82.jpg?v=1792138409&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07856-1.jpg?v=1792138409&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07848-1.jpg?v=1792138409&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07774.jpg?v=1792138409&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -3065,7 +3129,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪框",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_86d3a1ca-6f31-4ab1-98a2-5194823d9b57.jpg?v=1787640139",
      "url": "https://www.injora.com/products/injora-deep-dish-aluminum-brass-1-0-beadlock-wheels-for-1-24-1-18-rc-crawler",
-     "slug": "w1015-11bff8"
+     "slug": "w1015-11bff8",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_86d3a1ca-6f31-4ab1-98a2-5194823d9b57.jpg?v=1787640139&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC03201_f449372f-e0ef-42b8-8c68-d6868013d6e6.jpg?v=1787640139&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC03186_3e300ec3-7c6b-4e26-8cfb-34bf6a363d40.jpg?v=1787640139&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC03191_2e0c1045-74e6-4e70-bceb-aa9808ea8592.jpg?v=1787640139&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC03192_efa6696a-4425-4a30-9342-f547ed746f23.jpg?v=1787640139&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC03594-1_26945511-385d-460c-a69a-9361b2d40f34.jpg?v=1787640139&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -3103,7 +3175,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪框",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQW-MW1014SR.jpg?v=1787640685",
      "url": "https://www.injora.com/products/injora-moduwheel-1-0-brass-amp-aluminum-beadlock-wheels-for-1-18-1-24-rc-crawlers",
-     "slug": "mw1014-3d6433"
+     "slug": "mw1014-3d6433",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQW-MW1014SR.jpg?v=1787640685&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00185.jpg?v=1787640685&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00167.jpg?v=1787640685&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00179.jpg?v=1787640685&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00182_bd316878-4560-4df4-8c0c-8318230b7d8f.jpg?v=1787640685&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00206.jpg?v=1787640685&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -3164,7 +3244,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪框",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQW-1110.jpg?v=1787640776",
      "url": "https://www.injora.com/products/injora-1-0-35g-pcs-brass-beadlock-wheels-offset-4-7mm-for-1-24-1-18-rc-crawler-w1010",
-     "slug": "w1110-01d370"
+     "slug": "w1110-01d370",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQW-1110.jpg?v=1787640776&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC09405.jpg?v=1787640776&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC09418_dc00f189-db2f-48cd-a400-19e81221ae6f.jpg?v=1787640776&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC09670-1_64693fbc-65b0-4d87-a324-1ba83a7ff1d8.jpg?v=1787640776&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC09626-1.jpg?v=1787640776&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC09485_e9bfd91b-41c4-49b5-a6f2-64ae291792d1.jpg?v=1787640776&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -3225,7 +3313,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪框",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQW-1012BK_b59ae172-76a1-4875-b669-11642c580b7b.jpg?v=1787640748",
      "url": "https://www.injora.com/products/injora-1-0-aluminum-beadlock-wheels-for-1-24-1-18-rc-crawler-w1012",
-     "slug": "w1012-863860"
+     "slug": "w1012-863860",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQW-1012BK_b59ae172-76a1-4875-b669-11642c580b7b.jpg?v=1787640748&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01906_22ee12f0-d652-4665-8955-dd05451a3dc0.jpg?v=1787640748&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01804_e95d50d1-8749-4298-af24-4f001b4ec90b.jpg?v=1787640748&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01862.jpg?v=1787640748&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01893_4609af13-f026-4b19-9f40-525f5e6fd04c.jpg?v=1787640748&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC02426.jpg?v=1787640748&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -3240,7 +3336,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪框",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08776.jpg?v=1790589466",
      "url": "https://www.injora.com/products/injora-1-0-aluminum-beadlock-wheels-for-1-24-1-18-rc-crawler-w1013",
-     "slug": "w1013-701ba3"
+     "slug": "w1013-701ba3",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08776.jpg?v=1790589466&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC01794.jpg?v=1790589466&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08778.jpg?v=1790589466&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08951-1.jpg?v=1790589466&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08936-1.jpg?v=1790589466&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08774.jpg?v=1790589466&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -3255,7 +3359,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪框",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQW-1011_2b875429-cac3-4ceb-8661-08e49998b950.jpg?v=1787640772",
      "url": "https://www.injora.com/products/injora-1-0-40g-pcs-brass-beadlock-wheels-offset-4-7mm-for-1-24-1-18-rc-crawler",
-     "slug": "w1011-34f2b7"
+     "slug": "w1011-34f2b7",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQW-1011_2b875429-cac3-4ceb-8661-08e49998b950.jpg?v=1787640772&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00754.jpg?v=1787640773&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00761_95b4f9eb-0d47-4fd7-b2da-66f033c236ed.jpg?v=1787640772&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00851.jpg?v=1787640772&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00864.jpg?v=1787640772&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00771_8f325591-d389-4770-99d7-04cf285be978.jpg?v=1787640772&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -3270,7 +3382,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪框",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/W1109_5caede26-b98d-43f4-b3ba-263ef81a84df.jpg?v=1787640791",
      "url": "https://www.injora.com/products/injora-1-0-plus-brass-beadlock-wheel-rim-for-1-24-1-18-rc-crawler-trx4m-ascent18-scx24-fcx24-w1109",
-     "slug": "w1109-b50a3c"
+     "slug": "w1109-b50a3c",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/W1109_5caede26-b98d-43f4-b3ba-263ef81a84df.jpg?v=1787640791&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC09045_4f8c19a8-6eaf-43c6-ac8e-be45908df6cf.jpg?v=1787640791&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08980_45e62909-b1fd-4b4f-8ef3-0b2695c25bbf.jpg?v=1787640791&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08987_271ce0b9-e9e2-4a4b-a073-91a84577e2f7.jpg?v=1787640791&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC09095-1.jpg?v=1787640791&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC09101-1.jpg?v=1787640791&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -3331,7 +3451,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪框",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/black_7_7d3c4dc5-9ae8-47a1-a9be-ee48e38b87b8.jpg?v=1787641102",
      "url": "https://www.injora.com/products/injora-4pcs-1-0-6-spoke-cnc-aluminum-beadlock-wheel-rim-for-1-24-rc-crawlers-w1006",
-     "slug": "w1006-e508e3"
+     "slug": "w1006-e508e3",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/black_7_7d3c4dc5-9ae8-47a1-a9be-ee48e38b87b8.jpg?v=1787641102&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/black_3.jpg?v=1787641102&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/black_7_ce466aac-76f3-42aa-aa52-915f75829682.jpg?v=1787641102&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/black_6.jpg?v=1787641102&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/black_5_22f865c4-6972-4546-b090-f56fb0266ce6.jpg?v=1787641102&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/black_1.jpg?v=1787641102&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -3443,7 +3571,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪胎",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC04966_7c80ea68-91b9-49f2-8eb3-91d01c25e372.jpg?v=1792054387",
      "url": "https://www.injora.com/products/injora-1-3-72-24mm-xhx-pin-v2-tires-t1321-4",
-     "slug": "t1321-e74dd2"
+     "slug": "t1321-e74dd2",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC04966_7c80ea68-91b9-49f2-8eb3-91d01c25e372.jpg?v=1792054387&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_811f555b-64ae-4afd-8eec-296700c94fac.jpg?v=1792054397&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_d25c133e-14e8-4a94-9ca2-c382f5ee7dcc.jpg?v=1792054397&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/3_50e91aa9-beb8-4f2f-8b00-56465498375a.jpg?v=1792054397&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/4_3adf717b-18fd-46ff-901d-a49b721cf902.jpg?v=1792054397&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC05137-1.jpg?v=1792054397&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -3458,7 +3594,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪胎",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQT-1311_595db0c5-3d67-49bd-926f-dcb447428668.jpg?v=1787640432",
      "url": "https://www.injora.com/products/injora-1-3-70-26mm-rock-crawling-tires-t1311",
-     "slug": "t1311-2f3057"
+     "slug": "t1311-2f3057",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQT-1311_595db0c5-3d67-49bd-926f-dcb447428668.jpg?v=1787640432&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC03533_773198c1-6df0-4a7f-95af-9d9a99db4248.jpg?v=1787640432&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_73c9fc3e-5381-4f5d-a39a-a6cd46807d1a.jpg?v=1787640432&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/4_946943f9-cbb1-4f6d-a4e9-5520b5ea3d73.jpg?v=1787640432&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/3_b72535bc-a125-4328-8ed6-a8c3ed3e922a.jpg?v=1787640432&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/5_c0fe9539-1993-4865-b893-5e02d2d81ac9.jpg?v=1787640432&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -3473,7 +3617,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪胎",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQT-1325_4d184a4a-e589-4a8c-96e0-b3f2e4743be1.jpg?v=1787640395",
      "url": "https://www.injora.com/products/injora-1-3-70-26mm-maverix-r-t-tires-for-1-18-1-24-rc-crawlers-t1325",
-     "slug": "t1325-93b52e"
+     "slug": "t1325-93b52e",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQT-1325_4d184a4a-e589-4a8c-96e0-b3f2e4743be1.jpg?v=1787640395&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC06533_ef4c1196-2b91-41e4-b527-95b0a929bcc4.jpg?v=1787640395&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_00bfc2fa-ed62-4e45-a0f6-15bbb48f8473.jpg?v=1787640395&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/4_b0abb1fb-4886-431b-b31b-89618ec45d9f.jpg?v=1787640395&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/3_7aed60eb-2bcf-4ca4-9de2-a7aa846fef03.jpg?v=1787640395&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC06778_239ebbe4-ee27-4492-a57a-f2fa05c9f856.jpg?v=1787640395&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -3488,7 +3640,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪胎",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/AX-T1350.jpg?v=1787640680",
      "url": "https://www.injora.com/products/injora-1-3-68-24mm-s4-tires-for-1-18-1-24-rc-crawlers-t1350",
-     "slug": "t1350-5e712e"
+     "slug": "t1350-5e712e",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/AX-T1350.jpg?v=1787640680&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00593_1.jpg?v=1787640681&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_003ca903-03c9-4c6d-882c-5465ddbbf9e1.jpg?v=1787640680&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/20250306-175905.jpg?v=1787640680&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/3_8494f6a5-df3b-4b08-99c2-8839c6a6621e.jpg?v=1787640680&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/5_77981a14-95f8-4a39-9806-5b0e0ee128e3.jpg?v=1787640680&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -3503,7 +3663,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪胎",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQT-1319.jpg?v=1787640938",
      "url": "https://www.injora.com/products/injora-swamp-claw-1-3-m-t-tires-4-70mm",
-     "slug": "t1319-1dd0d1"
+     "slug": "t1319-1dd0d1",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQT-1319.jpg?v=1787640938&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/IMG_3996_553eca9f-c111-486b-8551-af0c172c8cea.jpg?v=1787640938&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_11abf0c5-dd8f-4c1f-b38d-5e3069329bc4.jpg?v=1787640938&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/4_009c6d6d-e48b-42be-98a1-7f95174a0641.jpg?v=1787640938&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/3_a50d8efe-2993-40b1-bdf7-1b9c3f5c5d87.jpg?v=1787640938&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/IMG_4003_fb8a1a4c-373a-4399-b8f4-22e30c9b88ed.jpg?v=1787640938&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -3518,7 +3686,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪胎",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQT-1320_060385dd-8b3d-4990-8a1f-b969b43e293d.jpg?v=1787640884",
      "url": "https://www.injora.com/products/injora-1-3-clingon-tires-4-70-26mm",
-     "slug": "t1320-6e1843"
+     "slug": "t1320-6e1843",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQT-1320_060385dd-8b3d-4990-8a1f-b969b43e293d.jpg?v=1787640884&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/IMG_0028.jpg?v=1787640884&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/4_d8ee07a4-a4c7-46f9-80e9-c9caad790099.jpg?v=1787640884&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/3_a35e5aaa-0c42-4c85-bbea-d635391e86be.jpg?v=1787640884&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/5_429a3944-a1ac-4611-97d1-5f48a45be6de.jpg?v=1787640884&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_b76ab038-baec-4f53-abbc-2af8f2f09401.jpg?v=1787640884&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -3533,7 +3709,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪胎",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC02178_34c21b76-22d6-46b4-af1f-1d5d53a46ace.jpg?v=1787640752",
      "url": "https://www.injora.com/products/injora-obsidian-1-3-rock-crawling-tires-4-64-24mm",
-     "slug": "t1323-af121c"
+     "slug": "t1323-af121c",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC02178_34c21b76-22d6-46b4-af1f-1d5d53a46ace.jpg?v=1787640752&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_20b8fc55-afae-4f9a-87ad-489cec889560.jpg?v=1787640753&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/3_7e405482-7c1d-406e-869d-2e74e190c9bf.jpg?v=1787640753&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/4_cba29e09-9502-4c09-be07-810eaa25db00.jpg?v=1787640753&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/5_da970c4c-8d27-42a3-bf66-5e24b663157e.jpg?v=1787640752&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_86bdbb25-48c9-4097-8fae-b01b53eb9992.jpg?v=1787640753&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -3548,7 +3732,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪胎",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQT-1314_077ee4c2-0bf6-4344-b523-6cc251f8468f.jpg?v=1787640770",
      "url": "https://www.injora.com/products/injora-king-trekker-1-3-tires-4-70-27mm",
-     "slug": "t1314-24bc25"
+     "slug": "t1314-24bc25",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQT-1314_077ee4c2-0bf6-4344-b523-6cc251f8468f.jpg?v=1787640770&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00422_1_0b53cd89-0a9c-4ed9-9164-4f9523e2cc89.jpg?v=1787640770&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_ddf49757-f3f9-442e-bd5b-5c0268f335ca.jpg?v=1787640770&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/4_dedce072-15a2-4d0c-8801-cd30af1c6bdf.jpg?v=1787640770&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/3_73944e8f-f55e-467c-a76c-02d2f99a6927.jpg?v=1787640770&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00884_301c5904-d51f-4ad5-a93a-e6081cd291f9.jpg?v=1787640770&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -3563,7 +3755,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪胎＋內襯組",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQT-1319-1370YE_6efd3ae6-0afe-4177-8d6f-4b48c1720e9b.jpg?v=1787640764",
      "url": "https://www.injora.com/products/injora-1-3-70-27mm-swamp-claw-tires-silicone-rubber-inserts-combo-4",
-     "slug": "yqt-1319-1370ye-273b4e"
+     "slug": "yqt-1319-1370ye-273b4e",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQT-1319-1370YE_6efd3ae6-0afe-4177-8d6f-4b48c1720e9b.jpg?v=1787640764&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/4_2_07ad3148-5886-4930-a61f-06bd0e485b2e.jpg?v=1787640764&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_1_586f476b-daed-4523-ab35-dd2e034b5411.jpg?v=1787640764&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/3_1_d1d66f77-793e-4985-81f0-06310270be13.jpg?v=1787640764&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/4_1_698d56ef-6d21-4dbf-b15d-3a898d8b20b2.jpg?v=1787640764&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/5_1_82469c59-2b6a-4682-a337-57f25647b848.jpg?v=1787640764&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -3578,7 +3778,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪胎＋內襯組",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQT-1320-1370YE_ec5b8f28-65a8-454d-820d-f62c809d9aa0.jpg?v=1787640763",
      "url": "https://www.injora.com/products/injora-1-3-70-26mm-cling-on-tires-silicone-rubber-inserts-combo-4",
-     "slug": "yqt-1320-1370ye-95456b"
+     "slug": "yqt-1320-1370ye-95456b",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQT-1320-1370YE_ec5b8f28-65a8-454d-820d-f62c809d9aa0.jpg?v=1787640763&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/5_2_9fc01a5c-bb6a-4211-94b5-f20ccc90e1df.jpg?v=1787640762&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_1_d7a8b1e5-9ef4-4e93-ade3-cb6a07086771.jpg?v=1787640762&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/3_1_507dce0a-cba7-447a-bb75-1c6273d19a31.jpg?v=1787640762&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/4_1_efddfc81-dcbd-4a89-bfc1-c9320f888f01.jpg?v=1787640762&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/5_1_05c18888-660c-4ec9-b7c9-bf816a556deb.jpg?v=1787640763&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -3593,7 +3801,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪框",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_9f560e39-0e9d-4c26-88d7-123826527314.jpg?v=1787640197",
      "url": "https://www.injora.com/products/injora-1-3-aluminum-beadlock-wheels-for-1-18-1-24-rc-crawler-w1314",
-     "slug": "w1314-7cf0c5"
+     "slug": "w1314-7cf0c5",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_9f560e39-0e9d-4c26-88d7-123826527314.jpg?v=1787640197&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC09000_97fbb8d0-c943-4e2f-a570-d23729a05489.jpg?v=1787640197&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08966_105a108e-56d3-4f09-a6cc-60ffcc6adb6a.jpg?v=1787640197&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08997_961fd51c-6279-4269-997e-8e590927e616.jpg?v=1787640197&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08995.jpg?v=1787640197&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC09005_611577de-76ef-4345-8f25-0f393b88a8fb.jpg?v=1787640197&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -3608,7 +3824,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪框",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_9f560e39-0e9d-4c26-88d7-123826527314.jpg?v=1787640197",
      "url": "https://www.injora.com/products/injora-1-3-aluminum-beadlock-wheels-for-1-18-1-24-rc-crawler-w1314",
-     "slug": "w1314-7cf0c5"
+     "slug": "w1314-7cf0c5",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_9f560e39-0e9d-4c26-88d7-123826527314.jpg?v=1787640197&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC09000_97fbb8d0-c943-4e2f-a570-d23729a05489.jpg?v=1787640197&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08966_105a108e-56d3-4f09-a6cc-60ffcc6adb6a.jpg?v=1787640197&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08997_961fd51c-6279-4269-997e-8e590927e616.jpg?v=1787640197&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC08995.jpg?v=1787640197&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC09005_611577de-76ef-4345-8f25-0f393b88a8fb.jpg?v=1787640197&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -3623,7 +3847,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪框",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_a77cd029-5883-49c0-87ea-2e101b9eff3d.jpg?v=1787640473",
      "url": "https://www.injora.com/products/injora-moduwheel-1-3-aluminum-beadlock-wheels-negative-offset-for-1-18-1-24-rc-crawlers",
-     "slug": "w1316-cc9d1f"
+     "slug": "w1316-cc9d1f",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_a77cd029-5883-49c0-87ea-2e101b9eff3d.jpg?v=1787640473&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00734_e53d44d7-5163-48ab-a688-4ce291d51701.jpg?v=1787640473&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/1_c85978d5-4e29-4b87-9533-f998a4b9adbf.jpg?v=1787640473&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/2_78131971-00ac-4562-9cb0-964a22e95b2a.jpg?v=1787640473&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC09428_2d55859b-592e-4c52-876d-b5b695edecb6.jpg?v=1787640473&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC00708_d81b39ae-491b-4efb-8c2c-dd29f560779d.jpg?v=1787640473&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -3638,7 +3870,15 @@ body.returning main>header+.mycar{margin-top:10px}
      "sub": "輪框",
      "image": "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQW-1313SB.jpg?v=1787640527",
      "url": "https://www.injora.com/products/injora-5-25mm-offset-1-3-aluminium-beadlock-wheels-for-1-24-1-18-rc-crawler-w1313",
-     "slug": "w1313-35a47c"
+     "slug": "w1313-35a47c",
+     "imgs": [
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/YQW-1313SB.jpg?v=1787640527&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC06654.jpg?v=1787640527&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC06645.jpg?v=1787640527&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC06596_b7a25152-0985-40a1-a0a2-c4d9fa0fccf6.jpg?v=1787640527&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07224-1.jpg?v=1787640527&width=800",
+      "https://cdn.shopify.com/s/files/1/0832/8940/7746/files/DSC07226-1.jpg?v=1787640527&width=800"
+     ]
     },
     {
      "brand": "INJORA",
@@ -5010,7 +5250,7 @@ function renderNav() {
   if ((data.notice || []).length || (data.faq || []).length) add("須知與問答", $("secFaq"));
   markNav(); syncActive(); renderQlinks(nStock);
 }
-const QL_IC = {"mem": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6\"/>", "cat": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/>", "hot": "<path d=\"M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1.2-3.6 2.5-4.6.2 1.6.9 2.6 2 3.1C11 9 11.2 5.5 12 3z\"/>", "box": "<path d=\"M3 7l9-4 9 4-9 4-9-4z\"/><path d=\"M3 7v10l9 4 9-4V7\"/><path d=\"M12 11v10\"/>", "all": "<path d=\"M4 6h16M4 12h16M4 18h10\"/>", "cam": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.5\"/><path d=\"M8.5 7l1.5-3h4l1.5 3\"/>", "faq": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7\"/><circle cx=\"12\" cy=\"17\" r=\".6\" fill=\"currentColor\"/>", "ord": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M9 8h6M9 12h6M9 16h4\"/>"};
+const QL_IC = {"mem": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6\"/>", "cat": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/>", "hot": "<path d=\"M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1.2-3.6 2.5-4.6.2 1.6.9 2.6 2 3.1C11 9 11.2 5.5 12 3z\"/>", "box": "<path d=\"M3 7l9-4 9 4-9 4-9-4z\"/><path d=\"M3 7v10l9 4 9-4V7\"/><path d=\"M12 11v10\"/>", "all": "<path d=\"M4 6h16M4 12h16M4 18h10\"/>", "cam": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.5\"/><path d=\"M8.5 7l1.5-3h4l1.5 3\"/>", "faq": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7\"/><circle cx=\"12\" cy=\"17\" r=\".6\" fill=\"currentColor\"/>", "fix": "<path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z\"/>", "ord": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M9 8h6M9 12h6M9 16h4\"/>"};
 function renderQlinks(nStock) {                      // 手機版圓角快捷按鈕列
   const box = $("qlinks"), mk = (key, label, fn, badge) => {
     const b = el("button", { type: "button" }, el("span", { className: "qi", innerHTML: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + QL_IC[key] + "</svg>" }), el("span", { textContent: label }));
@@ -5024,6 +5264,7 @@ function renderQlinks(nStock) {                      // 手機版圓角快捷按
   if (rows.length) out.push(mk("all", "全部零件", () => jumpTo($("secParts"))));
   if (!$("secReal").hidden) out.push(mk("cam", "出貨實拍", () => jumpTo($("secReal"))));
   if (!$("secFaq").hidden) out.push(mk("faq", "須知與問答", () => jumpTo($("secFaq"))));
+  if (ORDER_ENDPOINT) out.push(mk("fix", "幫我配", () => openMatch("qlink")));
   out.push(mk("mem", "會員中心", openMember));
   out.push(mk("ord", "查詢訂單", openOrders));
   if (LINE_OA_ID) out.push(el("a", { className: "ql-line", href: lineUrl(), target: "_blank", rel: "noopener noreferrer" }, el("span", { className: "qi", innerHTML: $("fabLine").innerHTML }), el("span", { textContent: "LINE 客服" })));
@@ -6392,6 +6633,96 @@ function readCatLink() {
 }
 readCatLink();
 addEventListener("hashchange", readCatLink);
+
+/* ---------- 幫我配：客人填車款、預算、方向 → 店家用專屬報價回一整包（幫我配.gs） ---------- */
+const MT_CARS = ["SCX30", "SCX24", "TRX-4M", "FCX24", "其他"];
+const MT_BUDGET = ["NT$1,000 以內", "NT$1,000–3,000", "NT$3,000–6,000", "NT$6,000 以上", "還不確定"];
+const MT_GOALS = ["攀爬抓地力", "外觀帥氣", "動力速度", "耐用保護", "燈光", "遙控電子", "幫我建議"];
+const MT_KEY = "slrc_match_v1";
+let mtState = null, mtBusy = false, mtDone = null;
+function mtLoad() {
+  if (mtState) return mtState;
+  let o = {}; try { o = JSON.parse(localStorage.getItem(MT_KEY) || "{}") || {}; } catch (e) {}
+  const siteCar = MT_CARS.includes(SITE.short) ? SITE.short : "SCX30";
+  mtState = { car: MT_CARS.includes(o.car) ? o.car : siteCar, carOther: o.carOther || "", budget: MT_BUDGET.includes(o.budget) ? o.budget : "",
+              goals: Array.isArray(o.goals) ? o.goals.filter(g => MT_GOALS.includes(g)) : [], done: o.done || "", more: o.more || "",
+              name: o.name || contactEls.name.value || "", phone: o.phone || contactEls.phone.value || "", lineId: o.lineId || contactEls.contact.value || "" };
+  return mtState;
+}
+function mtSave() { try { localStorage.setItem(MT_KEY, JSON.stringify(mtState)); } catch (e) {} }
+function mtOpts(name, list, multi) {
+  const st = mtLoad();
+  return el("div", { className: "opts" }, ...list.map(v => {
+    const i = el("input", { type: multi ? "checkbox" : "radio", name: "mt_" + name, value: v, checked: multi ? st[name].includes(v) : st[name] === v });
+    i.addEventListener("change", () => {
+      if (multi) st[name] = [...document.querySelectorAll('#mtBody input[name="mt_' + name + '"]:checked')].map(x => x.value);
+      else st[name] = v;
+      mtSave(); if (name === "car") renderMatch();
+    });
+    return el("label", null, i, el("span", { textContent: v }));
+  }));
+}
+function mtField(key, label, extra, area) {
+  const st = mtLoad();
+  const i = el(area ? "textarea" : "input", Object.assign({ value: st[key] }, area ? {} : { type: "text" }, extra || {}));
+  i.addEventListener("input", () => { st[key] = i.value; mtSave(); });
+  return el("label", { className: "f" }, label, i);
+}
+function renderMatch(err) {
+  const box = $("mtBody"), st = mtLoad();
+  if (mtDone) {
+    const lineMsg = "幫我配 " + mtDone.id;
+    box.replaceChildren(el("div", { className: "mtf" }, el("div", { className: "ok" },
+      el("b", { textContent: "✓ 收到了！編號 " + mtDone.id }),
+      el("span", { textContent: mtDone.line
+        ? "你的手機已經綁定 LINE 通知，我們配好後會直接用 LINE 把報價連結傳給你，點開就能下單。"
+        : "我們通常 1～2 天內回覆。為了把報價連結傳給你，請加我們的 LINE 官方帳號，並傳「" + lineMsg + "」給我們。" }),
+      ...(!mtDone.line && LINE_OA_ID ? [el("a", { className: "btn primary", href: lineUrl(), target: "_blank", rel: "noopener noreferrer", textContent: "加 LINE 官方帳號" })] : []),
+      ...(!mtDone.line ? [el("button", { className: "btn", type: "button", textContent: "複製「" + lineMsg + "」", onclick: e => { try { navigator.clipboard.writeText(lineMsg); e.target.textContent = "✓ 已複製，貼到 LINE 傳給我們"; } catch (x) {} } })] : []),
+      el("button", { className: "btn", type: "button", textContent: "再填一筆", onclick: () => { mtDone = null; renderMatch(); } }))));
+    return;
+  }
+  const send = el("button", { className: "btn primary", type: "button", textContent: mtBusy ? "送出中…" : "送出，幫我配", disabled: mtBusy });
+  send.addEventListener("click", sendMatch);
+  box.replaceChildren(el("div", { className: "mtf" },
+    el("p", { className: "lead", textContent: "不用自己研究規格。告訴我們你的車和想要的感覺，我們挑好一整包、附上價格傳給你；看了喜歡再下單，不喜歡也沒關係。" }),
+    el("fieldset", null, el("legend", { textContent: "你的車" }), mtOpts("car", MT_CARS),
+      ...(st.car === "其他" ? [mtField("carOther", "車款名稱", { maxLength: 30, placeholder: "例如 Element Enduro24" })] : [])),
+    el("fieldset", null, el("legend", { textContent: "預算（這次想花多少）" }), mtOpts("budget", MT_BUDGET)),
+    el("fieldset", null, el("legend", null, "想改的方向", el("small", { textContent: "可以多選" })), mtOpts("goals", MT_GOALS, true)),
+    mtField("done", "已經改過什麼（選填，避免重複推薦）", { maxLength: 300, placeholder: "例如 換了黃銅輪框、原廠馬達" }, true),
+    mtField("more", "其他想說的（選填）", { maxLength: 300, placeholder: "例如 想要黑色系、主要在室內攀爬" }, true),
+    mtField("name", "怎麼稱呼你（必填）", { maxLength: 30, autocomplete: "name" }),
+    mtField("phone", "手機（必填，用來找你的 LINE 通知或聯絡你）", { type: "tel", maxLength: 12, inputMode: "tel", autocomplete: "tel", placeholder: "例如 0912345678" }),
+    mtField("lineId", "LINE ID（選填）", { maxLength: 40 }),
+    el("input", { className: "hp", id: "mtHp", tabIndex: -1, autocomplete: "off", "aria-hidden": "true" }),
+    ...(err ? [el("p", { className: "err", role: "alert", textContent: err })] : []),
+    send));
+}
+async function sendMatch() {
+  const st = mtLoad();
+  if (!st.budget) return renderMatch("請選一個預算範圍");
+  if (!st.goals.length) return renderMatch("請至少選一個想改的方向");
+  if (!st.name.trim()) return renderMatch("請填寫怎麼稱呼你");
+  if (!isTwMobile(st.phone)) return renderMatch("手機請填 09 開頭的 10 碼");
+  mtBusy = true; renderMatch();
+  let r = null;
+  try { r = await api({ action: "match", car: st.car, carOther: st.carOther, budget: st.budget, goals: st.goals, done: st.done, more: st.more,
+                        name: st.name.trim(), phone: phoneOf(st.phone), lineId: st.lineId.trim(), website: ($("mtHp") || {}).value || "" }); } catch (e) {}
+  mtBusy = false;
+  if (!r || !r.ok) return renderMatch((r && r.error) || "送出失敗，請稍後再試，或直接用 LINE 官方帳號聯絡我們。");
+  mtDone = { id: r.id, line: !!r.line };
+  st.done = ""; st.more = ""; mtSave();
+  track("generate_lead", { method: "match", value: 0 });
+  renderMatch();
+}
+function openMatch(from) { renderMatch(); openD("mtdrawer"); track("match_open", { from: from || "" }); }
+$("mtClose").onclick = () => closeD();
+$("mtOpen").onclick = () => openMatch("banner"); $("footMatch").onclick = () => openMatch("foot");
+if (ORDER_ENDPOINT) { $("secMatch").hidden = false; $("footMatch").hidden = false; }
+function readMatchLink() { if (location.hash !== "#match" || !ORDER_ENDPOINT) return; history.replaceState(null, "", location.pathname + location.search); setTimeout(() => openMatch("link"), 300); }
+readMatchLink();
+addEventListener("hashchange", readMatchLink);
 if (wantStock) { history.replaceState(null, "", location.pathname + location.search); setTimeout(() => { if (!$("secStock").hidden) jumpTo($("secStock")); }, 400); }
 addEventListener("hashchange", readRoute);
 loadLiveStock();
