@@ -990,7 +990,7 @@ body.returning main>header+.mycar{margin-top:10px}
 <aside class="drawer" id="odrawer" role="dialog" aria-modal="true" aria-labelledby="ordTitle" aria-hidden="true">
   <div class="dhead"><h2 id="ordTitle">我的訂單</h2><button id="ordClose" class="btn" type="button">關閉</button></div>
   <div class="dbody obody">
-    <p class="ohint">在這台裝置送出的訂單會自動顯示在這裡。換了手機或瀏覽器，可以用下面的「查詢訂單」找回來。</p>
+    <p class="ohint">換了手機或瀏覽器？用下面的「查詢訂單」找回。</p>
     <div class="orders" id="orders"></div>
     <div class="ostamp" id="ostamp"></div>
     <details class="olook" id="oLook">
@@ -1024,7 +1024,7 @@ body.returning main>header+.mycar{margin-top:10px}
       <h3 class="ship">2. 聯絡資料</h3>
       <label>姓名（必填）<input id="cName" maxlength="40" autocomplete="name"></label>
       <label>手機（必填）<input id="cPhone" maxlength="12" inputmode="tel" autocomplete="tel" placeholder="例如 0912345678"></label>
-      <label>Email（選填）<input id="cEmail" type="email" maxlength="80" inputmode="email" autocomplete="email" placeholder="例如 name@gmail.com"><small class="hint">只用來讓 Google 在你收到貨後寄一封購物評價邀請，送出訂單後可以選擇要不要參加。</small></label>
+      <label>Email（選填）<input id="cEmail" type="email" maxlength="80" inputmode="email" autocomplete="email" placeholder="例如 name@gmail.com"><small class="hint">選填，只用於收貨後的評價邀請。</small></label>
       <div class="contact" id="shipBox" hidden style="padding:0">
       <h3>寄件資料</h3>
       <label class="chk"><input type="checkbox" id="sSame"> 收件人姓名、手機同上</label>
@@ -1047,7 +1047,7 @@ body.returning main>header+.mycar{margin-top:10px}
       <p class="hint" id="crMsg" role="status" hidden></p>
       <details class="lineid" id="lineIdBox"><summary>＋ 留 LINE ID（選填）</summary>
         <label>LINE ID（是「ID」不是 LINE 名稱）<input id="cContact" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="例如 shanleng_rc"></label>
-        <p class="hint" id="cIdHint">查詢方式：打開 LINE →「主頁」→ 右上角齒輪 →「個人檔案」→「ID」。LINE ID 只會有英文小寫、數字和 . _ -，不會有中文或空格。送出訂單後也可以直接用 LINE 接收通知，不填也沒關係。</p>
+        <p class="hint" id="cIdHint">在 LINE「主頁 → ⚙️ → 個人檔案 → ID」查看。選填，送出後也能直接用 LINE 收通知。</p>
       </details>
       <input id="cHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="cnotes" id="cartNotes" hidden>
@@ -1082,7 +1082,7 @@ body.returning main>header+.mycar{margin-top:10px}
     <h3 id="bmTitle">最後一步：用 LINE 接收訂單通知</h3>
     <ul>
       <li>訂單確認後，匯款資訊直接傳到 LINE</li>
-      <li>匯款或街口支付後，在 LINE 回覆後五碼就完成回報</li>
+      <li>匯款後在 LINE 回覆後五碼；街口支付會自動確認</li>
       <li>出貨時通知你 7-11 物流單號</li>
     </ul>
     <a class="btn lineapp lineoa" id="bmGo" href="#" target="_blank" rel="noopener noreferrer">打開 LINE 開啟通知</a>
@@ -1100,8 +1100,8 @@ body.returning main>header+.mycar{margin-top:10px}
 <script type="application/json" id="site">{"id": "scx30", "model": "Axial SCX30", "short": "SCX30", "cars": [["Bronco", "Bronco"], ["JLU", "JLU 牧馬人"], ["K10", "K10"], ["Tacoma", "Tacoma"], ["CJ-7", "CJ-7"]], "links": [["SCX30", "./", 1], ["SCX24", "scx24/"], ["TRX-4M", "trx4m/"], ["輪框／輪胎", "wheels/"], ["改裝攻略", "guide/"], ["自組KIT選配表", "kit/"], ["會員權益", "vip/"]]}</script>
 <script type="application/json" id="data">
 {
- "version": "1.50",
- "updated": "2026-12-09",
+ "version": "1.51",
+ "updated": "2026-12-10",
  "footnote": "價格依各品牌官網售價換算，若官網調價或匯率大幅變動，會在確認訂單時先告知；山陵RC選物保留最終報價權利。",
  "imageBase": "https://www.injora.com/cdn/shop/files/",
  "categories": [
@@ -7180,7 +7180,7 @@ body.returning main>header+.mycar{margin-top:10px}
  "notice": [
   {
    "q": "怎麼下單？",
-   "a": "1. 選好零件加入購物車，選擇取貨方式、填寫姓名和手機後送出訂單。\n2. 店家確認價格與到貨時間後，訂單會變成「已確認」，「我的訂單」和 LINE 通知裡會有付款資訊。\n3. 用銀行轉帳或街口支付付款後，在「我的訂單」回報後五碼（匯款填帳號後五碼、街口填交易序號後五碼）。\n4. 商品到齊後以 7-11 店到店寄出或約定面交，寄出後可在「我的訂單」查詢物流。"
+   "a": "1. 選好零件加入購物車，選擇取貨方式、填寫姓名和手機後送出訂單。\n2. 店家確認價格與到貨時間後，訂單會變成「已確認」，「我的訂單」和 LINE 通知裡會有付款資訊。\n3. 付款：轉帳後在「我的訂單」回報後五碼；街口支付付完自動確認。\n4. 商品到齊後以 7-11 店到店寄出或約定面交，寄出後可在「我的訂單」查詢物流。"
   },
   {
    "q": "多久會到貨？運費怎麼算？",
@@ -7189,7 +7189,7 @@ body.returning main>header+.mycar{margin-top:10px}
   },
   {
    "q": "怎麼付款？",
-   "a": "目前提供銀行轉帳和街口支付，面交可當面付款。訂單確認後才需要付款，匯款帳號和街口收款碼只會出現在你自己的「我的訂單」和 LINE 通知裡；付款後請回報後五碼（匯款填帳號後五碼、街口填交易序號後五碼），方便對帳。",
+   "a": "訂單確認後再付款，可用銀行轉帳或街口支付，面交可當面付款。轉帳後回報帳號後五碼；街口支付付完會自動確認，不用回報。",
    "k": "訂單確認後再付款｜銀行轉帳、街口支付"
   },
   {
@@ -8349,7 +8349,7 @@ function checkIdHint(show) {
   const h = $("cIdHint"), v = contactEls.contact.value.trim();
   const prob = !v ? "" : lineIdProblem(v);
   h.classList.toggle("bad", !!prob && show !== false);
-  h.textContent = prob && show !== false ? prob : "查詢方式：打開 LINE →「主頁」→ 右上角齒輪 →「個人檔案」→「ID」。LINE ID 只會有英文小寫、數字和 . _ -，不會有中文或空格。";
+  h.textContent = prob && show !== false ? prob : "在 LINE「主頁 → ⚙️ → 個人檔案 → ID」查看。選填，送出後也能直接用 LINE 收通知。";
 }
 contactEls.contact.addEventListener("blur", () => checkIdHint(true));
 contactEls.contact.addEventListener("input", () => { if ($("cIdHint").classList.contains("bad")) checkIdHint(true); });
@@ -8526,7 +8526,7 @@ function renderOrders() {
   // 紅點：有訂單需要付款（已收到匯款資訊但還沒回報後五碼）
   $("ordDot").hidden = !myOrders.some(o => o.detail && o.detail.pay && !o.detail.last5 && o.status !== "已取消");
   $("dOrdDot").hidden = $("tbOrdDot").hidden = $("ordDot").hidden;
-  if (!myOrders.length) box.append(el("p", { className: "omsg", textContent: "這台裝置還沒有訂單紀錄。在別的手機或瀏覽器下的單，請用下面的「查詢訂單」找回來。" }));
+  if (!myOrders.length) box.append(el("p", { className: "omsg", textContent: "這台裝置還沒有訂單紀錄。" }));
   if (!myOrders.length) $("oLook").open = true;
   myOrders.forEach(o => {
     const d = new Date(o.at), pad = n => String(n).padStart(2, "0");
@@ -8558,7 +8558,7 @@ function renderOrders() {
         el("div", { className: "jkobody" },
           el("img", { src: "images/jkopay.png", alt: "山陵RC選物 街口支付收款碼", loading: "lazy", width: 220, height: 312 }),
           el("ol", {},
-            el("li", { textContent: "打開街口支付 App 掃描收款碼。用手機看這頁的話：長按上面的收款碼圖片 →「儲存到照片／下載圖片」，再到街口 App 掃描相簿裡的圖片" }),
+            el("li", { textContent: "用街口 App 掃描收款碼；手機請長按圖片存到相簿再掃。" }),
             el("li", {}, "輸入金額 ", el("b", { textContent: dueTxt }), "，付款備註填訂單編號 ", el("b", { textContent: o.id })),
             el("li", { textContent: "付款完成後，把街口的「交易序號」後五碼填在下面的回報欄（或用 LINE 回覆）" })),
           el("div", { className: "omsg", textContent: "👆 長按收款碼圖片即可存到相簿" })));
@@ -8589,7 +8589,7 @@ function renderOrders() {
       const cp = el("button", { className: "btn", type: "button", textContent: "複製單號" });
       cp.addEventListener("click", async () => { cp.textContent = (await copyText(dt.tracking)) ? "已複製" : "請手動複製"; });
       const go = el("a", { className: "btn primary lineoa", href: TRACK_URL, target: "_blank", rel: "noopener noreferrer", textContent: "查詢物流進度 ↗" });
-      const tip = el("div", { className: "omsg", textContent: "按「查詢物流進度」會自動複製單號並打開 7-11 官方查詢頁，貼上單號、輸入驗證碼即可查詢。" });
+      const tip = el("div", { className: "omsg", textContent: "按下會複製單號並打開 7-11 查詢頁，貼上即可。" });
       go.addEventListener("click", () => { copyText(dt.tracking); });
       extra.append(el("div", { className: "trk" }, "交貨便單號", el("b", { textContent: dt.tracking })), el("div", { className: "prow" }, go, cp), tip);
     }
@@ -8967,7 +8967,7 @@ function renderMember() {
       x.addEventListener("click", () => { mbTicket = ""; mbLLName = ""; mbErr = ""; renderMember(); });
       box.replaceChildren(el("div", { className: "mbhero" }, el("div", { className: "mt" }, el("span", { className: "mic", textContent: "👋" }),
           el("div", {}, el("div", { className: "mlv", textContent: (mbLLName ? mbLLName + "，" : "") + "歡迎！" }), el("div", { className: "mph", textContent: "第一次用 LINE 登入，綁定一次就好" }))),
-          el("p", { className: "mnx", textContent: "請輸入下單時填的手機＋任一張訂單編號，確認是你本人後就會跟這個 LINE 綁定，之後按「用 LINE 登入」直接進來。" })),
+          el("p", { className: "mnx", textContent: "第一次登入：輸入手機＋任一張訂單編號，之後按「用 LINE 登入」就好。" })),
         msg, el("div", { className: "mbform" }, el("label", {}, "下單時填的手機", ph), el("label", {}, "任一張訂單編號", id), go, x),
         el("p", { className: "ohint", textContent: "還沒下過單？下第一張訂單後就能綁定。訂單編號在下單完成畫面或 LINE 通知裡。" }));
       return;
@@ -8982,7 +8982,7 @@ function renderMember() {
       const a = el("button", { className: "btn mbline", type: "button" }, el("span", { className: "li", innerHTML: $("fabLine").innerHTML }), mbBusy ? "前往 LINE…" : "用 LINE 登入");
       a.disabled = mbBusy;
       a.addEventListener("click", mbLL);
-      parts.push(el("div", { className: "mbform mblinebox" }, a, el("p", { className: "mbtip", textContent: "會開啟 LINE 授權畫面，按「允許」後回到這裡自動登入。第一次使用要輸入手機＋訂單編號綁定一次。" })));
+      parts.push(el("div", { className: "mbform mblinebox" }, a, el("p", { className: "mbtip", textContent: "按「允許」後會自動登入。" })));
     } else if (LINE_OA_ID) {
       if (!mbCode) mbCode = mbNewCode();
       const txt = "會員登入 " + mbCode;
@@ -9254,7 +9254,7 @@ function renderMatch(err) {
   const send = el("button", { className: "btn primary", type: "button", textContent: mtBusy ? "送出中…" : "送出，幫我配", disabled: mtBusy });
   send.addEventListener("click", sendMatch);
   box.replaceChildren(el("div", { className: "mtf" },
-    el("p", { className: "lead", textContent: "不用自己研究規格。告訴我們你的車和想要的感覺，我們挑好一整包、附上價格傳給你；看了喜歡再下單，不喜歡也沒關係。" }),
+    el("p", { className: "lead", textContent: "告訴我們你的車和預算，我們配好一整包附價格給你，喜歡再下單。" }),
     el("fieldset", null, el("legend", { textContent: "你的車" }), mtOpts("car", MT_CARS),
       ...(st.car === "其他" ? [mtField("carOther", "車款名稱", { maxLength: 30, placeholder: "例如 Element Enduro24" })] : [])),
     el("fieldset", null, el("legend", { textContent: "預算（這次想花多少）" }), mtOpts("budget", MT_BUDGET)),
