@@ -3893,7 +3893,6 @@ function renderOrders() {
   $("dOrdDot").hidden = $("tbOrdDot").hidden = $("ordDot").hidden;
   if (!myOrders.length) box.append(el("p", { className: "omsg", textContent: "這台裝置還沒有訂單紀錄。在別的手機或瀏覽器下的單，請用下面的「查詢訂單」找回來。" }));
   if (!myOrders.length) $("oLook").open = true;
-  { const vc = vipCard(); if (vc) box.append(vc); const rc = refCard(); if (rc) box.append(rc); }
   myOrders.forEach(o => {
     const d = new Date(o.at), pad = n => String(n).padStart(2, "0");
     const when = d.getFullYear() + "/" + pad(d.getMonth() + 1) + "/" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
@@ -3968,6 +3967,7 @@ function renderOrders() {
       el("ul", {}, ...o.items.map(x => el("li", { textContent: x.name + " × " + x.qty + (x.note ? "（" + x.note + "）" : "") }))),
       el("div", { className: "bot" }, el("span", { className: "ot", textContent: fmt(+dt.due || o.due || o.total) }), acts), ...(extra.childNodes.length ? [extra] : []), omsg));
   });
+  { const vc = vipCard(); if (vc) box.append(vc); const rc = refCard(); if (rc) box.append(rc); }   // 會員等級、推薦碼放在訂單下面
 }
 async function refreshStatus(force) {
   if (!ORDER_ENDPOINT || !myOrders.length) return;
