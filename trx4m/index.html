@@ -2819,10 +2819,14 @@ function gName(it) {                                                   // 卡片
   const v = it.vn.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return n.replace(new RegExp("・" + v + "[^・（）]*）$"), "）").replace(new RegExp("（" + v + "[^・（）]*）$"), "");
 }
+function grpKind(g) {                                                 // 顏色／款式＋顏色／其他規格（插頭、前後）
+  if (!g.every(x => colorCount(x.vn) > 0)) return "spec";
+  return g.some(x => /\s/.test(x.vn || "")) ? "mix" : "color";
+}
 function varChips(catName, it) {
   const g = grpOf(catName, it); if (g.length < 2) return null;
-  const many = g.some(x => /\s/.test(x.vn || ""));
-  return el("div", { className: "pdvar" }, el("b", { textContent: (many ? "款式／顏色" : "顏色") + "（" + g.length + " 種）" }),
+  const k = grpKind(g);
+  return el("div", { className: "pdvar" }, el("b", { textContent: (k === "spec" ? "規格" : k === "mix" ? "款式／顏色" : "顏色") + "（" + g.length + " 種）" }),
     el("div", { className: "vchips" }, ...g.map(x => {
       const b = el("button", { type: "button", className: "vchip" + (x === it ? " on" : "") + (isOut(x) ? " out" : "") + (inStock(x) ? " ok" : "") }, x.vn || x.color || nameOf(x));
       b.title = nameOf(x) + (inStock(x) ? "（現貨）" : isOut(x) ? "（官網缺貨）" : "");
@@ -2833,7 +2837,7 @@ function varChips(catName, it) {
 function qtyCtl(catName, it) {
   if (it.grp && grpOf(catName, it).length > 1) {                       // 有好幾個顏色：先打開商品選顏色
     const inCart = grpOf(catName, it).reduce((n, x) => { const h = cartKeyOf(catName, x); return n + (h ? h.qty : 0); }, 0);
-    const b = el("button", { className: "padd pick", type: "button", textContent: inCart ? "已選 " + inCart : "選色" });
+    const b = el("button", { className: "padd pick", type: "button", textContent: inCart ? "已選 " + inCart : grpKind(grpOf(catName, it)) === "spec" ? "選擇" : "選色" });
     b.setAttribute("aria-label", "選擇顏色：" + gName(it));
     b.addEventListener("click", e => { e.stopPropagation(); openPd(catName, it); });
     return b;
@@ -2906,7 +2910,7 @@ function renderList() {
     const img = thumb(it, "pth") || el("div", { className: "pth none" });
     const r = el("div", { className: "pi", tabIndex: 0 }, img,
       el("div", {}, el("div", { className: "pn", textContent: gName(it) }),
-        el("div", { className: "pm" }, brandOf(it), ...[grpOf(row.cat.name, it).length > 1 ? el("span", { className: "gcnt", textContent: "・" + grpOf(row.cat.name, it).length + (grpOf(row.cat.name, it).some(x => /\s/.test(x.vn || "")) ? " 種可選" : " 色可選") }) : null, stockTag(it), soldTxt(it) ? el("span", { className: "sold", textContent: "・" + soldTxt(it) }) : null].filter(Boolean))),
+        el("div", { className: "pm" }, brandOf(it), ...[grpOf(row.cat.name, it).length > 1 ? el("span", { className: "gcnt", textContent: "・" + grpOf(row.cat.name, it).length + (grpKind(grpOf(row.cat.name, it)) === "color" ? " 色可選" : " 種可選") }) : null, stockTag(it), soldTxt(it) ? el("span", { className: "sold", textContent: "・" + soldTxt(it) }) : null].filter(Boolean))),
       el("div", {}, el("div", { className: "pr", textContent: fmt(it.price) }), el("div", { className: "pc" }, qtyCtl(row.cat.name, it))));
     r.dataset.label = it.label;
     r.setAttribute("role", "button"); r.setAttribute("aria-label", "查看詳細：" + nameOf(it));
@@ -2967,7 +2971,7 @@ function openPd(catName, it, keep) {
     it.note ? el("p", { className: "pddesc", textContent: it.note }) : null,
     it.feat && it.feat.length ? el("div", { className: "pdfeat" }, el("b", { textContent: "產品特點" }), el("ul", {}, ...it.feat.map(t => el("li", { textContent: t })))) : null,
     info.length ? el("dl", {}, ...info.flatMap(v => [el("dt", { textContent: v[0] }), el("dd", { textContent: v[1] })])) : null,
-    link || share ? el("div", { className: "pdlinks" }, link, share) : null, el("small", { textContent: grpOf(catName, it).length > 1 ? "請在上面選好顏色再加入購物車；其他需求可以在購物車裡每一項的備註欄填寫。" : "顏色或其他需求，可以在購物車裡每一項的備註欄填寫。" }), notifyBox(it),
+    link || share ? el("div", { className: "pdlinks" }, link, share) : null, el("small", { textContent: grpOf(catName, it).length > 1 ? (grpKind(grpOf(catName, it)) === "spec" ? "請在上面選好規格再加入購物車" : "請在上面選好顏色再加入購物車") + "；其他需求可以在購物車裡每一項的備註欄填寫。" : "顏色或其他需求，可以在購物車裡每一項的備註欄填寫。" }), notifyBox(it),
     pairs.length ? el("div", { className: "pdpair" }, el("b", { textContent: "搭配加購" }), ...pairs.map(p => pairRow(p.cat, p.it))) : null,
     el("div", { className: "pdbuy" }, varChips(catName, it), el("div", { className: "pdtop" }, el("div", { className: "pdp", textContent: fmt(it.price) }), el("span", { className: "sold", textContent: soldTxt(it) })),
       el("div", { className: "pdrow" }, qty, add))].filter(Boolean));
