@@ -452,6 +452,8 @@ select:disabled{opacity:.45;cursor:not-allowed}
 .jkoqr b{display:block;margin-bottom:4px}.jkoqr a{color:var(--accent);font-size:13.5px}
 
 .paybox .jko summary{cursor:pointer;font-weight:700;color:#ff4d5e;padding:4px 0}
+.paybox .jko.backup summary{font-weight:400;font-size:13px;color:var(--mute);text-decoration:underline}
+.paybox .jko .bnote{font-size:13px;color:var(--warn,#e0a100);margin:6px 0 8px;line-height:1.5}
 .paybox .jkobody{display:grid;gap:8px;justify-items:start;margin-top:8px}
 .paybox .jkobody img{width:240px;height:auto;border-radius:10px;background:#fff;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;pointer-events:auto}
 .paybox .jkobody ol{margin:0;padding-left:20px;font-size:14px;line-height:1.7}
@@ -3934,7 +3936,11 @@ function renderOrders() {
         b.addEventListener("click", () => jkoStart(o, b, jkoArea));
         jkoArea.append(el("img", { className: "jkologo", src: "/images/jkopay-logo.png", alt: "街口支付", width: 92, height: 38 }), b, el("div", { className: "omsg", textContent: "按下後直接開啟街口 App 付款（電腦會顯示 QR Code），付款完成自動確認，不用回報後五碼。" }));
       }
-      if (jkoOn && jko) jko.querySelector("summary").textContent = "沒辦法線上付款？改用掃描收款碼";
+      if (jkoOn && jko) {                                                // 已開通線上付款：收款碼收成備用，避免客人兩邊都付
+        jko.classList.add("backup");
+        jko.querySelector("summary").textContent = "線上付款失敗？改用掃碼付款";
+        jko.querySelector(".jkobody").prepend(el("div", { className: "bnote", textContent: "⚠️ 請先試上面的「街口支付 線上付款」，付完會自動確認。掃碼付款要等店家手動對帳，確認會比較慢；也請不要兩種都付。" }));
+      }
       extra.append(el("div", { className: "paybox" }, el("h4", { textContent: "付款資訊" }),
         ...(jkoArea ? [jkoArea, el("div", { className: "omsg", textContent: "或用銀行轉帳：" })] : []),
         el("div", { className: "ptxt", textContent: dt.pay }),
