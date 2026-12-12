@@ -452,6 +452,7 @@ select:disabled{opacity:.45;cursor:not-allowed}
 .jkoqr b{display:block;margin-bottom:4px}.jkoqr a{color:var(--accent);font-size:13.5px}
 
 .paybox .jko summary{cursor:pointer;font-weight:700;color:#ff4d5e;padding:4px 0}
+.ord ul li .oup{display:block;font-size:13px;color:var(--muted,#9a9a92);margin-top:1px;font-variant-numeric:tabular-nums}
 .paybox .jko.backup summary{font-weight:400;font-size:13px;color:var(--mute);text-decoration:underline}
 .paybox .jko .bnote{font-size:13px;color:var(--warn,#e0a100);margin:6px 0 8px;line-height:1.5}
 .paybox .jkobody{display:grid;gap:8px;justify-items:start;margin-top:8px}
@@ -10941,7 +10942,7 @@ async function sendOrder() {
       const f = feeFor(pl.total, pl.shipMethod);
       myOrders.unshift({ id: j.id, token: j.token, at: Date.now(), total: pl.total, status: "待確認", phone: pl.phone,
         due: j.due != null ? j.due : pl.total - discountOf(pl.total) + (f || 0), method: pl.shipMethod,
-        items: pl.items.map(x => ({ name: (findItem({ cat: x.category, brand: x.brand, label: x.label }) ? nameOf(findItem({ cat: x.category, brand: x.brand, label: x.label })) : x.label), qty: x.qty, note: x.note })) });
+        items: pl.items.map(x => ({ name: (findItem({ cat: x.category, brand: x.brand, label: x.label }) ? nameOf(findItem({ cat: x.category, brand: x.brand, label: x.label })) : x.label), qty: x.qty, unit: x.unitPrice, note: x.note })) });
       if (j.line === true) myOrders[0].detail = { line: true };          // 這支手機以前綁定過 LINE：自動開啟通知
       myOrders = myOrders.slice(0, 20); saveOrders(); renderOrders(); renderNav();
     }
@@ -11068,7 +11069,8 @@ function renderOrders() {
     box.append(el("article", { className: "ord" + (o.status === "已取消" ? " cancelled" : "") },
       el("div", { className: "top" }, el("span", {}, el("span", { className: "oid", textContent: o.id }), " ", el("span", { className: "when", textContent: when })),
         el("span", { className: "st " + stClass(o.status), textContent: o.status })),
-      el("ul", {}, ...o.items.map(x => el("li", { textContent: x.name + " × " + x.qty + (x.note ? "（" + x.note + "）" : "") }))),
+      el("ul", {}, ...o.items.map(x => el("li", {}, el("span", { textContent: x.name + (x.note ? "（" + x.note + "）" : "") }),
+        el("span", { className: "oup", textContent: (x.unit > 0 ? fmt(x.unit) + " × " + x.qty + (x.qty > 1 ? " = " + fmt(x.unit * x.qty) : "") : "× " + x.qty) })))),
       el("div", { className: "bot" }, el("span", { className: "ot", textContent: fmt(+dt.due || o.due || o.total) }), acts), ...(extra.childNodes.length ? [extra] : []), omsg));
   });
   { const vc = vipCard(); if (vc) box.append(vc); const rc = refCard(); if (rc) box.append(rc); }   // 會員等級、推薦碼放在訂單下面
@@ -11101,7 +11103,7 @@ function takeLookup(r, phone) {
   if (!mine) { mine = { id: String(o.id).slice(0, 40), ro: true, phone: phone, at: +o.at || Date.now() }; myOrders.unshift(mine); }
   mine.status = String(o.status || "待確認").slice(0, 20); mine.method = o.method === "pickup" ? "pickup" : "711";
   mine.due = +o.due || 0; mine.total = mine.total || mine.due; mine.lkAt = Date.now();
-  mine.items = (Array.isArray(o.items) ? o.items : []).slice(0, 50).map(x => ({ name: String(f(x)).slice(0, 120), qty: +x.qty || 1, note: String(x.note || "").slice(0, 100) }));
+  mine.items = (Array.isArray(o.items) ? o.items : []).slice(0, 50).map(x => ({ name: String(f(x)).slice(0, 120), qty: +x.qty || 1, unit: +x.unit || 0, note: String(x.note || "").slice(0, 100) }));
   const dt = o.detail || {};
   mine.detail = { line: !!dt.line, pickup: !!dt.pickup, paid: !!dt.paid, last5: String(dt.last5 || "").slice(0, 5), tracking: String(dt.tracking || "").slice(0, 40), due: +dt.due || 0, pay: String(dt.pay || "").slice(0, 300), jko: !!dt.jko };
   if (typeof o.sig === "string" && /^[\w-]{16}$/.test(o.sig)) mine.sig = o.sig;          // 街口線上付款用（不是下單那台裝置也能付）
@@ -11109,7 +11111,9 @@ function takeLookup(r, phone) {
   myOrders = myOrders.slice(0, 20);
 }
 async function lookupRefresh() {                                         // 查詢來的訂單：每 10 分鐘最多更新一次
-  const list = myOrders.filter(o => o.ro && (o.phone || o.sig) && o.status !== "已取消" && o.status !== "已出貨" && Date.now() - (o.lkAt || 0) > 600000).slice(0, 3);
+  const noUnit = o => !o.uTry && o.phone && o.status !== "已取消" && (o.items || []).some(x => x.unit == null);   // 舊訂單沒有存單價：用手機查一次補上
+  const list = myOrders.filter(o => noUnit(o) || (o.ro && (o.phone || o.sig) && o.status !== "已取消" && o.status !== "已出貨" && Date.now() - (o.lkAt || 0) > 600000)).slice(0, 3);
+  list.forEach(o => { if (noUnit(o)) o.uTry = 1; });
   for (const o of list) {
     try { const r = await api(Object.assign({ action: "lookup", id: o.id }, o.phone ? { phone: o.phone } : { sig: o.sig })); if (r && r.ok && r.order) takeLookup(r, o.phone); else o.lkAt = Date.now(); } catch (e) {}
   }
