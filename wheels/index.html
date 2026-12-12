@@ -9022,7 +9022,7 @@ function openPd(catName, it, keep) {
   const share = it.slug ? pdShareBtn(it) : null;
   track("view_item", { currency: "TWD", value: it.price, items: [gaItem(it, 1, catName)] });
   $("pdCard").replaceChildren(...[x, big, stockTag(it, true) ? el("div", {}, stockTag(it, true)) : null, el("h3", { textContent: nameOf(it) }),
-    it.short ? el("p", { className: "pdfull", textContent: it.label }) : null,
+    it.short && it.short !== it.label ? el("p", { className: "pdfull", textContent: it.label }) : null,
     el("div", { className: "sm", textContent: brandOf(it) + "｜" + catName }), fitLine(it),
     it.stock === "缺貨" ? el("p", { className: "fitline bad", textContent: "⚠ " + brandOf(it) + " 官網目前缺貨，暫停訂購，補貨時間未定。可以按下方「有現貨時通知我」，一到貨就通知你。" }) : null,
     it.offOut && it.offOut.length ? el("p", { className: "fitline bad", textContent: "⚠ 官網目前缺貨的規格：" + it.offOut.join("、") + "（其他規格可正常訂購）" }) : null,
