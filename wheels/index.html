@@ -807,7 +807,8 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
 @media (min-width:700px){.fab.ig{display:flex;width:56px;height:56px;padding:0;justify-content:center;border-radius:50%;border:0;color:#fff;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);text-decoration:none}.fab.ig svg{width:28px;height:28px}}
 @media (max-width:699px){.fab.ig{display:flex;width:50px;height:50px;padding:0;justify-content:center;border-radius:50%;border:0;color:#fff;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);text-decoration:none}.fab.ig svg{width:26px;height:26px}#dMem{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.annc .mq{animation:none!important}}
-.pdvar{margin:0 0 10px}.pdvar b{display:block;font-size:13px;color:var(--muted,#9a9a92);margin:0 0 6px;font-weight:600}.vchips{display:flex;flex-wrap:wrap;gap:6px}
+#pvbar{position:fixed;left:10px;bottom:10px;z-index:90;background:#2b2300;border:1px solid #c9a100;color:#ffd84d;font-size:12px;padding:6px 10px;border-radius:10px}#pvbar a{color:#fff;margin-left:6px}
+.pdvar{margin:0 0 10px}.vdim+.vdim{margin-top:8px}.pdvar b{display:block;font-size:13px;color:var(--muted,#9a9a92);margin:0 0 6px;font-weight:600}.vchips{display:flex;flex-wrap:wrap;gap:6px}
 .vchip{font:inherit;font-size:14px;font-weight:700;padding:7px 14px;border-radius:999px;border:1.5px solid #3a3a3a;background:transparent;color:inherit;cursor:pointer;line-height:1.2}
 .vchip.on{border-color:var(--accent);background:var(--accent);color:#0b0b0b}.vchip.ok:not(.on)::after{content:" ・現貨";font-size:11px;color:var(--accent)}.vchip.out:not(.on){opacity:.45;text-decoration:line-through}
 .padd.pick{width:auto;min-width:44px;padding:0 12px;border-radius:15px;font-size:13px;font-weight:800}.pm .gcnt{color:var(--accent)}
@@ -8652,6 +8653,9 @@ const brandOf = it => it.brand || NO_BRAND;
 const nameOf = it => (it && it.short) || (it && it.label) || "";      // 有「顯示名稱」就用精簡名稱
 const clampQ = v => Math.min(MAXQ, Math.max(1, parseInt(v, 10) || 1));
 let data = EMBED, rows = [], cart = loadCart(), refMap = {};
+/* 預覽還沒公開的分類：網址加 ?preview=1 開啟（這台裝置會記住），?preview=0 關閉 */
+let PREVIEW_CATS = null;
+const PREVIEW = (() => { try { const q = new URLSearchParams(location.search).get("preview"); if (q === "1") localStorage.setItem("slrc_preview", "1"); if (q === "0") localStorage.removeItem("slrc_preview"); return localStorage.getItem("slrc_preview") === "1"; } catch (e) { return false; } })();
 
 /* ---------- 成效追蹤（Google Analytics 4，設定區 GA_ID 有填才會啟用） ---------- */
 function track(name, params) { try { if (window.gtag) window.gtag("event", name, params || {}); } catch (e) {} }
@@ -8853,8 +8857,27 @@ function grpKind(g) {                                                 // 顏色�
   if (!g.every(x => colorCount(x.vn) > 0)) return "spec";
   return g.some(x => /\s/.test(x.vn || "")) ? "mix" : "color";
 }
+const SIZE_RE = /^(XXS|XS|S|M|L|XL|XXL|2XL|3XL|4XL|FREE)$/i;
+function dimName(vals) { return vals.every(v => SIZE_RE.test(v)) ? "尺寸" : vals.every(v => colorCount(v) > 0) ? "顏色" : "款式"; }
+function varChips2(catName, it, g) {                                   // 兩層規格（例如 顏色＋尺寸、款式＋顏色）：分兩排選
+  const sp = x => { const v = String(x.vn || ""), i = v.indexOf(" "); return [v.slice(0, i), v.slice(i + 1)]; };
+  const cur = sp(it), dims = [0, 1].map(d => [...new Set(g.map(x => sp(x)[d]))]);
+  const pick = (d, v) => {
+    const want = d === 0 ? [v, cur[1]] : [cur[0], v];
+    const x = g.find(y => sp(y)[0] === want[0] && sp(y)[1] === want[1]) || g.find(y => sp(y)[d] === v);
+    if (x && x !== it) openPd(catName, x, true);
+  };
+  return el("div", { className: "pdvar" }, ...[0, 1].map(d => el("div", { className: "vdim" }, el("b", { textContent: dimName(dims[d]) }),
+    el("div", { className: "vchips" }, ...dims[d].map(v => {
+      const x = g.find(y => sp(y)[d] === v && sp(y)[1 - d] === cur[1 - d]);
+      const b = el("button", { type: "button", className: "vchip" + (v === cur[d] ? " on" : "") + (!x || isOut(x) ? " out" : "") + (x && inStock(x) ? " ok" : "") }, v);
+      b.addEventListener("click", () => pick(d, v));
+      return b;
+    })))));
+}
 function varChips(catName, it) {
   const g = grpOf(catName, it); if (g.length < 2) return null;
+  if (g.every(x => / /.test(String(x.vn || "").trim())) && new Set(g.map(x => String(x.vn).split(" ")[0])).size < g.length) return varChips2(catName, it, g);
   const k = grpKind(g);
   return el("div", { className: "pdvar" }, el("b", { textContent: (k === "spec" ? "規格" : k === "mix" ? "款式／顏色" : "顏色") + "（" + g.length + " 種）" }),
     el("div", { className: "vchips" }, ...g.map(x => {
@@ -9131,6 +9154,7 @@ async function loadLiveStock() {
   if (!liveReady) { liveReady = true; if (rows.length) renderStockGrid(); }
 }
 function render(raw) {
+  if (PREVIEW_CATS) PREVIEW_CATS.forEach(c => { if (!raw.categories.some(x => x.name === c.name)) raw.categories = raw.categories.concat([JSON.parse(JSON.stringify(c))]); });
   data = applyLive(raw);
   $("ver").textContent = "網頁 " + PAGE_VERSION + "　價格 v" + raw.version + "（更新於 " + raw.updated + "）";
   $("footnote").textContent = raw.footnote || "";
@@ -10640,6 +10664,15 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { re
 $("force").addEventListener("click", () => { location.href = location.pathname + "?r=" + Date.now(); });
 if (location.search.startsWith("?r=")) history.replaceState(null, "", location.pathname);
 render(EMBED);
+if (PREVIEW) {
+  fetch("preview.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || !Array.isArray(j.categories) || !j.categories.length) return;
+    PREVIEW_CATS = j.categories;
+    render(data);
+    const b = el("div", { id: "pvbar" }, "👀 預覽模式：「" + j.categories.map(c => c.name).join("、") + "」客人看不到 ", el("a", { href: location.pathname + "?preview=0" }, "關閉預覽"));
+    document.body.appendChild(b);
+  }).catch(() => {});
+}
 readShared();
 // LINE 圖文選單用的網址：#orders 直接打開「我的訂單」、#info 直接跳到購物須知（#stock 只看現貨在前面處理）
 function readRoute() {
