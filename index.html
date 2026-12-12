@@ -10975,7 +10975,7 @@ async function sendOrder() {
 /* ---------- 我的訂單：查詢最新狀態、取消 ---------- */
 let myOrders = loadOrders(), lastStatusAt = 0;
 function loadOrders() {
-  try { const a = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]"); return Array.isArray(a) ? a.filter(o => o && o.id && (o.token || (o.ro && o.phone))) : []; }
+  try { const a = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]"); return Array.isArray(a) ? a.filter(o => o && o.id && (o.token || (o.ro && (o.phone || o.sig)))) : []; }
   catch (e) { return []; }
 }
 function saveOrders() { try { localStorage.setItem(ORDERS_KEY, JSON.stringify(myOrders)); } catch (e) {} }
@@ -11027,7 +11027,7 @@ function renderOrders() {
             el("li", {}, "輸入金額 ", el("b", { textContent: dueTxt }), "，付款備註填訂單編號 ", el("b", { textContent: o.id })),
             el("li", { textContent: "付款完成後，把街口的「交易序號」後五碼填在下面的回報欄（或用 LINE 回覆）" })),
           el("div", { className: "omsg", textContent: "👆 長按收款碼圖片即可存到相簿" })));
-      const jkoOn = dt.jko && !dt.paid && o.token;                       // 街口線上付款（店家開通後才會出現）
+      const jkoOn = dt.jko && !dt.paid && (o.token || o.sig);                       // 街口線上付款（店家開通後才會出現）
       const jkoArea = jkoOn ? el("div", { className: "jkoon" }) : null;
       if (jkoOn) {
         const b = el("button", { className: "btn jkobtn", type: "button" }, el("b", { textContent: "街口支付" }), " 線上付款 " + dueTxt);
@@ -11103,14 +11103,15 @@ function takeLookup(r, phone) {
   mine.due = +o.due || 0; mine.total = mine.total || mine.due; mine.lkAt = Date.now();
   mine.items = (Array.isArray(o.items) ? o.items : []).slice(0, 50).map(x => ({ name: String(f(x)).slice(0, 120), qty: +x.qty || 1, note: String(x.note || "").slice(0, 100) }));
   const dt = o.detail || {};
-  mine.detail = { line: !!dt.line, pickup: !!dt.pickup, paid: !!dt.paid, last5: String(dt.last5 || "").slice(0, 5), tracking: String(dt.tracking || "").slice(0, 40), due: +dt.due || 0, pay: String(dt.pay || "").slice(0, 300) };
+  mine.detail = { line: !!dt.line, pickup: !!dt.pickup, paid: !!dt.paid, last5: String(dt.last5 || "").slice(0, 5), tracking: String(dt.tracking || "").slice(0, 40), due: +dt.due || 0, pay: String(dt.pay || "").slice(0, 300), jko: !!dt.jko };
+  if (typeof o.sig === "string" && /^[\w-]{16}$/.test(o.sig)) mine.sig = o.sig;          // 街口線上付款用（不是下單那台裝置也能付）
   if (typeof r.order.bindCode === "string" && /^[A-Z0-9]{6}$/.test(r.order.bindCode)) mine.bindCode = r.order.bindCode;
   myOrders = myOrders.slice(0, 20);
 }
 async function lookupRefresh() {                                         // 查詢來的訂單：每 10 分鐘最多更新一次
-  const list = myOrders.filter(o => o.ro && o.phone && o.status !== "已取消" && o.status !== "已出貨" && Date.now() - (o.lkAt || 0) > 600000).slice(0, 3);
+  const list = myOrders.filter(o => o.ro && (o.phone || o.sig) && o.status !== "已取消" && o.status !== "已出貨" && Date.now() - (o.lkAt || 0) > 600000).slice(0, 3);
   for (const o of list) {
-    try { const r = await api({ action: "lookup", id: o.id, phone: o.phone }); if (r && r.ok && r.order) takeLookup(r, o.phone); else o.lkAt = Date.now(); } catch (e) {}
+    try { const r = await api(Object.assign({ action: "lookup", id: o.id }, o.phone ? { phone: o.phone } : { sig: o.sig })); if (r && r.ok && r.order) takeLookup(r, o.phone); else o.lkAt = Date.now(); } catch (e) {}
   }
   if (list.length) { saveOrders(); renderOrders(); }
 }
@@ -11309,7 +11310,7 @@ async function jkoStart(o, btn, box) {
   const old = btn.innerHTML; btn.disabled = true; btn.textContent = "連線街口支付中…";
   const fail = t => { btn.disabled = false; btn.innerHTML = old; const m = box.querySelector(".jkomsg") || box.appendChild(el("div", { className: "omsg jkomsg" })); m.textContent = t; };
   try {
-    const j = await api({ action: "jkopay", id: o.id, token: o.token, back: location.origin + location.pathname });
+    const j = await api(Object.assign({ action: "jkopay", id: o.id, back: location.origin + location.pathname }, jkoAuth(o)));
     if (j && j.ok && j.url) {
       track("begin_checkout", { payment_type: "jkopay", value: +j.due || 0, currency: "TWD" });
       if (isPhoneUA) {
@@ -11332,6 +11333,24 @@ async function jkoStart(o, btn, box) {
       : j && j.reason === "off" ? "街口線上付款暫停中，請改用下方的收款碼或銀行轉帳。" : "暫時無法建立街口付款，請稍後再試，或改用下方的收款碼／銀行轉帳。");
   } catch (e) { fail("無法連線，請稍後再試。"); }
 }
+function jkoAuth(o) { return o.token ? { token: o.token } : { sig: o.sig }; }
+setTimeout(async function payLink() {                                         // LINE 裡的付款連結：?pay=訂單編號&s=簽章 → 直接打開這張訂單付款
+  const q = new URLSearchParams(location.search), id = q.get("pay"), sig = q.get("s");
+  if (!id || !sig) return;
+  history.replaceState(null, "", location.pathname + location.hash);
+  if (!/^[0-9A-Za-z\-]{6,40}$/.test(id) || !/^[\w-]{16}$/.test(sig)) return;
+  openOrders();
+  try {
+    const r = await api({ action: "lookup", id, sig });
+    if (r && r.ok && r.order) {
+      r.order.sig = r.order.sig || sig;
+      takeLookup(r, (myOrders.find(x => x.id === id) || {}).phone || "");
+      saveOrders(); renderOrders(); renderNav();
+      const card = [...document.querySelectorAll("#orders .ord")].find(a => a.querySelector(".oid") && a.querySelector(".oid").textContent === id);
+      if (card) card.scrollIntoView({ block: "start" });
+    }
+  } catch (e) {}
+}, 400);
 function jkoPoll(o, box) {                                         // 每 4 秒問一次是否付款成功（最多 20 分鐘）
   clearInterval(jkoTimer);
   const until = Date.now() + 20 * 60000;
@@ -11339,7 +11358,7 @@ function jkoPoll(o, box) {                                         // 每 4 秒�
     if (Date.now() > until) { clearInterval(jkoTimer); return; }
     if (document.hidden) return;
     try {
-      const j = await api({ action: "jkocheck", id: o.id, token: o.token });
+      const j = await api(Object.assign({ action: "jkocheck", id: o.id }, jkoAuth(o)));
       if (j && j.ok && j.paid) {
         clearInterval(jkoTimer);
         box.replaceChildren(el("div", { className: "okline", textContent: "✅ 街口付款成功！我們會盡快備貨出貨。" }));
@@ -11354,11 +11373,11 @@ setTimeout(async function jkoReturn() {                                      // 
   const id = new URLSearchParams(location.search).get("jko");
   if (!id) return;
   history.replaceState(null, "", location.pathname + location.hash);
-  const o = myOrders.find(x => x.id === id && x.token);
+  const o = myOrders.find(x => x.id === id && (x.token || x.sig));
   openOrders();
   if (!o) return;
   for (let i = 0; i < 6; i++) {                                    // 街口通知可能晚幾秒，最多等約 20 秒
-    try { const j = await api({ action: "jkocheck", id: o.id, token: o.token }); if (j && j.ok && j.paid) { refreshStatus(true); return; } } catch (e) {}
+    try { const j = await api(Object.assign({ action: "jkocheck", id: o.id }, jkoAuth(o))); if (j && j.ok && j.paid) { refreshStatus(true); return; } } catch (e) {}
     await new Promise(r => setTimeout(r, 3500));
   }
   refreshStatus(true);
