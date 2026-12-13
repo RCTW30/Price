@@ -4872,7 +4872,7 @@ function grpKind(g) {                                                 // 顏色�
   if (!g.every(x => colorCount(x.vn) > 0)) return "spec";
   return g.some(x => /\s/.test(x.vn || "")) ? "mix" : "color";
 }
-const SIZE_RE = /^(XXS|XS|S|M|L|XL|XXL|2XL|3XL|4XL|FREE)$/i;
+const SIZE_RE = /^(XXS|XS|S|M|L|XL|XXL|2XL|3XL|4XL|FREE|\d{2,3})$/i;   // 數字＝童裝尺寸（110、120…）
 function dimName(vals) { return vals.every(v => SIZE_RE.test(v)) ? "尺寸" : vals.every(v => colorCount(v) > 0) ? "顏色" : "款式"; }
 function varChips2(catName, it, g) {                                   // 兩層規格（例如 顏色＋尺寸、款式＋顏色）：分兩排選
   const sp = x => { const v = String(x.vn || ""), i = v.indexOf(" "); return [v.slice(0, i), v.slice(i + 1)]; };
