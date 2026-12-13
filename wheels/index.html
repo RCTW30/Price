@@ -807,7 +807,7 @@ main>header+.mycar{margin-top:18px}                       /* 我的車款和上�
 @media (min-width:700px){.fab.ig{display:flex;width:56px;height:56px;padding:0;justify-content:center;border-radius:50%;border:0;color:#fff;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);text-decoration:none}.fab.ig svg{width:28px;height:28px}}
 @media (max-width:699px){.fab.ig{display:flex;width:50px;height:50px;padding:0;justify-content:center;border-radius:50%;border:0;color:#fff;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);text-decoration:none}.fab.ig svg{width:26px;height:26px}#dMem{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.annc .mq{animation:none!important}}
-#pvbar{position:fixed;left:10px;bottom:10px;z-index:90;background:#2b2300;border:1px solid #c9a100;color:#ffd84d;font-size:12px;padding:6px 10px;border-radius:10px}#pvbar a{color:#fff;margin-left:6px}
+#pvbar{position:fixed;left:10px;top:10px;z-index:90;background:#2b2300;border:1px solid #c9a100;color:#ffd84d;font-size:12px;padding:6px 10px;border-radius:10px}#pvbar a{color:#fff;margin-left:6px}
 .bulkt{font-size:12px;font-weight:800;color:#0b0b0b;background:var(--accent);border-radius:999px;padding:3px 9px;margin-left:8px}
 .pdvar{margin:10px 0 4px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}.pdbuy .vsel{font-size:13px;font-weight:700;color:var(--ink)}.vdim+.vdim{margin-top:8px}.pdvar b{display:block;font-size:13px;color:var(--muted,#9a9a92);margin:0 0 6px;font-weight:600}.vchips{display:flex;flex-wrap:wrap;gap:6px}
 .vchip{font:inherit;font-size:14px;font-weight:700;padding:7px 14px;border-radius:999px;border:1.5px solid #3a3a3a;background:transparent;color:inherit;cursor:pointer;line-height:1.2}
@@ -8642,7 +8642,7 @@ const PAGE_VERSION = "v8.8"; // 網頁程式有改動時，請手動調高這個
 
 const $ = id => document.getElementById(id);
 const fmt = n => "NT$ " + n.toLocaleString("en-US");
-const el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
+const el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k.filter(x => x != null && x !== false)); return e; };   // null／false 不要變成「null」字樣
 const EMBED = JSON.parse($("data").textContent);
 // 網站設定（SCX30 主站／SCX24 等姊妹站共用同一份程式，差別都在上面的 id="site"，由 update.py 寫入）
 const SITE = (() => { try { const o = JSON.parse(document.getElementById("site").textContent); return o && o.id ? o : {}; } catch (e) { return {}; } })();
@@ -8709,7 +8709,7 @@ function rkey(it) {
   return (x >>> 0).toString(36);
 }
 function notifyBox(it) {
-  if (!LINE_OA_ID || !ORDER_ENDPOINT || inStock(it)) return null;
+  if (!LINE_OA_ID || !ORDER_ENDPOINT || inStock(it) || /接單製作/.test(it._xs || it.stock || "")) return null;   // 接單製作的（團服）不用到貨通知
   const a = el("a", { className: "btn lineoa", href: "https://line.me/R/oaMessage/" + encodeURIComponent(LINE_OA_ID) + "/?" + encodeURIComponent("到貨通知：" + nameOf(it).slice(0, 40) + " #" + rkey(it)),
     target: "_blank", rel: "noopener noreferrer", textContent: "🔔 有現貨時通知我（LINE）" });
   a.addEventListener("click", () => track("notify_me", { items: [gaItem(it, 1)] }));
@@ -9016,7 +9016,7 @@ function openPd(catName, it, keep) {
   if (isOut(it)) { add.disabled = true; qty.disabled = true; add.textContent = "官網缺貨・暫停訂購"; add.classList.add("oos"); }
   const x = el("button", { className: "x", type: "button", textContent: "✕" }); x.setAttribute("aria-label", "關閉");
   x.addEventListener("click", closePd);
-  const info = [["型號", it.sku], ["顏色", it.color], ["官網價", it.usd]].filter(v => v[1]);
+  const info = [["型號", it.sku], it.grp && it.vn ? [grpKind(grpOf(catName, it)) === "color" ? "顏色" : "規格", it.vn] : ["顏色", it.color], ["官網價", it.usd]].filter(v => v[1]);
   const link = isHttp(it.url) ? el("a", { className: "plink", href: it.url, target: "_blank", rel: "noopener noreferrer", textContent: "查看官網商品頁 ↗" }) : null;
   const pairs = pairsOf(it);
   const share = it.slug ? pdShareBtn(it) : null;
@@ -9029,7 +9029,7 @@ function openPd(catName, it, keep) {
     it.note ? el("p", { className: "pddesc", textContent: it.note }) : null,
     it.feat && it.feat.length ? el("div", { className: "pdfeat" }, el("b", { textContent: "產品特點" }), el("ul", {}, ...it.feat.map(t => el("li", { textContent: t })))) : null,
     info.length ? el("dl", {}, ...info.flatMap(v => [el("dt", { textContent: v[0] }), el("dd", { textContent: v[1] })])) : null,
-    link || share ? el("div", { className: "pdlinks" }, link, share) : null, el("small", { textContent: grpOf(catName, it).length > 1 ? (grpKind(grpOf(catName, it)) === "spec" ? "請在上面選好規格再加入購物車" : "請在上面選好顏色再加入購物車") + "；其他需求可以在購物車裡每一項的備註欄填寫。" : "顏色或其他需求，可以在購物車裡每一項的備註欄填寫。" }), notifyBox(it),
+    link || share ? el("div", { className: "pdlinks" }, link, share) : null, el("small", { textContent: grpOf(catName, it).length > 1 ? (grpKind(grpOf(catName, it)) === "color" ? "請在上面選好顏色再加入購物車" : "請在上面選好規格再加入購物車") + "；其他需求可以在購物車裡每一項的備註欄填寫。" : "顏色或其他需求，可以在購物車裡每一項的備註欄填寫。" }), notifyBox(it),
     pairs.length ? el("div", { className: "pdpair" }, el("b", { textContent: "搭配加購" }), ...pairs.map(p => pairRow(p.cat, p.it))) : null,
     el("div", { className: "pdbuy" }, el("div", { className: "pdtop" }, el("div", { className: "pdp", textContent: fmt(it.price) }), grpOf(catName, it).length > 1 && it.vn ? el("span", { className: "vsel", textContent: "已選：" + it.vn }) : null, it.bulk ? el("span", { className: "bulkt", textContent: it.bulk.n + " 件以上每件 " + fmt(it.bulk.p) }) : null, el("span", { className: "sold", textContent: soldTxt(it) })),
       el("div", { className: "pdrow" }, qty, add))].filter(Boolean));
