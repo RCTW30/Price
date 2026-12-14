@@ -11440,8 +11440,15 @@ function applyVipShip() {
 applyVipShip();
 const isReturning = () => (typeof myOrders !== "undefined" && myOrders.length > 0) || !!(myRef && myRef.code);
 function refDisc(total) { return REF_ON && refCode && !isReturning() && !couponDisc(total) && total >= REF_MIN ? REF_REWARD : 0; }
+let phoneCred = null;                                                    // 沒登入時：用結帳填的手機查到的購物金 { phone, bal }
+function credBal() {
+  const mb = myRef && myRef.balance > 0 ? myRef.balance : 0;
+  if (mb) return mb;
+  const ph = String(($("cPhone") || {}).value || "").replace(/\D/g, "");
+  return phoneCred && phoneCred.phone === ph ? phoneCred.bal : 0;
+}
 function credDisc(total) {
-  const b = myRef && myRef.balance > 0 ? myRef.balance : 0;
+  const b = credBal();
   return b ? Math.max(0, Math.min(b, Math.floor((total - refDisc(total)) / CREDIT_STEP) * CREDIT_PER_STEP)) : 0;
 }
 function discountOf(total) { return couponDisc(total) + refDisc(total) + credDisc(total); }
@@ -11463,7 +11470,7 @@ function refMsgUpdate(total) {
       : couponDisc(total) ? "推薦碼不能和折扣碼同時使用。"
       : "已輸入推薦碼 " + refCode + "，商品再買 " + fmt(REF_MIN - total) + " 就能折 " + fmt(REF_REWARD) + "。";
   } else if (!refCode && m.classList.contains("ok")) { m.textContent = ""; m.className = "hint"; }
-  const cm = $("crMsg"), cd = credDisc(total), bal = myRef && myRef.balance > 0 ? myRef.balance : 0;
+  const cm = $("crMsg"), cd = credDisc(total), bal = credBal();
   cm.hidden = !REF_ON || !bal;
   if (bal) cm.textContent = cd ? "✓ 自動折抵購物金 " + fmt(cd) + "（你有 " + fmt(bal) + "）"
     : "你有 " + fmt(bal) + " 購物金，商品滿 " + fmt(CREDIT_STEP) + " 就會自動折抵（每滿 " + fmt(CREDIT_STEP) + " 折 " + fmt(CREDIT_PER_STEP) + "）。";
@@ -11778,6 +11785,21 @@ async function api(body) {
   const r = await fetch(ORDER_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) });
   return r.json();
 }
+async function credLookup(phone) {                                     // 用手機查購物金（還沒下過單也查得到）
+  const j = await api({ action: "credit", phone });
+  if (j && j.ok) phoneCred = { phone, bal: Math.max(0, Math.round(+j.balance || 0)) };
+  return j;
+}
+(() => {                                                                // 結帳填好手機：自動查這支手機有沒有購物金
+  const inp = $("cPhone"); if (!inp) return;
+  const chk = () => {
+    const ph = String(inp.value || "").replace(/\D/g, "");
+    if (!REF_ON || !ORDER_ENDPOINT || !/^09\d{8}$/.test(ph) || (myRef && myRef.balance > 0) || (phoneCred && phoneCred.phone === ph)) { renderCart(); return; }
+    credLookup(ph).then(() => renderCart()).catch(() => {});
+  };
+  inp.addEventListener("change", chk); inp.addEventListener("blur", chk);
+  inp.addEventListener("input", () => { if (/^09\d{8}$/.test(String(inp.value || "").replace(/\D/g, ""))) chk(); });
+})();
 function renderOrders() {
   const box = $("orders"); box.replaceChildren();
   $("ordOpen").hidden = !myOrders.length;
@@ -12280,7 +12302,26 @@ function renderMember() {
       if (mbWait) { const x = el("button", { className: "btn", type: "button", textContent: "取消" }); x.addEventListener("click", () => { mbStopLine(); renderMember(); }); lb.append(x); }
       parts.push(lb);
     }
-    parts.push(msg, form, el("p", { className: "ohint", textContent: "不需要另外註冊或設定密碼。" }), el("a", { className: "btn", href: "/vip/", textContent: "看會員等級與權益說明 →" }));
+    const cph = el("input", { maxLength: 12, inputMode: "tel", autocomplete: "tel", placeholder: "09xxxxxxxx" });
+    const cgo = el("button", { className: "btn", type: "button", textContent: "查詢" }), cmsg = el("p", { className: "mbtip" });
+    const cq = () => {
+      const p = phoneOf(cph.value);
+      if (!isTwMobile(p)) { cmsg.textContent = "請填寫手機（09 開頭 10 碼）。"; cph.focus(); return; }
+      if (!ORDER_ENDPOINT) { cmsg.textContent = "目前無法查詢，請用 LINE 詢問。"; return; }
+      cgo.disabled = true; cgo.textContent = "查詢中…";
+      credLookup(p).then(j => {
+        cgo.disabled = false; cgo.textContent = "查詢";
+        if (!j || !j.ok) { cmsg.textContent = j && j.reason === "busy" ? "查詢太頻繁，請稍後再試。" : "目前無法查詢，請稍後再試。"; return; }
+        const b = Math.max(0, Math.round(+j.balance || 0));
+        cmsg.textContent = b ? "🎁 這支手機有 " + fmt(b) + " 購物金！下單時填這支手機，商品滿 " + fmt(CREDIT_STEP) + " 就會自動折抵（每滿 " + fmt(CREDIT_STEP) + " 折 " + fmt(CREDIT_PER_STEP) + "）。"
+          : "這支手機目前沒有購物金。";
+        if (b) { const ip = $("cPhone"); if (ip && !ip.value) { ip.value = p; } renderCart(); track("credit_check", { value: b }); }
+      }).catch(() => { cgo.disabled = false; cgo.textContent = "查詢"; cmsg.textContent = "無法連線，請稍後再試。"; });
+    };
+    cgo.addEventListener("click", cq); cph.addEventListener("keydown", e => { if (e.key === "Enter") cq(); });
+    const credBox = el("details", { className: "mbalt" }, el("summary", { textContent: "還沒下過單？用手機查購物金" }),
+      el("div", { className: "mbform" }, el("label", {}, "手機", cph), cgo), cmsg);
+    parts.push(msg, form, credBox, el("p", { className: "ohint", textContent: "不需要另外註冊或設定密碼。" }), el("a", { className: "btn", href: "/vip/", textContent: "看會員等級與權益說明 →" }));
     box.replaceChildren(...parts);
     return;
   }
