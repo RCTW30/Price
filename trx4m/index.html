@@ -243,6 +243,11 @@ select:disabled{opacity:.45;cursor:not-allowed}
 .foot .btn{min-height:38px;font-size:14px;font-weight:500}
 
 /* 底部購物車列 */
+.lnbar{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:34;display:flex;align-items:center;gap:10px;width:min(460px,calc(100vw - 24px));background:var(--panel);border:1px solid var(--line);border-left:3px solid #06c755;border-radius:12px;padding:9px 10px 9px 12px;font-size:13px;color:#e8e8e2;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.lnbar span{flex:1;line-height:1.4}.lnbar small{display:block;color:var(--mute);font-size:11px}
+.lnbar a{flex:none;background:#06c755;color:#fff;font-weight:700;border-radius:8px;padding:7px 12px;text-decoration:none;font-size:13px}
+.lnbar button{flex:none;background:none;border:0;color:var(--mute);font-size:16px;padding:4px 6px;cursor:pointer}
+@media (max-width:720px){.lnbar{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
 .addtoast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:35;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 14px;box-shadow:0 8px 28px rgba(0,0,0,.5);font-size:14px;font-weight:700;animation:atin .2s ease}
 .addtoast[hidden]{display:none}
 .addtoast span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -3826,6 +3831,27 @@ $("bmGo").addEventListener("click", () => {
   $("bindModal").hidden = true; setTimeout(() => refreshStatus(true), 15000);
 });
 $("bmLater").addEventListener("click", () => { $("bindModal").hidden = true; });
+/* ---------- 還沒開 LINE 通知的訂單：畫面下方一條小提醒（可關閉，關掉 24 小時內不再出現） ---------- */
+function lnBarUpdate() {
+  let bar = $("lnBar");
+  const until = +(localStorage.getItem("slrc_lnbar_until") || 0);
+  const o = LINE_OA_ID && Date.now() > until && $("bindModal").hidden
+    ? myOrders.find(x => x.bindCode && x.token && x.status !== "已取消" && x.status !== "已出貨" && x.status !== "已完成" && !(x.detail && x.detail.line))
+    : null;
+  if (!o) { if (bar) bar.hidden = true; return; }
+  if (!bar) {
+    bar = el("div", { className: "lnbar", id: "lnBar", role: "status" });
+    document.body.append(bar);
+  }
+  const go = el("a", { href: bindUrl(o), target: "_blank", rel: "noopener noreferrer", textContent: "開啟" });
+  go.addEventListener("click", () => { o.bindAsked = true; saveOrders(); bar.hidden = true; setTimeout(() => refreshStatus(true), 15000); });
+  const x = el("button", { type: "button", ariaLabel: "關閉", textContent: "✕" });
+  x.addEventListener("click", () => { try { localStorage.setItem("slrc_lnbar_until", String(Date.now() + 864e5)); } catch (e) {} bar.hidden = true; });
+  bar.replaceChildren(el("span", {}, "🔔 訂單還沒開啟 LINE 通知", el("small", { textContent: "付款資訊、出貨單號會傳到 LINE，綁一次以後都不用再綁" })), go, x);
+  bar.hidden = false;
+}
+$("bmLater").addEventListener("click", () => setTimeout(lnBarUpdate, 400));
+renderOrders = (f => function () { try { return f.apply(this, arguments); } finally { try { lnBarUpdate(); } catch (e) {} } })(renderOrders);
 async function fetchBindCodes() {
   if (!ORDER_ENDPOINT || !LINE_OA_ID) return;
   const need = myOrders.filter(o => o.token && !o.bindCode && o.status !== "已取消" && o.status !== "已出貨" && !(o.detail && o.detail.line)).slice(0, 20);
