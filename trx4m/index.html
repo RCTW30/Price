@@ -2944,7 +2944,7 @@ function renderList() {
     const img = thumb(it, "pth") || el("div", { className: "pth none" });
     const r = el("div", { className: "pi", tabIndex: 0 }, img,
       el("div", {}, el("div", { className: "pn", textContent: gName(it) }),
-        el("div", { className: "pm" }, brandOf(it), ...[grpOf(row.cat.name, it).length > 1 ? el("span", { className: "gcnt", textContent: "・" + grpOf(row.cat.name, it).length + (grpKind(grpOf(row.cat.name, it)) === "color" ? " 色可選" : " 種可選") }) : null, stockTag(it), soldTxt(it) ? el("span", { className: "sold", textContent: "・" + soldTxt(it) }) : null].filter(Boolean))),
+        el("div", { className: "pm" }, brandOf(it), ...[grpOf(row.cat.name, it).length > 1 ? el("span", { className: "gcnt", textContent: "・" + grpOf(row.cat.name, it).length + (grpKind(grpOf(row.cat.name, it)) === "color" ? " 色可選" : " 種可選") }) : null, grpStockTag(row.cat.name, it), soldTxt(it) ? el("span", { className: "sold", textContent: "・" + soldTxt(it) }) : null].filter(Boolean))),
       el("div", {}, el("div", { className: "pr", textContent: fmt(it.price) }), el("div", { className: "pc" }, qtyCtl(row.cat.name, it))));
     r.dataset.label = it.label;
     r.setAttribute("role", "button"); r.setAttribute("aria-label", "查看詳細：" + nameOf(it));
@@ -3386,6 +3386,11 @@ function lineStk(it, q) {
 }
 function stockKind(s) { s = String(s || ""); return /現貨|有貨/.test(s) ? "ok" : /缺貨|售完|停產|停售|暫停/.test(s) ? "no" : "wait"; }
 // 清單只標「現貨」「缺貨」；預購的到貨時間放在商品詳細（full = true）
+function grpStockTag(catName, it) {                                  // 同款多色卡片：有 2 個以上規格有現貨就顯示「現貨 2 色」
+  const g = grpOf(catName, it); if (g.length < 2) return stockTag(it);
+  const n = g.filter(inStock).length; if (n < 2) return stockTag(it);
+  return el("span", { className: "stk ok", textContent: "現貨 " + n + (grpKind(g) === "color" ? " 色" : " 種") });
+}
 function stockTag(it, full) {
   if (!it.stock) return null;
   const k = stockKind(it.stock);
