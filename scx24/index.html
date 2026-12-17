@@ -5667,7 +5667,7 @@ document.addEventListener("click", e => { if (!$("search").contains(e.target)) $
 /* ---------- 購物車 ---------- */
 function setQty(c, v) { c.qty = clampQ(v); saveCart(); renderCart(); }
 // 商品有好幾種顏色時，列出中文顏色給客人參考（例如「黑 / 銀」）
-const COLOR_WORDS = ["黑", "銀", "鈦", "灰", "紅", "藍", "金", "綠", "橘", "橙", "紫", "白", "黃銅", "黃", "粉", "透明", "原色"];
+const COLOR_WORDS = ["黑", "銀", "鈦", "灰", "紅", "藍", "金", "綠", "橘", "橙", "紫", "白", "黃銅", "黃", "粉", "透明", "原色", "彩虹"];
 function colorOpts(it) {
   const t = String(it.color || "");
   if (!/[\/／、]/.test(t)) return "";
