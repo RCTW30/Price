@@ -267,6 +267,13 @@ select:disabled{opacity:.45;cursor:not-allowed}
 .fsbar{margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);font-size:14px}
 .fsbar .tr{height:6px;border-radius:99px;background:var(--line);margin-top:7px;overflow:hidden}
 .fsbar .tr i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.fsadd{margin:-4px 0 12px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;font-size:13px}
+.fsadd>b{display:block;margin-bottom:8px;font-size:13px}.fsadd>b small{color:var(--mute);font-weight:400;margin-left:6px}
+.fsadd .fl{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.fsadd .fl::-webkit-scrollbar{display:none}
+.fsadd button{flex:none;max-width:170px;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:inherit;font:inherit;cursor:pointer}
+.fsadd button span{display:block;font-size:12px;line-height:1.35;max-height:2.7em;overflow:hidden}
+.fsadd button em{display:block;font-style:normal;margin-top:4px;color:var(--accent);font-weight:700}
+.fsadd button em i{font-style:normal;color:var(--mute);font-weight:400;margin-left:4px;font-size:11px}
 .fsbar.ok{border-color:var(--accent);color:var(--accent)}
 .mycar{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;padding-bottom:2px}
 .mycar.gcar{margin:-4px 0 18px}
@@ -1074,6 +1081,7 @@ body.returning main>header+.mycar{margin-top:10px}
   </div>
   <div class="dfoot">
     <div class="fsbar" id="fsBar" hidden></div>
+    <div class="fsadd" id="fsAdd" hidden></div>
     <div class="need" id="cartNeed" hidden></div>
     <div class="frow">
       <div class="fsum">
@@ -5679,6 +5687,28 @@ function colorCount(v) {
   COLOR_WORDS.forEach(w => { if (t.indexOf(w) >= 0) { n++; t = t.split(w).join(" "); } });
   return n;
 }
+/* ---------- 購物車「湊免運小物」：差 NT$800 以內免運時，列出幾個小東西一鍵加入 ---------- */
+function fsAddRender(left) {
+  const box = $("fsAdd"); if (!box) return;
+  if (!(left > 0 && left <= 800)) { box.hidden = true; return; }
+  const inCart = new Set(cart.map(c => c.cat + "|" + c.label)), seen = new Set(), pool = [];
+  rows.forEach(r => (r.cat.items || []).forEach(it => {
+    const k = r.cat.name + "|" + it.label;
+    if (!it.price || it.price > 260 || it.bulk || inCart.has(k) || isOut(it) || /團服/.test(r.cat.name)) return;
+    const g = it.grp ? it.grp : k; if (seen.has(g)) return; seen.add(g);
+    pool.push({ cat: r.cat.name, it, ok: inStock(it), fill: it.price >= left });
+  }));
+  if (!pool.length) { box.hidden = true; return; }
+  pool.sort((a, b) => (b.ok - a.ok) || (b.fill - a.fill) || (a.fill ? a.it.price - b.it.price : b.it.price - a.it.price));
+  const pick = pool.slice(0, 8);
+  box.replaceChildren(el("b", {}, "🧩 湊免運小物", el("small", { textContent: "點一下就加入，差 " + fmt(left) }), ),
+    el("div", { className: "fl" }, ...pick.map(p => {
+      const b = el("button", { type: "button" }, el("span", { textContent: nameOf(p.it) }), el("em", {}, fmt(p.it.price), p.ok ? el("i", { textContent: "現貨" }) : null));
+      b.addEventListener("click", () => { setCartQty(p.cat, p.it, 1, true); track("fs_addon", { value: p.it.price }); });
+      return b;
+    })));
+  box.hidden = false;
+}
 function renderCart() {
   const { count, total } = cartTotals();
   const m = shipMethod(), fee = feeFor(total, m);
@@ -5694,6 +5724,7 @@ function renderCart() {
   const fb = $("fsBar"); fb.hidden = !fsOn; fb.classList.toggle("ok", fsOn && !left);
   if (fsOn) fb.replaceChildren(left > 0 ? el("span", {}, "再買 ", el("b", { textContent: fmt(left) }), " 就享 7-11 免運") : el("span", { textContent: vipShipBetter() ? "🎉 " + vipTierName + "會員，7-11 店到店免運" : "🎉 已達 " + fmt(FREE_SHIP_OVER) + "，7-11 店到店免運" }),
     el("div", { className: "tr" }, el("i", { style: "width:" + (freeOver() > 0 ? Math.min(100, Math.round(total / freeOver() * 100)) : 100) + "%" })));
+  fsAddRender(fsOn ? left : 0);
   $("cartSub").textContent = fmt(total);
   $("cartFee").textContent = !m ? "請選擇取貨方式" : fee == null ? "另計" : fee === 0 ? (m === "711" ? "免運" : "NT$ 0") : fmt(fee);
   const disc = discountOf(total);
