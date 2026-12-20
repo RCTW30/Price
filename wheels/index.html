@@ -951,6 +951,17 @@ h1,.sec h2,.dhead h2,.cnotes h3,.faq h3{font-family:var(--body);font-weight:900;
 .hero picture{display:block;width:100%;height:100%}
 #qlinks{display:none!important}  /* 手機圓形快捷列：和底部導覽列重複，拿掉；幫我配、查詢訂單移到左上選單 */
 @media (max-width:640px){.hero.bn .slide{aspect-ratio:auto;height:auto}.hero.bn picture{height:auto}.hero.bn .slide img{aspect-ratio:1/1;object-fit:cover;background:#111310;border:1px solid var(--line2)}}
+/* 細節：價格一律白字、購物車精簡、關閉改成 ✕ */
+.pdcard .pdp,.dtotal strong,.cartbar strong{color:var(--ink)}
+:focus-visible{outline-color:var(--ink)}
+.padd.pick{white-space:nowrap;flex:none}
+.dhead .btn.dx{width:40px;min-height:40px;padding:0;border-radius:50%;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;color:var(--mute)}
+.dhead .btn.dx:hover{color:var(--ink);border-color:#4a5046}
+.line .del{justify-self:end;align-self:center;background:none;border:0;padding:6px 2px;min-height:0;color:var(--mute);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.line .del:hover{color:var(--danger)}
+.line .lmore{justify-self:start;color:var(--mute);border-color:#3b4038}
+.mbhero .mic,.privacy>span:empty{display:none}
+.pp .padd2{border-color:#4a5046;color:var(--ink)}.pp .padd2.done{background:var(--ink);color:#111310;border-color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.pi{transition:none}}
 </style>
 </head>
@@ -1075,15 +1086,15 @@ h1,.sec h2,.dhead h2,.cnotes h3,.faq h3{font-family:var(--body);font-weight:900;
 
 <div class="backdrop" id="backdrop"></div>
 <aside class="drawer" id="mdrawer" role="dialog" aria-modal="true" aria-labelledby="mbTitle" aria-hidden="true">
-  <div class="dhead"><h2 id="mbTitle">會員中心</h2><button id="mbClose" class="btn" type="button">關閉</button></div>
+  <div class="dhead"><h2 id="mbTitle">會員中心</h2><button id="mbClose" class="btn dx" type="button" aria-label="關閉">✕</button></div>
   <div class="dbody mbody" id="mbBody"></div>
 </aside>
 <aside class="drawer" id="mtdrawer" role="dialog" aria-modal="true" aria-labelledby="mtTitle" aria-hidden="true">
-  <div class="dhead"><h2 id="mtTitle">幫我配</h2><button id="mtClose" class="btn" type="button">關閉</button></div>
+  <div class="dhead"><h2 id="mtTitle">幫我配</h2><button id="mtClose" class="btn dx" type="button" aria-label="關閉">✕</button></div>
   <div class="dbody" id="mtBody"></div>
 </aside>
 <aside class="drawer" id="odrawer" role="dialog" aria-modal="true" aria-labelledby="ordTitle" aria-hidden="true">
-  <div class="dhead"><h2 id="ordTitle">我的訂單</h2><button id="ordClose" class="btn" type="button">關閉</button></div>
+  <div class="dhead"><h2 id="ordTitle">我的訂單</h2><button id="ordClose" class="btn dx" type="button" aria-label="關閉">✕</button></div>
   <div class="dbody obody">
     <p class="ohint">換了手機或瀏覽器？用下面的「查詢訂單」找回。</p>
     <div class="orders" id="orders"></div>
@@ -1100,7 +1111,7 @@ h1,.sec h2,.dhead h2,.cnotes h3,.faq h3{font-family:var(--body);font-weight:900;
   </div>
 </aside>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
-  <div class="dhead"><h2 id="cartTitle">購物車</h2><button id="cartClose" class="btn" type="button">關閉</button></div>
+  <div class="dhead"><h2 id="cartTitle">購物車</h2><button id="cartClose" class="btn dx" type="button" aria-label="關閉">✕</button></div>
   <div class="dbody">
     <div id="cartLines"></div>
     <div class="cpair" id="cartPair" hidden></div>
@@ -1127,7 +1138,7 @@ h1,.sec h2,.dhead h2,.cnotes h3,.faq h3{font-family:var(--body);font-weight:900;
       <label>收件人手機（取件通知會傳到這支手機）<input id="sPhone" maxlength="12" inputmode="tel" autocomplete="tel" placeholder="例如 0912345678"></label>
       <label>7-11 收件門市（門市名稱或店號）<input id="sStore" maxlength="40" autocomplete="off" placeholder="例如 鑫華門市 或 123456"></label>
       <p class="hint" id="storeHint" hidden>不知道門市名稱？<a id="storeLink" href="#" target="_blank" rel="noopener noreferrer">查詢 7-11 門市 ↗</a></p>
-      <p class="privacy"><span aria-hidden="true">🔒</span><span>寄件資料僅用於本次訂單出貨與取件通知，不會提供給第三方，也不會用於行銷或其他用途。</span></p>
+      <p class="privacy"><span aria-hidden="true"></span><span>寄件資料僅用於本次訂單出貨與取件通知，不會提供給第三方，也不會用於行銷或其他用途。</span></p>
       </div>
       <label>其他備註（選填，例如：交貨時間）<textarea id="cRemark" maxlength="300" rows="2"></textarea></label>
       <div id="tsBox" class="tsbox" hidden></div>
@@ -1142,7 +1153,7 @@ h1,.sec h2,.dhead h2,.cnotes h3,.faq h3{font-family:var(--body);font-weight:900;
       <p class="hint" id="crMsg" role="status" hidden></p>
       <details class="lineid" id="lineIdBox"><summary>＋ 留 LINE ID（選填）</summary>
         <label>LINE ID（是「ID」不是 LINE 名稱）<input id="cContact" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="例如 shanleng_rc"></label>
-        <p class="hint" id="cIdHint">在 LINE「主頁 → ⚙️ → 個人檔案 → ID」查看。選填，送出後也能直接用 LINE 收通知。</p>
+        <p class="hint" id="cIdHint">在 LINE「主頁 → 設定 → 個人檔案 → ID」查看。選填，送出後也能直接用 LINE 收通知。</p>
       </details>
       <input id="cHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="cnotes" id="cartNotes" hidden>
@@ -1174,7 +1185,7 @@ h1,.sec h2,.dhead h2,.cnotes h3,.faq h3{font-family:var(--body);font-weight:900;
 </div>
 <div class="bm" id="bindModal" role="dialog" aria-modal="true" aria-labelledby="bmTitle" hidden>
   <div class="card">
-    <div class="ok" id="bmOk">🎉 訂單已送出</div>
+    <div class="ok" id="bmOk">訂單已送出</div>
     <h3 id="bmTitle">最後一步：用 LINE 接收訂單通知</h3>
     <ul>
       <li>訂單確認後，匯款資訊直接傳到 LINE</li>
@@ -8844,7 +8855,7 @@ function setCar(v) {
 function fitLine(it) {
   if (!it.fit || !it.fit.length) return null;
   const ok = fits(it);
-  return el("p", { className: "fitline" + (ok ? "" : " bad") }, ok ? "適用車款：" : "⚠ 不適用你的 " + myCar + "，適用：", el("b", { textContent: it.fit.join("／") }));
+  return el("p", { className: "fitline" + (ok ? "" : " bad") }, ok ? "適用車款：" : "不適用你的 " + myCar + "，適用：", el("b", { textContent: it.fit.join("／") }));
 }
 /* 搭配加購的一列 */
 function pairRow(cat, it) {
@@ -8867,7 +8878,7 @@ function rkey(it) {
 function notifyBox(it) {
   if (!LINE_OA_ID || !ORDER_ENDPOINT || inStock(it) || /接單製作/.test(it._xs || it.stock || "")) return null;   // 接單製作的（團服）不用到貨通知
   const a = el("a", { className: "btn lineoa", href: "https://line.me/R/oaMessage/" + encodeURIComponent(LINE_OA_ID) + "/?" + encodeURIComponent("到貨通知：" + nameOf(it).slice(0, 40) + " #" + rkey(it)),
-    target: "_blank", rel: "noopener noreferrer", textContent: "🔔 有現貨時通知我（LINE）" });
+    target: "_blank", rel: "noopener noreferrer", textContent: "有現貨時通知我（LINE）" });
   a.addEventListener("click", () => track("notify_me", { items: [gaItem(it, 1)] }));
   return el("div", { className: "pdnotify" }, a, el("small", { textContent: "按下會打開 LINE 並帶好一句訊息，按「傳送」就完成登記；這項商品一到現貨就會通知你。請先加入官方帳號好友才收得到。" }));
 }
@@ -8951,7 +8962,7 @@ function cartSync() {
   clearTimeout(csTimer);
   csTimer = setTimeout(() => {
     let total = 0;
-    const items = cart.slice(0, 40).map(c => { const r = rows.find(x => x.cat.name === c.cat), it = r && r.cat.items.find(y => y.label === c.label); if (it) total += (it.price || 0) * c.qty; return { n: it ? nameOf(it) : c.label, q: c.qty }; });
+    const items = cart.slice(0, 40).map(c => { const it = findItem(c); if (it) total += (it.price || 0) * c.qty; return { n: it ? (it.name || (mine(c) && !c.q ? nameOf(it) : it.label)) : c.label, q: c.qty }; });
     api({ action: "cartsave", id: o.id, token: o.token, items, total }).then(j => { if (j && (j.reason === "noline" || j.off)) csOff = true; }).catch(() => {});
   }, 8000);
 }
@@ -9003,7 +9014,7 @@ $("atGo").onclick = () => { $("addToast").hidden = true; if (!$("pd").hidden) cl
 // 官網缺貨（每天早上自動檢查官網）：暫停訂購，只能按「有現貨時通知我」；自己有現貨的照常賣
 const isOut = it => !!it && it.stock === "缺貨";
 function oosToast(text) {
-  $("atTxt").textContent = "⚠ 官網缺貨，暫停訂購：" + text;
+  $("atTxt").textContent = "官網缺貨，暫停訂購：" + text;
   const t = $("addToast"); t.hidden = true; void t.offsetWidth; t.hidden = false;
   clearTimeout(atTimer); atTimer = setTimeout(() => { t.hidden = true; }, 2600);
 }
@@ -9193,8 +9204,8 @@ function openPd(catName, it, keep) {
   $("pdCard").replaceChildren(...[x, big, stockTag(it, true) ? el("div", {}, stockTag(it, true)) : null, el("h3", { textContent: nameOf(it) }),
     it.short && it.short !== it.label ? el("p", { className: "pdfull", textContent: it.label }) : null,
     el("div", { className: "sm", textContent: brandOf(it) + "｜" + catName }), varChips(catName, it), fitLine(it),
-    it.stock === "缺貨" ? el("p", { className: "fitline bad", textContent: "⚠ " + brandOf(it) + " 官網目前缺貨，暫停訂購，補貨時間未定。可以按下方「有現貨時通知我」，一到貨就通知你。" }) : null,
-    it.offOut && it.offOut.length ? el("p", { className: "fitline bad", textContent: "⚠ 官網目前缺貨的規格：" + it.offOut.join("、") + "（其他規格可正常訂購）" }) : null,
+    it.stock === "缺貨" ? el("p", { className: "fitline bad", textContent: "" + brandOf(it) + " 官網目前缺貨，暫停訂購，補貨時間未定。可以按下方「有現貨時通知我」，一到貨就通知你。" }) : null,
+    it.offOut && it.offOut.length ? el("p", { className: "fitline bad", textContent: "官網目前缺貨的規格：" + it.offOut.join("、") + "（其他規格可正常訂購）" }) : null,
     it.note ? el("p", { className: "pddesc", textContent: it.note }) : null,
     it.feat && it.feat.length ? el("div", { className: "pdfeat" }, el("b", { textContent: "產品特點" }), el("ul", {}, ...it.feat.map(t => el("li", { textContent: t })))) : null,
     info.length ? el("dl", {}, ...info.flatMap(v => [el("dt", { textContent: v[0] }), el("dd", { textContent: v[1] })])) : null,
@@ -9685,7 +9696,7 @@ function fsAddRender(left) {
   if (!pool.length) { box.hidden = true; return; }
   pool.sort((a, b) => (b.ok - a.ok) || (b.fill - a.fill) || (a.fill ? a.it.price - b.it.price : b.it.price - a.it.price));
   const pick = pool.slice(0, 8);
-  box.replaceChildren(el("b", {}, "🧩 湊免運小物", el("small", { textContent: "點一下就加入，差 " + fmt(left) }), ),
+  box.replaceChildren(el("b", {}, "湊免運小物", el("small", { textContent: "點一下就加入，差 " + fmt(left) }), ),
     el("div", { className: "fl" }, ...pick.map(p => {
       const b = el("button", { type: "button" }, el("span", { textContent: nameOf(p.it) }), el("em", {}, fmt(p.it.price), p.ok ? el("i", { textContent: "現貨" }) : null));
       b.addEventListener("click", () => { setCartQty(p.cat, p.it, 1, true); track("fs_addon", { value: p.it.price }); });
@@ -9706,7 +9717,7 @@ function renderCart() {
   $("tbFree").hidden = !fsOn; if (fsOn) { $("tbFree").textContent = left > 0 ? "再 " + fmt(left) + " 就免運" : "✓ 已達免運"; $("tbFree").classList.toggle("ok", !left); }
   if (fsOn) { $("cbFree").textContent = left > 0 ? "再 " + fmt(left) + " 免運" : "✓ 已達免運"; $("cbFree").classList.toggle("ok", !left); }
   const fb = $("fsBar"); fb.hidden = !fsOn; fb.classList.toggle("ok", fsOn && !left);
-  if (fsOn) fb.replaceChildren(left > 0 ? el("span", {}, "再買 ", el("b", { textContent: fmt(left) }), " 就享 7-11 免運") : el("span", { textContent: vipShipBetter() ? "🎉 " + vipTierName + "會員，7-11 店到店免運" : "🎉 已達 " + fmt(FREE_SHIP_OVER) + "，7-11 店到店免運" }),
+  if (fsOn) fb.replaceChildren(left > 0 ? el("span", {}, "再買 ", el("b", { textContent: fmt(left) }), " 就享 7-11 免運") : el("span", { textContent: vipShipBetter() ? "" + vipTierName + "會員，7-11 店到店免運" : "已達 " + fmt(FREE_SHIP_OVER) + "，7-11 店到店免運" }),
     el("div", { className: "tr" }, el("i", { style: "width:" + (freeOver() > 0 ? Math.min(100, Math.round(total / freeOver() * 100)) : 100) + "%" })));
   fsAddRender(fsOn ? left : 0);
   $("cartSub").textContent = fmt(total);
@@ -9730,6 +9741,8 @@ function renderCart() {
     const opts = it ? colorOpts(it) : "";
     const lnote = el("input", { className: "lnote", maxLength: 100, value: c.note || "", placeholder: opts ? "要哪個顏色？（" + opts + "）" : "這項的顏色／備註（例如：想要綠色）" });
     lnote.setAttribute("aria-label", "顏色或備註");
+    let addNote = null;                                                  // 沒有顏色要選的商品：備註欄先收起來，要用再點開
+    if (!opts && !c.note) { lnote.hidden = true; addNote = el("button", { className: "lmore", type: "button", textContent: "＋ 備註" }); addNote.onclick = () => { lnote.hidden = false; addNote.remove(); lnote.focus(); }; }
     const warn = el("div", { className: "lwarn", hidden: true, textContent: "要兩種顏色？請按「＋ 另一個顏色」分開填，數量才不會弄錯。" });
     const chk = () => { warn.hidden = !(opts && colorCount(lnote.value) >= 2); };
     lnote.addEventListener("input", () => { c.note = lnote.value; saveCart(); chk(); });
@@ -9743,20 +9756,20 @@ function renderCart() {
         const ins = $("cartLines").querySelectorAll(".lnote"); if (ins[i + 1]) ins[i + 1].focus();
       };
     }
-    const del = el("button", { className: "btn del danger", type: "button", textContent: "刪除" });
+    const del = el("button", { className: "del", type: "button", textContent: "移除" }); del.setAttribute("aria-label", "移除：" + (it ? nameOf(it) : c.label));
     del.onclick = () => { cart = cart.filter(x => x !== c); saveCart(); renderCart(); };
     body.append(el("div", { className: "line" },
       el("div", { className: "who" }, ...[thumb(it, "thumb", true)].filter(Boolean), el("div", {}, el("div", { className: "name", textContent: it ? nameOf(it) : c.label }),
-        el("div", { className: "meta" + (it ? "" : " bad") }, ...(it ? [lineStk(it, c.qty)] : []), it ? (mine(c) ? "" : "🔗 " + (c.snap.ss || c.s) + "｜") + c.brand + "｜" + c.cat + (it.stock === "缺貨" ? "｜⚠ 官網缺貨，暫停訂購，請刪除" : it.stockQty != null && c.qty > it.stockQty ? "｜現貨剩 " + it.stockQty + "，其餘為預購" : "") : "此品項已下架或改名，不列入合計，請刪除"))),
-      el("div", { className: "sub2" }, it ? fmt(cartUnit(it) * c.qty) : "—", it ? el("small", { textContent: "單價 " + fmt(cartUnit(it)) + (cartUnit(it) < it.price ? "（" + it.bulk.n + " 件優惠）" : "") }) : ""),
-      el("div", { className: "stepper" }, minus, inp, plus), del, lnote, ...[warn, more].filter(Boolean)));
+        el("div", { className: "meta" + (it ? "" : " bad") }, ...(it ? [lineStk(it, c.qty)] : []), it ? (mine(c) ? "" : "" + (c.snap.ss || c.s) + "｜") + c.brand + "｜" + c.cat + (it.stock === "缺貨" ? "｜官網缺貨，暫停訂購，請刪除" : it.stockQty != null && c.qty > it.stockQty ? "｜現貨剩 " + it.stockQty + "，其餘為預購" : "") : "此品項已下架或改名，不列入合計，請刪除"))),
+      el("div", { className: "sub2" }, it ? fmt(cartUnit(it) * c.qty) : "—", it && (c.qty > 1 || cartUnit(it) < it.price) ? el("small", { textContent: "單價 " + fmt(cartUnit(it)) + (cartUnit(it) < it.price ? "（" + it.bulk.n + " 件優惠）" : "") }) : ""),
+      el("div", { className: "stepper" }, minus, inp, plus), del, lnote, ...[warn, more, addNote].filter(Boolean)));
   });
   // 出貨時間：全部現貨 → 3 天內；有預購 → 到齊後一起寄
   const ls = cartLines().filter(x => x.it), pre = ls.filter(x => !isNow(x.it, x.c.qty));
   const eta = $("cartEta"); eta.hidden = !ls.length; eta.classList.toggle("wait", !!pre.length);
   if (ls.length) eta.replaceChildren(...(pre.length
-    ? [el("b", { textContent: "⏳ 含 " + pre.length + " 項預購商品" }), "：預購商品" + PREORDER_ETA + "到貨，訂單會在商品到齊後一起寄出。"]
-    : [el("b", { textContent: "⚡ 全部都是現貨" }), "：確認付款後 3 天內寄出。"]));
+    ? [el("b", { textContent: "含 " + pre.length + " 項預購商品" }), "：預購商品" + PREORDER_ETA + "到貨，訂單會在商品到齊後一起寄出。"]
+    : [el("b", { textContent: "全部都是現貨" }), "：確認付款後 3 天內寄出。"]));
   updNeed();
   // 常一起買：購物車商品的「搭配加購」，排除已經在購物車裡的
   const inCart = new Set(cart.map(c => c.brand + "|" + c.label)), sug = [];
@@ -9939,7 +9952,7 @@ function refCard() {                                                    // 「�
     acts.append(sh);
   }
   return el("div", { className: "refcard" },
-    el("h4", { textContent: "🎁 推薦朋友，雙方各得 " + fmt(REF_REWARD) }),
+    el("h4", { textContent: "推薦朋友，雙方各得 " + fmt(REF_REWARD) }),
     el("div", { className: "rc", textContent: myRef.code }),
     el("p", {}, "朋友第一次下單、商品滿 ", el("b", { textContent: fmt(REF_MIN) }), " 輸入你的推薦碼（或用你的連結），他直接折 ", el("b", { textContent: fmt(REF_REWARD) }),
       "；他付款後，你也會得到 ", el("b", { textContent: fmt(REF_REWARD) }), " 購物金，下次下單自動折抵（每滿 " + fmt(CREDIT_STEP) + " 折 " + fmt(CREDIT_PER_STEP) + "）。"),
@@ -10025,7 +10038,7 @@ function checkIdHint(show) {
   const h = $("cIdHint"), v = contactEls.contact.value.trim();
   const prob = !v ? "" : lineIdProblem(v);
   h.classList.toggle("bad", !!prob && show !== false);
-  h.textContent = prob && show !== false ? prob : "在 LINE「主頁 → ⚙️ → 個人檔案 → ID」查看。選填，送出後也能直接用 LINE 收通知。";
+  h.textContent = prob && show !== false ? prob : "在 LINE「主頁 → 設定 → 個人檔案 → ID」查看。選填，送出後也能直接用 LINE 收通知。";
 }
 contactEls.contact.addEventListener("blur", () => checkIdHint(true));
 contactEls.contact.addEventListener("input", () => { if ($("cIdHint").classList.contains("bad")) checkIdHint(true); });
@@ -10035,7 +10048,7 @@ function bindUrl(o) {
   return "https://line.me/R/oaMessage/" + encodeURIComponent(LINE_OA_ID) + "/?" + encodeURIComponent("訂單通知 " + o.id + " 驗證碼 " + o.bindCode);
 }
 function bindBox(o, big) {
-  const a = el("a", { className: "btn primary lineoa", href: bindUrl(o), target: "_blank", rel: "noopener noreferrer", textContent: "📲 用 LINE 接收訂單通知" });
+  const a = el("a", { className: "btn primary lineoa", href: bindUrl(o), target: "_blank", rel: "noopener noreferrer", textContent: "用 LINE 接收訂單通知" });
   a.addEventListener("click", () => { o.bindAsked = true; saveOrders(); setTimeout(() => refreshStatus(true), 15000); });
   return el("div", { className: "linebind" }, a,
     el("ul", {},
@@ -10046,7 +10059,7 @@ function bindBox(o, big) {
       el("li", { textContent: "請先加入官方帳號好友" })));
 }
 function showBindModal(o) {
-  $("bmOk").textContent = "🎉 訂單已送出（編號 " + o.id + "）";
+  $("bmOk").textContent = "訂單已送出（編號 " + o.id + "）";
   $("bmGo").href = bindUrl(o);
   $("bindModal").hidden = false;
 }
@@ -10071,7 +10084,7 @@ function lnBarUpdate() {
   go.addEventListener("click", () => { o.bindAsked = true; saveOrders(); bar.hidden = true; setTimeout(() => refreshStatus(true), 15000); });
   const x = el("button", { type: "button", ariaLabel: "關閉", textContent: "✕" });
   x.addEventListener("click", () => { try { localStorage.setItem("slrc_lnbar_until", String(Date.now() + 864e5)); } catch (e) {} bar.hidden = true; });
-  bar.replaceChildren(el("span", {}, "🔔 訂單還沒開啟 LINE 通知", el("small", { textContent: "付款資訊、出貨單號會傳到 LINE，綁一次以後都不用再綁" })), go, x);
+  bar.replaceChildren(el("span", {}, "訂單還沒開啟 LINE 通知", el("small", { textContent: "付款資訊、出貨單號會傳到 LINE，綁一次以後都不用再綁" })), go, x);
   bar.hidden = false;
 }
 $("bmLater").addEventListener("click", () => setTimeout(lnBarUpdate, 400));
@@ -10131,7 +10144,7 @@ async function sendOrder() {
   const oos = cartLines().filter(x => isOut(x.it));
   if (oos.length) {
     renderCart();
-    msg.textContent = "⚠️ 購物車裡有官網缺貨、暫停訂購的商品：" + oos.map(x => nameOf(x.it)).join("、") + "。請先刪除再送出；可以到商品頁按「有現貨時通知我」，到貨會通知你。";
+    msg.textContent = "購物車裡有官網缺貨、暫停訂購的商品：" + oos.map(x => nameOf(x.it)).join("、") + "。請先刪除再送出；可以到商品頁按「有現貨時通知我」，到貨會通知你。";
     return;
   }
   if (!contactEls.name.value.trim()) { msg.textContent = "請填寫姓名。"; contactEls.name.focus(); return; }
@@ -10142,7 +10155,7 @@ async function sendOrder() {
   if (COUPON_ON && coupon && coupon.first && couponDisc(cartTotals().total)) {   // 首購碼：用填好的手機再確認一次是不是第一次下單
     try {
       const j = await api({ action: "coupon", code: coupon.code, phone: phoneOf(contactEls.phone.value) });
-      if (j && !j.ok && j.reason === "used") { coupon = null; saveCoupon(); renderCart(); msg.textContent = "⚠️ 首購折扣碼限第一次下單使用，這支手機之前已經有訂單了，已幫你移除折扣。確認金額後再按一次送出。"; return; }
+      if (j && !j.ok && j.reason === "used") { coupon = null; saveCoupon(); renderCart(); msg.textContent = "首購折扣碼限第一次下單使用，這支手機之前已經有訂單了，已幫你移除折扣。確認金額後再按一次送出。"; return; }
     } catch (e) {}
   }
   if (TURNSTILE_SITEKEY && window.turnstile && !tsToken) { msg.textContent = "請等下方「確認您是真人」的驗證完成再送出（通常 1～2 秒）。"; $("tsBox").scrollIntoView({ block: "center", behavior: "smooth" }); return; }
@@ -10157,7 +10170,7 @@ async function sendOrder() {
       if (sig() !== before) {
         const nt = cartTotals().total;
         renderCart(); $("cartSend").disabled = false;
-        msg.textContent = "⚠️ 價格剛剛更新了，購物車金額已改成最新價格（NT$ " + oldTotal.toLocaleString() + " → NT$ " + nt.toLocaleString() + "）。請確認後再按一次送出。";
+        msg.textContent = "價格剛剛更新了，購物車金額已改成最新價格（NT$ " + oldTotal.toLocaleString() + " → NT$ " + nt.toLocaleString() + "）。請確認後再按一次送出。";
         return;
       }
     }
@@ -10189,7 +10202,7 @@ async function sendOrder() {
     if (refCode && j.id) { refCode = ""; saveRef(); $("rfCode").value = ""; }
     renderCart(); msg.textContent = "訂單已送出" + (j.id ? "（編號 " + j.id + "）" : "") + "，我們會用 LINE 跟你確認。" + (j.token ? "之後可以按畫面下方的「我的訂單」查看狀態、取消或付款。" : "")
       + ([refNote, crNote].filter(Boolean).length ? "\n" + [refNote, crNote].filter(Boolean).join("、") + (j.due != null ? "，應付金額 " + fmt(j.due) + "。" : "。") : "");
-    if (j.line === true) msg.textContent += "\n🔔 已自動用你之前綁定的 LINE 接收這張訂單的通知，不用再傳驗證碼。";
+    if (j.line === true) msg.textContent += "\n已自動用你之前綁定的 LINE 接收這張訂單的通知，不用再傳驗證碼。";
     if (j.id && j.token && j.line !== true) {                          // 第一次：拿綁定驗證碼，顯示「用 LINE 接收訂單通知」
       const o = myOrders.find(x => x.id === j.id);
       try {
@@ -10273,7 +10286,7 @@ function renderOrders() {
             el("li", { textContent: "用街口 App 掃描收款碼；手機請長按圖片存到相簿再掃。" }),
             el("li", {}, "輸入金額 ", el("b", { textContent: dueTxt }), "，付款備註填訂單編號 ", el("b", { textContent: o.id })),
             el("li", { textContent: "付款完成後，把街口的「交易序號」後五碼填在下面的回報欄（或用 LINE 回覆）" })),
-          el("div", { className: "omsg", textContent: "👆 長按收款碼圖片即可存到相簿" })));
+          el("div", { className: "omsg", textContent: "長按收款碼圖片即可存到相簿" })));
       const jkoOn = dt.jko && !dt.paid && (o.token || o.sig);                       // 街口線上付款（店家開通後才會出現）
       const jkoArea = jkoOn ? el("div", { className: "jkoon" }) : null;
       if (jkoOn) {
@@ -10284,7 +10297,7 @@ function renderOrders() {
       if (jkoOn && jko) {                                                // 已開通線上付款：收款碼收成備用，避免客人兩邊都付
         jko.classList.add("backup");
         jko.querySelector("summary").textContent = "線上付款失敗？改用掃碼付款";
-        jko.querySelector(".jkobody").prepend(el("div", { className: "bnote", textContent: "⚠️ 請先試上面的「街口支付 線上付款」，付完會自動確認。掃碼付款要等店家手動對帳，確認會比較慢；也請不要兩種都付。" }));
+        jko.querySelector(".jkobody").prepend(el("div", { className: "bnote", textContent: "請先試上面的「街口支付 線上付款」，付完會自動確認。掃碼付款要等店家手動對帳，確認會比較慢；也請不要兩種都付。" }));
       }
       extra.append(el("div", { className: "paybox" }, el("h4", { textContent: "付款資訊" }),
         ...(jkoArea ? [jkoArea, el("div", { className: "omsg", textContent: "或用銀行轉帳：" })] : []),
@@ -10300,7 +10313,7 @@ function renderOrders() {
       extra.append(el("div", { className: "paybox" }, el("h4", { textContent: "面交付款" }),
         el("div", {}, "面交時當面付款 ", el("span", { className: "pdue", textContent: fmt(+dt.due || o.due || o.total) })),
         el("div", { className: "omsg", textContent: "不需要先匯款，面交的時間和地點會用 LINE 跟你約。" })));
-    if (dt.paid) extra.append(el("div", { className: "okline", textContent: "✅ 店家已確認收款" }));
+    if (dt.paid) extra.append(el("div", { className: "okline", textContent: "店家已確認收款" }));
     if (dt.tracking) {
       const cp = el("button", { className: "btn", type: "button", textContent: "複製單號" });
       cp.addEventListener("click", async () => { cp.textContent = (await copyText(dt.tracking)) ? "已複製" : "請手動複製"; });
@@ -10309,7 +10322,7 @@ function renderOrders() {
       go.addEventListener("click", () => { copyText(dt.tracking); });
       extra.append(el("div", { className: "trk" }, "交貨便單號", el("b", { textContent: dt.tracking })), el("div", { className: "prow" }, go, cp), tip);
     }
-    if (dt.line) extra.append(el("div", { className: "lineon", textContent: "🔔 已開啟 LINE 通知" }));
+    if (dt.line) extra.append(el("div", { className: "lineon", textContent: "已開啟 LINE 通知" }));
     else if (o.bindCode && o.status !== "已取消" && o.status !== "已出貨") extra.append(bindBox(o, false));
     if ((o.status !== "待確認" || !o.token) && o.status !== "已取消") omsg.textContent = "如需更改或取消，請用 LINE 聯繫我們。";
     box.append(el("article", { className: "ord" + (o.status === "已取消" ? " cancelled" : "") },
@@ -10584,7 +10597,7 @@ async function jkoStart(o, btn, box) {
       }
       return;
     }
-    if (j && j.reason === "paid") { box.replaceChildren(el("div", { className: "okline", textContent: "✅ 這張訂單已經付款完成" })); refreshStatus(true); return; }
+    if (j && j.reason === "paid") { box.replaceChildren(el("div", { className: "okline", textContent: "這張訂單已經付款完成" })); refreshStatus(true); return; }
     fail(j && j.reason === "state" ? "訂單目前不能付款（" + (j.status || "") + "），請重新整理或用 LINE 詢問。" : j && j.reason === "busy" ? "操作太頻繁，請稍後再試。"
       : j && j.reason === "off" ? "街口線上付款暫停中，請改用下方的收款碼或銀行轉帳。" : "暫時無法建立街口付款，請稍後再試，或改用下方的收款碼／銀行轉帳。");
   } catch (e) { fail("無法連線，請稍後再試。"); }
@@ -10617,7 +10630,7 @@ function jkoPoll(o, box) {                                         // 每 4 秒�
       const j = await api(Object.assign({ action: "jkocheck", id: o.id }, jkoAuth(o)));
       if (j && j.ok && j.paid) {
         clearInterval(jkoTimer);
-        box.replaceChildren(el("div", { className: "okline", textContent: "✅ 街口付款成功！我們會盡快備貨出貨。" }));
+        box.replaceChildren(el("div", { className: "okline", textContent: "街口付款成功！我們會盡快備貨出貨。" }));
         track("purchase_paid", { payment_type: "jkopay", transaction_id: o.id });
         refreshStatus(true);
       }
@@ -10679,7 +10692,7 @@ async function mbFetch(sess, fromForm) {
     if (j && j.ok) {
       mbSess = sess; saveMb(); mbData = j;
       if (j.ref) { setMyRef(j.ref); renderCart(); }
-      if (q.lt) { mbTicket = ""; mbLLName = ""; mbNote = j.linked ? "✅ 已綁定 LINE，下次按「用 LINE 登入」就能直接登入。" : ""; }
+      if (q.lt) { mbTicket = ""; mbLLName = ""; mbNote = j.linked ? "已綁定 LINE，下次按「用 LINE 登入」就能直接登入。" : ""; }
       track("login", { method: q.lt ? "line_bind" : "phone_order" });
     } else {
       mbErr = j && j.reason === "busy" ? "查詢太頻繁，請稍後再試。" : j && j.reason === "off" ? "會員中心還在準備中，請稍後再試。"
@@ -10709,7 +10722,7 @@ function renderMember() {
       go.textContent = mbBusy ? "綁定中…" : "綁定並登入";
       const x = el("button", { className: "btn", type: "button", textContent: "取消" });
       x.addEventListener("click", () => { mbTicket = ""; mbLLName = ""; mbErr = ""; renderMember(); });
-      box.replaceChildren(el("div", { className: "mbhero" }, el("div", { className: "mt" }, el("span", { className: "mic", textContent: "👋" }),
+      box.replaceChildren(el("div", { className: "mbhero" }, el("div", { className: "mt" }, el("span", { className: "mic", textContent: "" }),
           el("div", {}, el("div", { className: "mlv", textContent: (mbLLName ? mbLLName + "，" : "") + "歡迎！" }), el("div", { className: "mph", textContent: "第一次用 LINE 登入，綁定一次就好" }))),
           el("p", { className: "mnx", textContent: "第一次登入：輸入手機＋任一張訂單編號，之後按「用 LINE 登入」就好。" })),
         msg, el("div", { className: "mbform" }, el("label", {}, "下單時填的手機", ph), el("label", {}, "任一張訂單編號", id), go, x),
@@ -10719,7 +10732,7 @@ function renderMember() {
     const form = el("details", { className: "mbalt" }, el("summary", { textContent: LINE_OA_ID ? "不用 LINE？改用手機＋訂單編號登入" : "用手機＋訂單編號登入" }),
       el("div", { className: "mbform" }, el("label", {}, "下單時填的手機", ph), el("label", {}, "任一張訂單編號", id), go));
     if (!LINE_OA_ID || mbFormOpen) form.open = true;
-    const parts = [el("div", { className: "mbhero" }, el("div", { className: "mt" }, el("span", { className: "mic", textContent: "⛰️" }),
+    const parts = [el("div", { className: "mbhero" }, el("div", { className: "mt" }, el("span", { className: "mic", textContent: "" }),
         el("div", {}, el("div", { className: "mlv", textContent: "山陵會員" }), el("div", { className: "mph", textContent: "下過一次單就自動成為會員" }))),
         el("p", { className: "mnx", textContent: "累積消費升等級，享購物金回饋、免運門檻降低、升級禮。" }))];
     if (LINE_OA_ID && !mbLLOff) {                                      // 用 LINE 登入（LINE Login 授權）
@@ -10750,7 +10763,7 @@ function renderMember() {
         cgo.disabled = false; cgo.textContent = "查詢";
         if (!j || !j.ok) { cmsg.textContent = j && j.reason === "busy" ? "查詢太頻繁，請稍後再試。" : "目前無法查詢，請稍後再試。"; return; }
         const b = Math.max(0, Math.round(+j.balance || 0));
-        cmsg.textContent = b ? "🎁 這支手機有 " + fmt(b) + " 購物金！下單時填這支手機，商品滿 " + fmt(CREDIT_STEP) + " 就會自動折抵（每滿 " + fmt(CREDIT_STEP) + " 折 " + fmt(CREDIT_PER_STEP) + "）。"
+        cmsg.textContent = b ? "這支手機有 " + fmt(b) + " 購物金！下單時填這支手機，商品滿 " + fmt(CREDIT_STEP) + " 就會自動折抵（每滿 " + fmt(CREDIT_STEP) + " 折 " + fmt(CREDIT_PER_STEP) + "）。"
           : "這支手機目前沒有購物金。";
         if (b) { const ip = $("cPhone"); if (ip && !ip.value) { ip.value = p; } renderCart(); track("credit_check", { value: b }); }
       }).catch(() => { cgo.disabled = false; cgo.textContent = "查詢"; cmsg.textContent = "無法連線，請稍後再試。"; });
@@ -10766,7 +10779,7 @@ function renderMember() {
   const d = mbData, v = d.ref && d.ref.vip, st = d.stats || {};
   const tiers = v && Array.isArray(v.tiers) ? v.tiers : [], cur = v ? (tiers[v.lv] || { name: v.name, icon: v.icon, min: 0 }) : null, nx = v && v.next;
   const hero = el("div", { className: "mbhero" },
-    el("div", { className: "mt" }, el("span", { className: "mic", textContent: cur ? cur.icon || "⛰️" : "⛰️" }),
+    el("div", { className: "mt" }, el("span", { className: "mic", textContent: cur ? cur.icon || "" : "" }),
       el("div", {}, el("div", { className: "mlv", textContent: cur ? cur.name : "山陵會員" }), el("div", { className: "mph", textContent: d.phone + (st.since ? "｜首次下單 " + ymd(st.since) : "") }))));
   if (v && nx) {
     const span = Math.max(1, nx.min - (cur.min || 0)), done = Math.min(100, Math.max(0, Math.round(((+v.sum || 0) - (cur.min || 0)) / span * 100)));
@@ -10942,7 +10955,7 @@ if (PREVIEW) {
     if (!j || !Array.isArray(j.categories) || !j.categories.length) return;
     PREVIEW_CATS = j.categories;
     render(data);
-    const b = el("div", { id: "pvbar" }, "👀 預覽模式：「" + j.categories.map(c => c.name).join("、") + "」客人看不到 ", el("a", { href: location.pathname + "?preview=0" }, "關閉預覽"));
+    const b = el("div", { id: "pvbar" }, "預覽模式：「" + j.categories.map(c => c.name).join("、") + "」客人看不到 ", el("a", { href: location.pathname + "?preview=0" }, "關閉預覽"));
     document.body.appendChild(b);
   }).catch(() => {});
 }
