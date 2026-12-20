@@ -8788,6 +8788,7 @@ var vipFreeShip = null, vipTierName = "";                                       
 const FREE_SHIP_OVER = 2000;                                                     // 滿多少免運，0＝不設免運（要和 Apps Script 訂單程式一致）
 const PREORDER_ETA = "約 2～4 週";                                                // 預購商品的預估到貨時間（商品詳細會顯示）
 const GA_ID = "G-S4VMHCED7V";                                                                 // Google Analytics 評估 ID（G- 開頭），空白＝不追蹤
+const MATCH_ON = false;                                               // 「幫我配」先關閉：改成 true 就恢復（首頁卡片、頁尾按鈕、選單、#match 連結）
 const HERO_SECONDS = 4;                                                          // 首頁實車照幾秒換一張
 const STORE_LOOKUP_URL = "https://emap.pcsc.com.tw/";                             // 查詢 7-11 門市
 const TRACK_URL = "https://eservice.7-11.com.tw/e-tracking/search.aspx";          // 查詢物流進度
@@ -9230,7 +9231,7 @@ function openCatSheet() {
   [["熱門推薦", "secBundles"], ["現貨", "secStock"], ["須知與問答", "secFaq"]].forEach(([t, id]) => {
     if ($(id) && !$(id).hidden) { const b = el("button", { type: "button", textContent: t }); b.addEventListener("click", go(() => jumpTo($(id)))); quick.append(b); }
   });
-  [["幫我配", () => openMatch("menu"), !!ORDER_ENDPOINT], ["查詢訂單", openOrders, true]].forEach(([t, fn, ok]) => {   // 手機快捷列拿掉後，這兩個移到選單
+  [["幫我配", () => openMatch("menu"), !!ORDER_ENDPOINT && MATCH_ON], ["查詢訂單", openOrders, true]].forEach(([t, fn, ok]) => {   // 手機快捷列拿掉後，這兩個移到選單
     if (ok) { const b = el("button", { type: "button", textContent: t }); b.addEventListener("click", go(fn)); quick.append(b); }
   });
   const grid = el("div", { className: "cgrid" }, ...rows.map(r => {
@@ -9468,7 +9469,7 @@ function renderQlinks(nStock) {                      // 手機版圓角快捷按
   if (rows.length) out.push(mk("all", "全部零件", () => jumpTo($("secParts"))));
   if (!$("secReal").hidden) out.push(mk("cam", "出貨實拍", () => jumpTo($("secReal"))));
   if (!$("secFaq").hidden) out.push(mk("faq", "須知與問答", () => jumpTo($("secFaq"))));
-  if (ORDER_ENDPOINT) out.push(mk("fix", "幫我配", () => openMatch("qlink")));
+  if (ORDER_ENDPOINT && MATCH_ON) out.push(mk("fix", "幫我配", () => openMatch("qlink")));
   out.push(mk("mem", "會員中心", openMember));
   out.push(mk("ord", "查詢訂單", openOrders));
   if (LINE_OA_ID) out.push(el("a", { className: "ql-line", href: lineUrl(), target: "_blank", rel: "noopener noreferrer" }, el("span", { className: "qi", innerHTML: $("fabLine").innerHTML }), el("span", { textContent: "LINE 客服" })));
@@ -11059,8 +11060,8 @@ async function sendMatch() {
 function openMatch(from) { renderMatch(); openD("mtdrawer"); track("match_open", { from: from || "" }); }
 $("mtClose").onclick = () => closeD();
 $("mtOpen").onclick = () => openMatch("banner"); $("footMatch").onclick = () => openMatch("foot");
-if (ORDER_ENDPOINT) { $("secMatch").hidden = false; $("footMatch").hidden = false; }
-function readMatchLink() { if (location.hash !== "#match" || !ORDER_ENDPOINT) return; history.replaceState(null, "", location.pathname + location.search); setTimeout(() => openMatch("link"), 300); }
+if (MATCH_ON && ORDER_ENDPOINT) { $("secMatch").hidden = false; $("footMatch").hidden = false; }
+function readMatchLink() { if (location.hash !== "#match" || !ORDER_ENDPOINT || !MATCH_ON) return; history.replaceState(null, "", location.pathname + location.search); setTimeout(() => openMatch("link"), 300); }
 readMatchLink();
 addEventListener("hashchange", readMatchLink);
 if (wantStock) { history.replaceState(null, "", location.pathname + location.search); setTimeout(() => { if (!$("secStock").hidden) jumpTo($("secStock")); }, 400); }
