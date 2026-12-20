@@ -972,6 +972,7 @@ h1,.sec h2,.dhead h2,.cnotes h3,.faq h3{font-family:var(--body);font-weight:900;
 .pdgal .gtrack{background:var(--tile);isolation:isolate}
 .pdgal .gtrack img{background:transparent;mix-blend-mode:multiply;padding:6%}
 .pdinfo{display:grid;gap:12px;min-width:0}
+.stepper input[type=number]{-moz-appearance:textfield;appearance:textfield}.stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .dfoot,.dfoot>*{min-width:0}.fsadd{max-width:100%;overflow:hidden}.fsadd button em{color:var(--ink)}
 .pdcard .pdfeat ul li::before{background:var(--mute)!important;color:var(--mute)!important}
 /* 電腦版商品頁：左圖右文 */
@@ -9792,7 +9793,7 @@ function renderCart() {
   });
   // 出貨時間：全部現貨 → 3 天內；有預購 → 到齊後一起寄
   const ls = cartLines().filter(x => x.it), pre = ls.filter(x => !isNow(x.it, x.c.qty));
-  const eta = $("cartEta"); eta.hidden = !ls.length; eta.classList.toggle("wait", !!pre.length);
+  const eta = $("cartEta"); eta.hidden = !pre.length; eta.classList.toggle("wait", !!pre.length);   // 全部現貨時不另外顯示：現貨標示只放在每一項上
   if (ls.length) eta.replaceChildren(...(pre.length
     ? [el("b", { textContent: "含 " + pre.length + " 項預購商品" }), "：預購商品" + PREORDER_ETA + "到貨，訂單會在商品到齊後一起寄出。"]
     : [el("b", { textContent: "全部都是現貨" }), "：確認付款後 3 天內寄出。"]));
