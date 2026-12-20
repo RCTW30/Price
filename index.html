@@ -962,6 +962,28 @@ h1,.sec h2,.dhead h2,.cnotes h3,.faq h3{font-family:var(--body);font-weight:900;
 .line .lmore{justify-self:start;color:var(--mute);border-color:#3b4038}
 .mbhero .mic,.privacy>span:empty{display:none}
 .pp .padd2{border-color:#4a5046;color:var(--ink)}.pp .padd2.done{background:var(--ink);color:#111310;border-color:var(--ink)}
+/* 商品圖統一：淺灰底、置中、四邊同樣留白；白底圖融進底色 */
+.tw{display:block;background:var(--tile);isolation:isolate;overflow:hidden}
+.tw>.ti{display:block;width:100%;height:100%;object-fit:contain;padding:7%;mix-blend-mode:multiply;background:transparent}
+.res .ph.tw>.ti,.bitems .tw>.ti,.line .tw>.ti,.pp .tw>.ti{padding:5%}
+.tw.zoom{cursor:zoom-in}
+.pdcard .pdimg.tw{width:100%;aspect-ratio:1;border-radius:12px}
+#pd .pdcard{grid-auto-rows:max-content}
+.pdgal .gtrack{background:var(--tile);isolation:isolate}
+.pdgal .gtrack img{background:transparent;mix-blend-mode:multiply;padding:6%}
+.pdinfo{display:grid;gap:12px;min-width:0}
+.dfoot,.dfoot>*{min-width:0}.fsadd{max-width:100%;overflow:hidden}.fsadd button em{color:var(--ink)}
+.pdcard .pdfeat ul li::before{background:var(--mute)!important;color:var(--mute)!important}
+/* 電腦版商品頁：左圖右文 */
+@media (min-width:900px){
+  #pd .pdcard{width:min(980px,100%);grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;row-gap:0;padding:28px;align-items:start}
+  #pd .pdcard>.x{grid-column:2;grid-row:1}
+  #pd .pdcard>.pdbig{grid-column:1;grid-row:1/span 2;position:sticky;top:0}
+  #pd .pdcard>.pdinfo{grid-column:2;grid-row:2}
+  #pd .pdinfo>:first-child{margin-right:46px}
+  #pd .pdcard h3{font-size:24px}
+  #pd .pdcard .pdbuy{margin:0 -28px -28px 0;padding:14px 28px 22px 0}
+}
 @media (prefers-reduced-motion:reduce){.pi{transition:none}}
 </style>
 </head>
@@ -11105,6 +11127,7 @@ const FREE_SHIP_OVER = 2000;                                                    
 const PREORDER_ETA = "約 2～4 週";                                                // 預購商品的預估到貨時間（商品詳細會顯示）
 const GA_ID = "G-S4VMHCED7V";                                                                 // Google Analytics 評估 ID（G- 開頭），空白＝不追蹤
 const MATCH_ON = false;                                               // 「幫我配」先關閉：改成 true 就恢復（首頁卡片、頁尾按鈕、選單、#match 連結）
+let needTried = false;
 const HERO_SECONDS = 4;                                                          // 首頁實車照幾秒換一張
 const STORE_LOOKUP_URL = "https://emap.pcsc.com.tw/";                             // 查詢 7-11 門市
 const TRACK_URL = "https://eservice.7-11.com.tw/e-tracking/search.aspx";          // 查詢物流進度
@@ -11206,14 +11229,16 @@ const bigUrl = it => imgSrc(it, 1000);
 // zoom = true：點圖可以放大
 function thumb(it, cls, zoom) {
   const u = imgUrl(it); if (!u) return null;
-  const im = el("img", { className: (cls || "thumb") + (zoom ? " zoom" : ""), src: u, alt: nameOf(it), loading: "lazy", referrerPolicy: "no-referrer" });
-  im.addEventListener("error", () => { if (cls === "ph" || cls === "simg" || cls === "pth") im.replaceWith(el(cls === "ph" ? "span" : "div", { className: cls + " none" })); else im.remove(); });   // 搜尋結果保留空白位置，版面不會跑掉
+  // 圖片外面包一層淺灰底：白底商品圖用 multiply 融進底色，每張圖的底色、留白都一樣（原圖完全不改）
+  const im = el("img", { className: "ti", src: u, alt: nameOf(it), loading: "lazy", referrerPolicy: "no-referrer" });
+  const w = el("span", { className: (cls || "thumb") + " tw" + (zoom ? " zoom" : "") }); w.append(im);
+  im.addEventListener("error", () => { if (cls === "ph" || cls === "simg" || cls === "pth") w.replaceWith(el(cls === "ph" ? "span" : "div", { className: cls + " none" })); else w.remove(); });   // 搜尋結果保留空白位置，版面不會跑掉
   if (zoom) {
     im.tabIndex = 0; im.setAttribute("role", "button"); im.setAttribute("aria-label", "放大圖片：" + nameOf(it));
     im.addEventListener("click", e => { e.stopPropagation(); openLb(it); });
     im.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(it); } });
   }
-  return im;
+  return w;
 }
 
 /* ---------- 點圖放大 ---------- */
@@ -11506,7 +11531,8 @@ function openPd(catName, it, keep) {
   const pairs = pairsOf(it);
   const share = it.slug ? pdShareBtn(it) : null;
   track("view_item", { currency: "TWD", value: it.price, items: [gaItem(it, 1, catName)] });
-  $("pdCard").replaceChildren(...[x, big, stockTag(it, true) ? el("div", {}, stockTag(it, true)) : null, el("h3", { textContent: nameOf(it) }),
+  const bigEl = big || el("div", { className: "pdimg tw" }); bigEl.classList.add("pdbig");
+  $("pdCard").replaceChildren(x, bigEl, el("div", { className: "pdinfo" }, ...[stockTag(it, true) ? el("div", {}, stockTag(it, true)) : null, el("h3", { textContent: nameOf(it) }),
     it.short && it.short !== it.label ? el("p", { className: "pdfull", textContent: it.label }) : null,
     el("div", { className: "sm", textContent: brandOf(it) + "｜" + catName }), varChips(catName, it), fitLine(it),
     it.stock === "缺貨" ? el("p", { className: "fitline bad", textContent: "" + brandOf(it) + " 官網目前缺貨，暫停訂購，補貨時間未定。可以按下方「有現貨時通知我」，一到貨就通知你。" }) : null,
@@ -11517,7 +11543,7 @@ function openPd(catName, it, keep) {
     link || share ? el("div", { className: "pdlinks" }, link, share) : null, el("small", { textContent: grpOf(catName, it).length > 1 ? (grpKind(grpOf(catName, it)) === "color" ? "請在上面選好顏色再加入購物車" : "請在上面選好規格再加入購物車") + "；其他需求可以在購物車裡每一項的備註欄填寫。" : "顏色或其他需求，可以在購物車裡每一項的備註欄填寫。" }), notifyBox(it),
     pairs.length ? el("div", { className: "pdpair" }, el("b", { textContent: "搭配加購" }), ...pairs.map(p => pairRow(p.cat, p.it))) : null,
     el("div", { className: "pdbuy" }, el("div", { className: "pdtop" }, el("div", { className: "pdp", textContent: fmt(it.price) }), grpOf(catName, it).length > 1 && it.vn ? el("span", { className: "vsel", textContent: "已選：" + it.vn }) : null, it.bulk ? el("span", { className: "bulkt", textContent: it.bulk.n + " 件以上每件 " + fmt(it.bulk.p) }) : null, el("span", { className: "sold", textContent: soldTxt(it) })),
-      el("div", { className: "pdrow" }, qty, add))].filter(Boolean));
+      el("div", { className: "pdrow" }, qty, add))].filter(Boolean)));
   $("pd").hidden = false; lockScroll(true);
   $("pdCard").scrollTop = sc;
 }
@@ -12444,7 +12470,7 @@ function gcrOptIn(id, email, items) {
 }
 
 async function sendOrder() {
-  const msg = $("cartMsg");
+  const msg = $("cartMsg"); needTried = true; updNeed();
   if (!cartTotals().count) return;
   const oos = cartLines().filter(x => isOut(x.it));
   if (oos.length) {
@@ -13238,7 +13264,7 @@ if (contactEls.contact.value.trim()) $("lineIdBox").open = true;
 // 送出前提示「還沒填」的欄位（不用等按了送出才知道）
 function updNeed() {
   const box = $("cartNeed"), m = shipMethod(), v = k => contactEls[k].value.trim(), miss = [];
-  if (!cartTotals().count) { box.hidden = true; return; }
+  if (!cartTotals().count || !needTried) { box.hidden = true; return; }   // 按過「送出訂單」才提醒還沒填的欄位
   if (!m) miss.push("取貨方式");
   if (!v("name")) miss.push("姓名");
   if (!isTwMobile(v("phone"))) miss.push("手機");
