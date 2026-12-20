@@ -972,6 +972,7 @@ h1,.sec h2,.dhead h2,.cnotes h3,.faq h3{font-family:var(--body);font-weight:900;
 .pdgal .gtrack{background:var(--tile);isolation:isolate}
 .pdgal .gtrack img{background:transparent;mix-blend-mode:multiply;padding:6%}
 .pdinfo{display:grid;gap:12px;min-width:0}
+.foot .ver,.foot .vlink{display:none}  /* 版本號、重新整理是內部用的，客人不需要看到 */
 .oabar{display:flex;align-items:center;gap:12px;margin:14px 18px 2px;padding:10px 14px;border-radius:12px;background:rgba(6,199,85,.1);border:1px solid rgba(6,199,85,.35);color:var(--ink);text-decoration:none}
 .oabar[hidden]{display:none}
 .oabar svg{flex:none;width:26px;height:26px;color:#06c755}
@@ -1129,7 +1130,7 @@ h1,.sec h2,.dhead h2,.cnotes h3,.faq h3{font-family:var(--body);font-weight:900;
     <div class="orders" id="orders"></div>
     <div class="ostamp" id="ostamp"></div>
     <details class="olook" id="oLook">
-      <summary>🔍 查詢訂單（用訂單編號＋手機）</summary>
+      <summary>查詢訂單（用訂單編號＋手機）</summary>
       <div class="olf">
         <label>訂單編號<input id="lkId" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="例如 261122-791199-895"></label>
         <label>下單時填的手機<input id="lkPhone" maxlength="12" inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxx"></label>
