@@ -928,6 +928,29 @@ h1,.sec h2,.dhead h2,.cnotes h3,.faq h3{font-family:var(--body);font-weight:900;
 .drawer{background:var(--bg)}
 .pdcard{border-color:var(--line2)}
 .pdcard h3{font-weight:900;letter-spacing:.02em;line-height:1.3}
+/* ===== 收斂螢光綠：只留給「加入購物車／結帳」這類主要動作 ===== */
+.annc{background:#1b1e1a!important;color:#c9ccc2!important;border-bottom:1px solid var(--line);font-weight:500!important}
+.annc .mq i,.annc .mq b{color:var(--mute)}
+.padd{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px #3b4038}
+.padd:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.padd.pick{font-weight:600}
+.stk.ok,.bm .stk.ok{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px rgba(177,242,0,.55)}
+.steps b{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px #4a5046;font-family:var(--num)}
+.sitenav a.on{background:transparent;border-color:transparent;color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.ptab.on,.chip.active,.pbrand.sub.on{background:var(--ink);border-color:var(--ink);color:#111310}
+.pbrand.on{border-color:var(--ink);color:var(--ink)}
+.chip .ck,.ptab:not(.on) .ck,.chip.stockchip .n{color:var(--mute)}
+.gcnt{color:var(--mute)!important}
+.mtban{background:var(--panel)}
+.mtban .mtic{background:var(--panel2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.mtban .btn.primary{background:transparent;color:var(--ink);border-color:#4a5046;box-shadow:none}
+.fab.cat{background:var(--ink);color:#111310;border-color:var(--ink)}
+.pdcard .pdfeat b,.pdpair>b,.cpair>b{color:var(--mute)}
+.points li::before,.cnotes li::before{color:var(--mute)}
+.hero .dot.on{background:var(--ink)}
+.hero picture{display:block;width:100%;height:100%}
+.qlinks .qi{color:var(--ink)}
+@media (max-width:640px){.hero.bn .slide{aspect-ratio:auto;height:auto}.hero.bn picture{height:auto}.hero.bn .slide img{aspect-ratio:1/1;object-fit:cover;background:#111310;border:1px solid var(--line2)}}
 @media (prefers-reduced-motion:reduce){.pi{transition:none}}
 </style>
 </head>
@@ -985,7 +1008,7 @@ h1,.sec h2,.dhead h2,.cnotes h3,.faq h3{font-family:var(--body);font-weight:900;
   </section>
 
   <section class="sec" id="secMatch" hidden>
-    <div class="mtban"><span class="mtic" aria-hidden="true">🧰</span><div><b>不知道要改什麼？讓我們幫你配</b><small>告訴我們車款、預算和想改的方向，我們挑好一整包、附價格傳給你，點開就能直接下單。</small></div><button class="btn primary" type="button" id="mtOpen">幫我配</button></div>
+    <div class="mtban"><span class="mtic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.3-.4-.4-2.3z"/></svg></span><div><b>不知道要改什麼？讓我們幫你配</b><small>告訴我們車款、預算和想改的方向，我們挑好一整包、附價格傳給你，點開就能直接下單。</small></div><button class="btn primary" type="button" id="mtOpen">幫我配</button></div>
   </section>
 
   <div class="hero" id="hero" hidden>
@@ -6528,10 +6551,10 @@ $("cartShare").onclick = shareList;
 /* ---------- 首頁實車照輪播 ---------- */
 let heroKey = "", heroTimer = null, heroPaused = false;
 function renderHero(list) {
-  const hrefs = {};                                                     // 「圖片|連結」：輪播圖可以點
-  list = (Array.isArray(list) ? list : []).filter(u => typeof u === "string").map(u => { const i = u.indexOf("|"); if (i < 0) return u; const src = u.slice(0, i), h = u.slice(i + 1); if (/^(#[^\s"<>]{1,80}|https:\/\/\S+)$/.test(h)) hrefs[src] = h; return src; })
+  const hrefs = {}, mobs = {};                                          // 「圖片|連結|手機版圖片」：輪播圖可以點
+  list = (Array.isArray(list) ? list : []).filter(u => typeof u === "string").map(u => { const i = u.indexOf("|"); if (i < 0) return u; const src = u.slice(0, i), h = u.slice(i + 1); const hm = h.split("|"); if (/^(#[^\s"<>]{1,80}|https:\/\/\S+)$/.test(hm[0])) hrefs[src] = hm[0]; if (hm[1] && isLocal(hm[1])) mobs[src] = hm[1]; return src; })
     .filter(u => isLocal(u) || isHttp(u)).slice(0, 12);
-  list.forEach(u => { if (hrefs[u]) hrefs[loc(u)] = hrefs[u]; }); list = list.map(loc);
+  list.forEach(u => { if (hrefs[u]) hrefs[loc(u)] = hrefs[u]; if (mobs[u]) mobs[loc(u)] = loc(mobs[u]); }); list = list.map(loc);
   const key = list.join("|"); if (key === heroKey) return; heroKey = key;
   const track = $("heroTrack"), dots = $("heroDots");
   track.replaceChildren(); dots.replaceChildren(); clearInterval(heroTimer);
@@ -6543,7 +6566,7 @@ function renderHero(list) {
     if (!i) im.setAttribute("fetchpriority", "high");
     im.addEventListener("error", () => { const sl = im.closest(".slide"); if (sl) sl.remove(); });
     const h = hrefs[u];
-    if (h) { const a = el("a", { href: h, className: "slide", "aria-label": "查看：輪播第 " + (i + 1) + " 張" }); if (/^https?:/.test(h)) { a.target = "_blank"; a.rel = "noopener"; } a.append(im); track.append(a); im.alt = "活動橫幅 " + (i + 1); }
+    if (h) { const a = el("a", { href: h, className: "slide", "aria-label": "查看：輪播第 " + (i + 1) + " 張" }); if (/^https?:/.test(h)) { a.target = "_blank"; a.rel = "noopener"; } if (mobs[u]) { const pc = el("picture", {}); const so = document.createElement("source"); so.media = "(max-width:640px)"; so.srcset = mobs[u]; pc.append(so, im); a.append(pc); } else a.append(im); track.append(a); im.alt = "活動橫幅 " + (i + 1); }
     else track.append(el("div", { className: "slide" }, im));
     const d = el("button", { className: "dot" + (i ? "" : " on"), type: "button" }); d.setAttribute("aria-label", "第 " + (i + 1) + " 張");
     d.addEventListener("click", () => heroGo(i)); dots.append(d);
