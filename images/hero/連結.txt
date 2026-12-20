@@ -1,0 +1,5 @@
+# 首頁輪播圖點下去要去哪裡：一行一張，格式「檔名 | 連結」（連結可以是 #p=商品代號、#cat=分類、或完整網址）
+01_banner.jpg | #p=fur-2758-903676
+02_banner.jpg | #p=fur-cage30-ti-014682
+03_banner.jpg | #cat=團服
+04_banner.jpg | #info

@@ -479,7 +479,7 @@ select:disabled{opacity:.45;cursor:not-allowed}
 .hero{position:relative;margin:6px 0 22px;border-radius:16px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
 .hero .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .hero .track::-webkit-scrollbar{display:none}
-.hero .slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:16/9;max-height:460px}
+.hero .slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:16/9;max-height:460px;display:block}
 .hero img{width:100%;height:100%;object-fit:cover;display:block}
 .hero .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:8px}
 .hero .dot{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.45);cursor:pointer}
@@ -575,6 +575,7 @@ select:disabled{opacity:.45;cursor:not-allowed}
 }
 /* 首頁輪播用 INJORA 官網的正方形實車照：手機一次一張（4:3），平板兩張、電腦三張並排 */
 .hero.sq .slide{aspect-ratio:4/3;height:auto;max-height:none}
+.hero.bn{background:#111310}.hero.bn img{object-fit:contain}
 @media (min-width:700px){.hero.sq .slide{flex-basis:50%;aspect-ratio:1/1}}
 @media (min-width:1100px){.hero.sq .slide{flex-basis:33.3333%;aspect-ratio:1/1;height:auto}}
 /* ---------- 手機版：浮動按鈕、分類面板、自動收起頂部、商品詳細改成底部彈出 ---------- */
@@ -1172,8 +1173,8 @@ h1,.sec h2,.dhead h2,.cnotes h3,.faq h3{font-family:var(--body);font-weight:900;
 <script type="application/json" id="site">{"id": "scx30", "model": "Axial SCX30", "short": "SCX30", "cars": [["Bronco", "Bronco"], ["JLU", "JLU 牧馬人"], ["K10", "K10"], ["Tacoma", "Tacoma"], ["CJ-7", "CJ-7"]], "links": [["SCX30", "./", 1], ["SCX24", "scx24/"], ["TRX-4M", "trx4m/"], ["輪框／輪胎", "wheels/"], ["改裝攻略", "guide/"], ["自組KIT選配表", "kit/"], ["會員權益", "vip/"]]}</script>
 <script type="application/json" id="data">
 {
- "version": "1.85",
- "updated": "2026-12-19",
+ "version": "1.86",
+ "updated": "2026-12-20",
  "footnote": "價格依各品牌官網售價換算，若官網調價或匯率大幅變動，會在確認訂單時先告知；山陵RC選物保留最終報價權利。",
  "imageBase": "https://www.injora.com/cdn/shop/files/",
  "categories": [
@@ -11047,14 +11048,10 @@ h1,.sec h2,.dhead h2,.cnotes h3,.faq h3{font-family:var(--body);font-weight:900;
   }
  ],
  "hero": [
-  "https://www.injora.com/cdn/shop/files/DSC00795_14a31736-86c5-4caf-9f85-22ed167475b4.jpg?v=1787640334&width=800",
-  "https://www.injora.com/cdn/shop/files/DSC01538-1_723c7e06-1607-457d-9968-a572455aeac5.jpg?v=1787640328&width=800",
-  "https://www.injora.com/cdn/shop/files/DSC06742-1.jpg?v=1790061884&width=800",
-  "https://www.injora.com/cdn/shop/files/DSC01256_90edcd9d-1299-49ea-929e-2275b09de0ae.jpg?v=1787640329&width=800",
-  "https://www.injora.com/cdn/shop/files/DSC02877-1_0f97a96e-6116-469c-b0d2-d3360b929677.jpg?v=1787640305&width=800",
-  "https://www.injora.com/cdn/shop/files/DSC02611_38b7cd90-2eb7-4763-a610-ff4adcc8ae47.jpg?v=1787640319&width=800",
-  "https://www.injora.com/cdn/shop/files/DSC07018.jpg?v=1790062046&width=800",
-  "https://www.injora.com/cdn/shop/files/DSC02651_5c86124c-0d52-402a-908a-1a4522976a23.jpg?v=1787640319&width=800"
+  "images/hero/01_banner.jpg|#p=fur-2758-903676",
+  "images/hero/02_banner.jpg|#p=fur-cage30-ti-014682",
+  "images/hero/03_banner.jpg|#cat=團服",
+  "images/hero/04_banner.jpg|#info"
  ],
  "real": []
 }
@@ -11225,7 +11222,20 @@ function cartSnap(c) {                                                  // 這�
   c.snap = { label: it.label, short: it.short || "", brand: it.brand || "", sku: it.sku || "", price: it.price, color: it.color || "", slug: it.slug || "",
              image: im ? new URL(im, location.href).href : "", ss: SITE.short, home: location.pathname.replace(/[^/]*$/, "") };
 }
-function saveCart() { try { cart.forEach(cartSnap); localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} }
+function saveCart() { try { cart.forEach(cartSnap); localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} cartSync(); }
+/* 購物車同步給伺服器（只給綁過 LINE 的老客人，放超過 24 小時沒結帳會收到一則 LINE 提醒）：用最近一張訂單的編號＋取消碼證明身分 */
+let csTimer = 0, csOff = false;
+function cartSync() {
+  if (csOff || typeof ORDER_ENDPOINT === "undefined" || !ORDER_ENDPOINT || typeof myOrders === "undefined") return;
+  const o = myOrders.find(x => x.id && x.token && x.token.length >= 32);
+  if (!o) return;
+  clearTimeout(csTimer);
+  csTimer = setTimeout(() => {
+    let total = 0;
+    const items = cart.slice(0, 40).map(c => { const r = rows.find(x => x.cat.name === c.cat), it = r && r.cat.items.find(y => y.label === c.label); if (it) total += (it.price || 0) * c.qty; return { n: it ? nameOf(it) : c.label, q: c.qty }; });
+    api({ action: "cartsave", id: o.id, token: o.token, items, total }).then(j => { if (j && (j.reason === "noline" || j.off)) csOff = true; }).catch(() => {});
+  }, 8000);
+}
 function findItem(c) {
   if (!mine(c)) return c.snap && c.snap.label && c.snap.price > 0 ? c.snap : null;   // 其他車款網站的商品：用加入時記下的資料
   if (c.q) return c.qi && c.qi.label ? c.qi : null;                     // 專屬報價的品項：資料存在購物車裡（伺服器下單時會核對價格）
@@ -12716,17 +12726,23 @@ $("cartShare").onclick = shareList;
 /* ---------- 首頁實車照輪播 ---------- */
 let heroKey = "", heroTimer = null, heroPaused = false;
 function renderHero(list) {
-  list = (Array.isArray(list) ? list : []).filter(u => typeof u === "string" && (isLocal(u) || isHttp(u))).slice(0, 12).map(loc);
+  const hrefs = {};                                                     // 「圖片|連結」：輪播圖可以點
+  list = (Array.isArray(list) ? list : []).filter(u => typeof u === "string").map(u => { const i = u.indexOf("|"); if (i < 0) return u; const src = u.slice(0, i), h = u.slice(i + 1); if (/^(#[^\s"<>]{1,80}|https:\/\/\S+)$/.test(h)) hrefs[src] = h; return src; })
+    .filter(u => isLocal(u) || isHttp(u)).slice(0, 12);
+  list.forEach(u => { if (hrefs[u]) hrefs[loc(u)] = hrefs[u]; }); list = list.map(loc);
   const key = list.join("|"); if (key === heroKey) return; heroKey = key;
   const track = $("heroTrack"), dots = $("heroDots");
   track.replaceChildren(); dots.replaceChildren(); clearInterval(heroTimer);
   $("hero").hidden = !list.length; if (!list.length) return;
-  $("hero").classList.toggle("sq", list.every(isHttp));    // 網路上的正方形照片：改成多張並排
+  $("hero").classList.toggle("sq", list.every(isHttp));
+  $("hero").classList.toggle("bn", Object.keys(hrefs).length > 0);   // 有連結的活動橫幅：整張顯示，不裁切    // 網路上的正方形照片：改成多張並排
   list.forEach((u, i) => {
     const im = el("img", { src: u, alt: "實車照片 " + (i + 1), loading: i ? "lazy" : "eager", decoding: "async" });
     if (!i) im.setAttribute("fetchpriority", "high");
-    im.addEventListener("error", () => im.closest(".slide").remove());
-    track.append(el("div", { className: "slide" }, im));
+    im.addEventListener("error", () => { const sl = im.closest(".slide"); if (sl) sl.remove(); });
+    const h = hrefs[u];
+    if (h) { const a = el("a", { href: h, className: "slide", "aria-label": "查看：輪播第 " + (i + 1) + " 張" }); if (/^https?:/.test(h)) { a.target = "_blank"; a.rel = "noopener"; } a.append(im); track.append(a); im.alt = "活動橫幅 " + (i + 1); }
+    else track.append(el("div", { className: "slide" }, im));
     const d = el("button", { className: "dot" + (i ? "" : " on"), type: "button" }); d.setAttribute("aria-label", "第 " + (i + 1) + " 張");
     d.addEventListener("click", () => heroGo(i)); dots.append(d);
   });
