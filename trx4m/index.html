@@ -4775,7 +4775,7 @@ function renderMember() {
   const out = [hero, stats];
   if (d.goat) {                                                         // 山羊計畫集章
     const got = d.goat.got || [], wait = d.goat.wait || [];
-    out.push(el("a", { className: "mbgoat", href: "/goat/" }, el("span", {}, el("b", { textContent: "山羊章 " + got.length + "／6" }), el("small", { textContent: wait.length ? "有 " + wait.length + " 則投稿審核中" : "投稿爬坡影片集章" })),
+    out.push(el("a", { className: "mbgoat", href: "/goat/" }, el("span", {}, el("b", { textContent: "山羊章 " + got.length + "／6" }), el("small", { textContent: wait.length ? "有 " + wait.length + " 則投稿審核中" : "用 LINE 傳照片集章" })),
       el("span", { className: "pips" }, ...[1, 2, 3, 4, 5, 6].map(n => el("i", { className: got.includes(n) ? "on" : wait.includes(n) ? "w" : "" })))));
   }
   const list = Array.isArray(d.orders) ? d.orders : [];
