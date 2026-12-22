@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山羊計畫｜2027 爬坡挑戰｜山陵RC選物</title>
+<meta name="description" content="開你的 RC 攀爬車完成六道關卡，每關拿一枚山羊章和 NT$50 購物金，集滿六枚到決賽領獎。">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="山羊計畫｜2027 爬坡挑戰"><meta property="og:image" content="https://slrc.tw/images/share.jpg"><meta property="og:url" content="https://slrc.tw/goat/">
+<link rel="icon" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+:root{--l:#b1f200;--k:#111310;--t:#eef0e8;--m:#a9ae9f;--b:#33382f}
+body{margin:0;background:var(--k);color:var(--t);font:17px/1.7 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+a{color:var(--l)}
+:focus-visible{outline:3px solid var(--l);outline-offset:3px}
+header{background:var(--l);color:var(--k);position:relative;overflow:hidden}
+header .w{padding-top:16px;padding-bottom:0}
+header .back{color:var(--k);font-weight:700;font-size:15px;text-decoration:none;display:inline-block;padding:8px 0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;padding:24px 0 110px}
+h1{font-weight:900;font-size:clamp(56px,11vw,112px);line-height:1;margin:0 0 18px;white-space:nowrap}
+.hero p{font-weight:700;font-size:20px;line-height:1.6;margin:0}
+.hero svg{width:100%;height:auto;display:block}
+.ridge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:110px;display:block}
+section{padding:36px 0 8px}
+h2{font-weight:900;font-size:28px;line-height:1.3;margin:0 0 14px}
+.trail{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 12px}
+.trail li{text-align:center}.trail svg{width:100%;max-width:128px;height:auto;display:block;margin:0 auto 8px}
+.trail b{display:block;font-weight:900;font-size:19px;line-height:1.3}.trail small{display:block;color:var(--m);font-size:14px;line-height:1.5}
+.trail .now b{color:var(--l)}
+.now-box{border:2px solid var(--l);padding:24px;margin:8px 0 0}
+.now-box .task{font-size:19px;margin:0 0 4px}
+.dim{color:var(--m);font-size:15px;margin:6px 0 0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+label{display:block;font-weight:700;font-size:15px}label.full,form .full{grid-column:1/-1}
+input{width:100%;font:inherit;font-weight:400;font-size:17px;color:var(--t);background:#1b1e19;border:1px solid #596052;border-radius:4px;padding:12px;margin-top:6px}
+input::placeholder{color:#8b9182}
+button{font:inherit;font-weight:900;font-size:18px;color:var(--k);background:var(--l);border:0;border-radius:4px;padding:14px 22px;min-height:52px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.msg{margin:0;min-height:1.7em;font-weight:700}.msg.bad{color:#ffb84d}.msg.ok{color:var(--l)}
+.hp{position:absolute;left:-9999px}
+dl{margin:0;border-top:1px solid var(--b)}dl div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--b)}
+dt{font-weight:900;color:var(--l)}dd{margin:0}
+ul.r{margin:0;padding-left:22px}ul.r li{margin:6px 0}
+footer{padding:36px 0 60px;color:var(--m);font-size:15px}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding-bottom:96px;gap:8px}.hero svg{max-width:330px;margin:0 auto;order:-1}h1{font-size:20vw}.trail{grid-template-columns:repeat(3,minmax(0,1fr))}form{grid-template-columns:1fr}.now-box{padding:20px 18px}dl div{grid-template-columns:88px 1fr}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="g" viewBox="-460 -390 920 800"><path d="M72.0 62.0L118.0 122.0L196.0 168.0L166.0 104.0L96.0 58.0ZM-72.0 62.0L-118.0 122.0L-196.0 168.0L-166.0 104.0L-96.0 58.0Z" fill="#111310"/><path d="M9.2 -240.9L54.6 -282.2L75.7 -233.0L42.4 -197.2ZM47.9 -193.9L80.2 -228.6L131.3 -192.9L107.5 -170.8ZM69.6 -277.2L120.3 -302.7L122.2 -262.4L81.4 -237.6ZM85.7 -233.0L125.2 -257.1L163.2 -210.1L135.0 -195.5ZM123.2 -316.5L180.4 -327.3L173.6 -277.6L128.7 -265.2ZM131.5 -259.8L175.0 -271.8L197.9 -217.9L167.5 -211.6ZM190.1 -316.0L243.9 -311.2L226.0 -278.0L180.5 -278.5ZM181.6 -272.7L225.7 -272.3L232.6 -216.0L202.3 -218.2ZM253.0 -320.8L304.7 -300.9L275.2 -264.4L232.6 -277.0ZM232.2 -271.3L273.4 -259.1L264.9 -204.9L236.9 -215.1ZM306.9 -287.0L347.9 -256.2L317.7 -238.4L281.2 -261.7ZM279.2 -256.5L314.6 -233.9L292.3 -185.9L268.6 -202.9ZM359.9 -259.3L391.6 -217.4L350.5 -202.6L322.5 -234.2ZM319.4 -229.9L346.5 -199.3L313.0 -160.6L295.2 -183.0ZM386.6 -205.2L404.2 -159.9L371.7 -160.3L354.0 -197.4ZM349.9 -194.2L367.1 -158.2L325.7 -131.3L315.0 -157.1ZM415.2 -156.4L419.8 -107.0L380.1 -114.9L373.5 -154.5ZM368.9 -152.6L375.3 -114.2L329.9 -100.3L326.7 -127.5ZM409.8 -99.6L401.4 -54.5L375.8 -70.2L380.2 -109.0ZM375.5 -108.5L371.2 -70.9L325.6 -70.0L329.8 -96.4ZM408.2 -46.2L387.2 -4.4L359.8 -29.6L374.4 -64.7ZM369.8 -65.5L355.7 -31.4L313.3 -42.6L324.4 -66.4ZM375.7 -3.3L346.5 28.5L333.9 4.1L356.9 -24.8ZM352.9 -26.7L330.6 1.3L294.5 -20.2L311.3 -39.5ZM347.7 38.4L310.2 61.3L300.7 28.5L329.9 7.8ZM326.8 5.0L298.4 25.2L270.9 -4.1L291.8 -17.8ZM300.5 56.6L261.4 67.4L263.1 42.5L296.0 31.0ZM293.8 27.5L261.9 38.8L244.3 4.7L267.7 -2.6ZM257.5 75.7L216.3 75.2L224.4 45.4L258.1 43.5ZM257.0 39.7L224.2 41.6L217.0 5.8L240.9 5.2ZM210.9 66.9L174.4 56.1L187.5 37.6L219.4 44.9ZM219.4 41.2L188.3 34.2L191.0 -0.4L213.6 5.4ZM167.4 60.5L135.1 39.7L155.2 20.6L183.0 35.9ZM183.9 32.5L156.9 17.6L168.4 -13.2L188.0 -1.6ZM134.7 30.7L111.3 4.1L129.8 -4.0L151.5 17.7ZM153.2 14.9L132.1 -6.2L150.5 -31.2L165.8 -15.2ZM103.8 3.9L88.7 -28.4L112.8 -33.6L127.1 -7.6ZM129.4 -9.7L115.4 -35.0L138.5 -52.9L148.7 -33.8ZM92.6 -35.6L87.4 -68.1L105.0 -65.6L111.3 -37.7ZM113.9 -39.0L107.7 -66.2L133.2 -76.4L137.5 -55.8ZM81.9 -71.9L86.0 -104.5L106.4 -97.4L104.7 -69.8ZM107.4 -70.3L109.0 -97.2L134.4 -99.9L133.0 -79.4ZM92.3 -108.3L104.2 -136.2L116.1 -126.4L107.2 -101.3ZM109.8 -101.1L118.4 -125.6L141.9 -121.6L135.0 -102.8ZM102.0 -141.7L121.3 -165.0L132.9 -150.6L118.0 -129.8ZM120.2 -129.0L134.8 -149.3L154.6 -139.8L143.2 -124.1ZM127.8 -165.0L150.7 -180.7L154.9 -168.4L135.6 -153.3ZM137.3 -152.0L156.2 -166.8L171.4 -153.5L156.5 -141.8ZM-9.2 -240.9L-54.6 -282.2L-75.7 -233.0L-42.4 -197.2ZM-47.9 -193.9L-80.2 -228.6L-131.3 -192.9L-107.5 -170.8ZM-69.6 -277.2L-120.3 -302.7L-122.2 -262.4L-81.4 -237.6ZM-85.7 -233.0L-125.2 -257.1L-163.2 -210.1L-135.0 -195.5ZM-123.2 -316.5L-180.4 -327.3L-173.6 -277.6L-128.7 -265.2ZM-131.5 -259.8L-175.0 -271.8L-197.9 -217.9L-167.5 -211.6ZM-190.1 -316.0L-243.9 -311.2L-226.0 -278.0L-180.5 -278.5ZM-181.6 -272.7L-225.7 -272.3L-232.6 -216.0L-202.3 -218.2ZM-253.0 -320.8L-304.7 -300.9L-275.2 -264.4L-232.6 -277.0ZM-232.2 -271.3L-273.4 -259.1L-264.9 -204.9L-236.9 -215.1ZM-306.9 -287.0L-347.9 -256.2L-317.7 -238.4L-281.2 -261.7ZM-279.2 -256.5L-314.6 -233.9L-292.3 -185.9L-268.6 -202.9ZM-359.9 -259.3L-391.6 -217.4L-350.5 -202.6L-322.5 -234.2ZM-319.4 -229.9L-346.5 -199.3L-313.0 -160.6L-295.2 -183.0ZM-386.6 -205.2L-404.2 -159.9L-371.7 -160.3L-354.0 -197.4ZM-349.9 -194.2L-367.1 -158.2L-325.7 -131.3L-315.0 -157.1ZM-415.2 -156.4L-419.8 -107.0L-380.1 -114.9L-373.5 -154.5ZM-368.9 -152.6L-375.3 -114.2L-329.9 -100.3L-326.7 -127.5ZM-409.8 -99.6L-401.4 -54.5L-375.8 -70.2L-380.2 -109.0ZM-375.5 -108.5L-371.2 -70.9L-325.6 -70.0L-329.8 -96.4ZM-408.2 -46.2L-387.2 -4.4L-359.8 -29.6L-374.4 -64.7ZM-369.8 -65.5L-355.7 -31.4L-313.3 -42.6L-324.4 -66.4ZM-375.7 -3.3L-346.5 28.5L-333.9 4.1L-356.9 -24.8ZM-352.9 -26.7L-330.6 1.3L-294.5 -20.2L-311.3 -39.5ZM-347.7 38.4L-310.2 61.3L-300.7 28.5L-329.9 7.8ZM-326.8 5.0L-298.4 25.2L-270.9 -4.1L-291.8 -17.8ZM-300.5 56.6L-261.4 67.4L-263.1 42.5L-296.0 31.0ZM-293.8 27.5L-261.9 38.8L-244.3 4.7L-267.7 -2.6ZM-257.5 75.7L-216.3 75.2L-224.4 45.4L-258.1 43.5ZM-257.0 39.7L-224.2 41.6L-217.0 5.8L-240.9 5.2ZM-210.9 66.9L-174.4 56.1L-187.5 37.6L-219.4 44.9ZM-219.4 41.2L-188.3 34.2L-191.0 -0.4L-213.6 5.4ZM-167.4 60.5L-135.1 39.7L-155.2 20.6L-183.0 35.9ZM-183.9 32.5L-156.9 17.6L-168.4 -13.2L-188.0 -1.6ZM-134.7 30.7L-111.3 4.1L-129.8 -4.0L-151.5 17.7ZM-153.2 14.9L-132.1 -6.2L-150.5 -31.2L-165.8 -15.2ZM-103.8 3.9L-88.7 -28.4L-112.8 -33.6L-127.1 -7.6ZM-129.4 -9.7L-115.4 -35.0L-138.5 -52.9L-148.7 -33.8ZM-92.6 -35.6L-87.4 -68.1L-105.0 -65.6L-111.3 -37.7ZM-113.9 -39.0L-107.7 -66.2L-133.2 -76.4L-137.5 -55.8ZM-81.9 -71.9L-86.0 -104.5L-106.4 -97.4L-104.7 -69.8ZM-107.4 -70.3L-109.0 -97.2L-134.4 -99.9L-133.0 -79.4ZM-92.3 -108.3L-104.2 -136.2L-116.1 -126.4L-107.2 -101.3ZM-109.8 -101.1L-118.4 -125.6L-141.9 -121.6L-135.0 -102.8ZM-102.0 -141.7L-121.3 -165.0L-132.9 -150.6L-118.0 -129.8ZM-120.2 -129.0L-134.8 -149.3L-154.6 -139.8L-143.2 -124.1ZM-127.8 -165.0L-150.7 -180.7L-154.9 -168.4L-135.6 -153.3ZM-137.3 -152.0L-156.2 -166.8L-171.4 -153.5L-156.5 -141.8Z" fill="#111310"/><path d="M156.0 -92.0a62 62 0 1 0 124 0a62 62 0 1 0 -124 0ZM226.0 -92.0L222.0 -85.1L214.0 -85.1L210.0 -92.0L214.0 -98.9L222.0 -98.9ZM258.2 -107.1L263.0 -92.0L258.2 -76.9L237.1 -86.1L237.1 -97.9ZM260.4 -65.7a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM267.4 -92.0a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM251.2 -64.7L240.5 -53.0L225.0 -49.6L222.4 -72.5L232.7 -78.4ZM214.6 -39.0a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM240.9 -46.1a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM211.0 -49.6L195.5 -53.0L184.8 -64.7L203.3 -78.4L213.6 -72.5ZM168.6 -65.3a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM187.9 -46.1a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM177.8 -76.9L173.0 -92.0L177.8 -107.1L198.9 -97.9L198.9 -86.1ZM168.4 -118.3a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM161.4 -92.0a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM184.8 -119.3L195.5 -131.0L211.0 -134.4L213.6 -111.5L203.3 -105.6ZM214.2 -145.0a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM187.9 -137.9a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM225.0 -134.4L240.5 -131.0L251.2 -119.3L232.7 -105.6L222.4 -111.5ZM260.2 -118.7a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM240.9 -137.9a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM-280.0 -92.0a62 62 0 1 0 124 0a62 62 0 1 0 -124 0ZM-210.0 -92.0L-214.0 -85.1L-222.0 -85.1L-226.0 -92.0L-222.0 -98.9L-214.0 -98.9ZM-177.8 -107.1L-173.0 -92.0L-177.8 -76.9L-198.9 -86.1L-198.9 -97.9ZM-175.6 -65.7a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM-168.6 -92.0a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM-184.8 -64.7L-195.5 -53.0L-211.0 -49.6L-213.6 -72.5L-203.3 -78.4ZM-221.4 -39.0a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM-195.1 -46.1a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM-225.0 -49.6L-240.5 -53.0L-251.2 -64.7L-232.7 -78.4L-222.4 -72.5ZM-267.4 -65.3a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM-248.1 -46.1a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM-258.2 -76.9L-263.0 -92.0L-258.2 -107.1L-237.1 -97.9L-237.1 -86.1ZM-267.6 -118.3a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM-274.6 -92.0a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM-251.2 -119.3L-240.5 -131.0L-225.0 -134.4L-222.4 -111.5L-232.7 -105.6ZM-221.8 -145.0a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM-248.1 -137.9a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM-211.0 -134.4L-195.5 -131.0L-184.8 -119.3L-203.3 -105.6L-213.6 -111.5ZM-175.8 -118.7a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0ZM-195.1 -137.9a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0Z" fill="#111310" fill-rule="evenodd"/><path d="M0.0 -196.0L40.0 -214.0L66.0 -150.0L80.0 -66.0L70.0 34.0L52.0 128.0L56.0 176.0L34.0 214.0L0.0 224.0L0.0 224.0L-34.0 214.0L-56.0 176.0L-52.0 128.0L-70.0 34.0L-80.0 -66.0L-66.0 -150.0L-40.0 -214.0L0.0 -196.0ZM0.0 236.0L26.0 228.0L16.0 290.0L0.0 340.0L0.0 340.0L-16.0 290.0L-26.0 228.0L0.0 236.0Z" fill="#111310" stroke="#b1f200" stroke-width="10" stroke-linejoin="round" paint-order="stroke"/><path d="M24.0 -22.0L66.0 -46.0L61.0 -20.0L35.0 -6.0ZM-24.0 -22.0L-66.0 -46.0L-61.0 -20.0L-35.0 -6.0ZM-30.0 150.0L0.0 168.0L30.0 150.0L22.0 176.0L0.0 190.0L-22.0 176.0ZM-36.0 -104.0L0.0 -150.0L36.0 -104.0L20.0 -104.0L0.0 -128.0L-20.0 -104.0Z" fill="#b1f200"/></symbol></svg>
+<header><div class="w"><a class="back" href="/">山陵RC選物</a>
+<div class="hero"><div><h1>山羊計畫</h1><p>2027 爬坡挑戰，每兩週一關。<br>開你的車完成任務，集滿六枚山羊章。</p></div><svg viewBox="-460 -390 920 800" role="img" aria-label="山羊頭，兩支彎角是攀爬車輪胎"><use href="#g" x="-460" y="-390" width="920" height="800"/></svg></div></div>
+<svg class="ridge" viewBox="0 0 1600 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110L0 100L200 84L340 92L560 58L700 70L900 40L1010 30L1130 52L1260 26L1400 18L1600 0V110Z" fill="#111310"/></svg></header>
+<main class="w">
+<section><div class="now-box" id="now"><p class="task">讀取目前關卡中…</p></div></section>
+<section><h2 id="th">六道關卡</h2><ol class="trail" id="trail"></ol><p class="dim" id="mine"></p></section>
+<section><h2>集章可以拿到</h2><dl>
+<div><dt>每一枚</dt><dd>NT$50 購物金</dd></div>
+<div><dt>集滿 3 枚</dt><dd>3D 列印山羊車牌，跟下一張訂單一起寄出</dd></div>
+<div><dt>集滿 5 枚</dt><dd>車隊貼紙，再加 NT$200 購物金</dd></div>
+<div><dt>集滿 6 枚</dt><dd>團 Tee，在決賽現場頒發</dd></div></dl></section>
+<section><h2>參加規則</h2><ul class="r">
+<li>不用買過東西也能參加，什麼品牌的攀爬車都可以。</li>
+<li>照片或影片要是自己的車、在那一關期間拍的。</li>
+<li>IG 帳號要公開，貼文或連續短片（Reels）標記 @slrc_tw；限時動態不算。</li>
+<li>同一支手機每關一枚，一則貼文只能投稿一次。</li>
+<li>沒通過會告訴你原因，那一關結束前可以重新投稿。過期不補發，決賽現場可以補一枚。</li>
+<li>購物金每滿 NT$500 折 NT$50，存在你填的手機裡，不能換現金。</li>
+<li>投稿代表同意山陵RC選物轉發這則貼文，轉發時會標記你。</li></ul></section>
+</main><footer class="w">有問題請用 <a href="/">官網</a>的 LINE 找我們。活動內容如有調整，會在 IG 和這一頁公告。</footer>
+<script>
+const API="https://script.google.com/macros/s/AKfycbyFyfzId_sfVWiiSOylGzvNSjED6ogTNArkLXe_knjgWuld6S-QU14loyX87CJH-r_j/exec",KEY="slrc_goat_v1",$=i=>document.getElementById(i);
+const TASK={1:"拍你的車爬上一段坡。平常玩的場地、步道、後院土堆都可以。",2:"讓四顆輪子都離開平地，拍車子通過一段石頭路。",3:"挑戰側傾角度：車身傾斜但沒有翻車，角度越誇張越好。",4:"約一位朋友一起跑，拍到至少兩台車同框。",5:"秀出改裝前和改裝後，一張對比照或一支影片。",6:"爬上一個最高點，拍車子和身後的風景。"};
+// 讀不到後台時先用這份日期顯示；真正的日期以後台為準
+let S=[[1,"第一爬","2027-01-04","2027-01-17"],[2,"石頭路","2027-01-18","2027-01-31"],[3,"側傾王","2027-02-01","2027-02-14"],[4,"帶路人","2027-02-15","2027-02-28"],[5,"大變身","2027-03-01","2027-03-14"],[6,"登頂","2027-03-15","2027-03-28"]].map(x=>({n:x[0],name:x[1],from:x[2],to:x[3]}));
+let info=null,me=null;try{me=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(me))}catch(e){}};
+const md=d=>{const p=d.split("-");return +p[1]+"/"+ +p[2]};
+const el=(t,p,...c)=>{const e=Object.assign(document.createElement(t),p||{});e.append(...c);return e};
+const api=async b=>(await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b)})).json();
+function stamp(n,on){let s="";for(let i=0;i<6;i++){let d="";for(let k=0;k<6;k++){const o=(i*60+k*10-89)*Math.PI/180,e=o+8*Math.PI/180,r=k%2?166:176,p=(a,t)=>(a*Math.cos(t)).toFixed(1)+" "+(a*Math.sin(t)).toFixed(1);d+="M"+p(146,o)+"L"+p(r,o)+"L"+p(r,e)+"L"+p(146,e)+"Z"}s+='<path d="'+d+'" fill="'+(on&&i<n?"#b1f200":"#3a4036")+'"/>'}
+return '<svg viewBox="-180 -180 360 360" aria-hidden="true">'+s+(on?'<circle r="136" fill="#b1f200"/><use href="#g" x="-125" y="-103" width="250" height="217"/>':'<circle r="133" fill="none" stroke="#3a4036" stroke-width="6"/><text y="42" text-anchor="middle" font-size="120" font-weight="900" fill="#6f7667" font-family="inherit">'+n+'</text>')+'</svg>'}
+function trail(){const m=info&&info.me,got=m?m.got:[],wait=m?m.wait:[];
+$("trail").replaceChildren(...S.map(s=>{const li=el("li",{className:info&&info.stage===s.n?"now":""});li.innerHTML=stamp(s.n,got.includes(s.n));li.append(el("b",{textContent:s.name}),el("small",{textContent:got.includes(s.n)?"已拿到":wait.includes(s.n)?"審核中":md(s.from)+"–"+md(s.to)}));return li}));
+$("mine").textContent=m?"你目前有 "+got.length+" 枚山羊章。購物金可以在官網的會員中心查看。":"在這台裝置投稿過，這裡就會顯示你拿到的章。"}
+function now(){const b=$("now"),st=S.find(s=>s.n===(info&&info.stage));
+if(!info){b.replaceChildren(el("p",{className:"task",textContent:"暫時讀不到活動資料，請重新整理這一頁。"}));return}
+if(info.state==="early"){b.replaceChildren(el("h2",{textContent:md(S[0].from)+" 開始第一關"}),el("p",{className:"task",textContent:TASK[1]}),el("p",{className:"dim",textContent:"開始後，這裡就會出現投稿表單。"}));return}
+if(!st){b.replaceChildren(el("h2",{textContent:"活動已經結束"}),el("p",{className:"task",textContent:"謝謝每一位一起爬坡的山友。"}));return}
+const m=info.me||{got:[],wait:[]},head=[el("h2",{textContent:"現在是第 "+st.n+" 關：「"+st.name+"」"}),el("p",{className:"task",textContent:TASK[st.n]}),el("p",{className:"dim",textContent:"到 "+md(st.to)+" 晚上 12 點截止"})];
+if(m.got.includes(st.n)||m.wait.includes(st.n)){const nx=S.find(s=>s.n===st.n+1);b.replaceChildren(...head,el("p",{className:"msg ok",style:"margin-top:16px",textContent:m.got.includes(st.n)?"這一關的章已經是你的了。"+(nx?"下一關「"+nx.name+"」"+md(nx.from)+" 開始。":""):"收到你的投稿了，審核通過後會發章。"}));return}
+const f=(o,t,c)=>{const i=el("input",o);return[i,el("label",{className:c||""},t,i)]};
+const [ph,l1]=f({type:"tel",inputMode:"tel",autocomplete:"tel",maxLength:12,placeholder:"09xxxxxxxx",required:true,value:me&&me.phone||""},"手機（購物金會存在這支手機）"),[ig,l2]=f({maxLength:31,autocomplete:"off",spellcheck:false,placeholder:"例如 slrc_tw",required:true,value:me&&me.ig||""},"你的 IG 帳號"),[u,l3]=f({type:"text",inputMode:"url",autocomplete:"off",maxLength:300,placeholder:"https://www.instagram.com/p/…",required:true},"IG 貼文連結","full");
+ig.setAttribute("autocapitalize","none");const hp=el("input",{className:"hp",tabIndex:-1,autocomplete:"off"});hp.setAttribute("aria-hidden","true");
+const go=el("button",{type:"submit",className:"full",textContent:"投稿第 "+st.n+" 關"}),msg=el("p",{className:"msg full"});msg.setAttribute("role","status");
+const fm=el("form",{noValidate:true},l3,l1,l2,hp,go,msg),bad=(t,i)=>{msg.className="msg full bad";msg.textContent=t;if(i)i.focus()};
+fm.addEventListener("submit",async e=>{e.preventDefault();const p=ph.value.replace(/\D/g,"").replace(/^886/,"0"),g=ig.value.trim().replace(/^@/,"");
+if(!/instagram\.com\/(?:[A-Za-z0-9._]+\/)?(p|reel|reels|tv)\/[A-Za-z0-9_-]{5,}/.test(u.value))return bad("這不是 IG 貼文連結。在貼文按「分享」→「複製連結」再貼上。",u);
+if(!/^09\d{8}$/.test(p))return bad("請填 09 開頭的 10 碼手機。",ph);
+if(!/^[A-Za-z0-9._]{1,30}$/.test(g))return bad("IG 帳號只有英文、數字、底線和點。",ig);
+go.disabled=true;go.textContent="投稿中…";msg.textContent="";
+let j=null;try{const link=/^https?:/.test(u.value.trim())?u.value.trim():"https://"+u.value.trim();j=await api({action:"goatsubmit",phone:p,ig:g,url:link,website:hp.value,key:me&&me.key||""})}catch(x){}
+if(j&&j.ok){me={phone:p,ig:g,key:j.key};save();info.me=info.me||{got:[],wait:[]};info.me.wait.push(j.stage);now();trail();return}
+go.disabled=false;go.textContent="投稿第 "+st.n+" 關";
+bad(({done:"這支手機已經拿到這一關的章了。",wait:"這支手機這一關已經有投稿在審核中。",used:"這則貼文已經投稿過了，請換一則。",url:"這不是 IG 貼文連結，請重新複製。",phone:"手機號碼格式不對。",ig:"IG 帳號格式不對。",busy:"投稿太頻繁，請過幾分鐘再試。",early:"活動還沒開始。",over:"活動已經結束了。"})[j&&j.reason]||"沒有送出，請檢查網路後再按一次。")});
+b.replaceChildren(...head,fm)}
+trail();
+api({action:"goat",phone:me&&me.phone||"",key:me&&me.key||""}).then(j=>{if(j&&j.ok){info=j;if(Array.isArray(j.stages))S=j.stages}else if(j&&j.reason==="off")info={state:"over",stage:0};now();trail()}).catch(()=>{now()});
+</script></body></html>
