@@ -972,6 +972,11 @@ h1,.sec h2,.dhead h2,.cnotes h3,.faq h3{font-family:var(--body);font-weight:900;
 .pdgal .gtrack{background:var(--tile);isolation:isolate}
 .pdgal .gtrack img{background:transparent;mix-blend-mode:multiply;padding:6%}
 .pdinfo{display:grid;gap:12px;min-width:0}
+.carask{display:grid;gap:8px}.carask[hidden]{display:none}.carask p{margin:0;font-size:14px}.carask p small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.carask-g{display:flex;flex-wrap:wrap;gap:8px}
+.carask-g button{background:transparent;border:1px solid #3b4038;color:var(--ink);border-radius:999px;padding:0 13px;min-height:38px;font:inherit;font-size:13.5px;cursor:pointer}
+.carask-g button.on{background:var(--ink);border-color:var(--ink);color:#111310;font-weight:600}
+.carask summary{font-size:13px;color:var(--mute);cursor:pointer}.carask details[open] summary{margin-bottom:8px}
 .foot .ver,.foot .vlink{display:none}  /* 版本號、重新整理是內部用的，客人不需要看到 */
 .oabar{display:flex;align-items:center;gap:12px;margin:14px 18px 2px;padding:10px 14px;border-radius:12px;background:rgba(6,199,85,.1);border:1px solid rgba(6,199,85,.35);color:var(--ink);text-decoration:none}
 .oabar[hidden]{display:none}
@@ -1162,6 +1167,11 @@ h1,.sec h2,.dhead h2,.cnotes h3,.faq h3{font-family:var(--body);font-weight:900;
       <label>姓名（必填）<input id="cName" maxlength="40" autocomplete="name"></label>
       <label>手機（必填）<input id="cPhone" maxlength="12" inputmode="tel" autocomplete="tel" placeholder="例如 0912345678"></label>
       <label>Email（選填）<input id="cEmail" type="email" maxlength="80" inputmode="email" autocomplete="email" placeholder="例如 name@gmail.com"><small class="hint">選填，只用於收貨後的評價邀請。</small></label>
+      <div class="carask" id="carAsk" hidden>
+        <p>你的車（選填，可複選）<small>方便我們確認零件合不合，有適合的新品也會通知你</small></p>
+        <div class="carask-g" id="carAskM" role="group" aria-label="車款"></div>
+        <details id="carAskD"><summary>有換改裝車殼？</summary><div class="carask-g" id="carAskB" role="group" aria-label="車殼"></div></details>
+      </div>
       <div class="contact" id="shipBox" hidden style="padding:0">
       <h3>寄件資料</h3>
       <label class="chk"><input type="checkbox" id="sSame"> 收件人姓名、手機同上</label>
@@ -8985,6 +8995,19 @@ function cartSnap(c) {                                                  // 這�
   c.snap = { label: it.label, short: it.short || "", brand: it.brand || "", sku: it.sku || "", price: it.price, color: it.color || "", slug: it.slug || "",
              image: im ? new URL(im, location.href).href : "", ss: SITE.short, home: location.pathname.replace(/[^/]*$/, "") };
 }
+/* 結帳時問客人開什麼車（選填）：訂單送出後另外存到「會員車款」，不影響下單本身 */
+const ASK_CARS = [["Bronco", "SCX30 Bronco"], ["JLU", "SCX30 JLU"], ["K10", "SCX30 K10"], ["Tacoma", "SCX30 Tacoma"], ["CJ-7", "SCX30 CJ-7"], ["SCX24", "SCX24"], ["TRX-4M", "TRX-4M"]];
+const ASK_BODIES = ["BUG30", "IR80-30", "MB30", "LC79", "TOR30", "Buggy 管架"].map(x => [x, x]);
+let askCars = (() => { try { const a = JSON.parse(localStorage.getItem("slrc-askcars") || "[]"); return Array.isArray(a) ? a.filter(x => ASK_CARS.concat(ASK_BODIES).some(c => c[0] === x)) : []; } catch (e) { return []; } })();
+function renderAskCars() {
+  if (!$("carAsk")) return;
+  const mk = c => { const b = el("button", { type: "button", className: askCars.includes(c[0]) ? "on" : "", textContent: c[1] }); b.setAttribute("aria-pressed", String(askCars.includes(c[0])));
+    b.addEventListener("click", () => { askCars = askCars.includes(c[0]) ? askCars.filter(x => x !== c[0]) : askCars.concat(c[0]); try { localStorage.setItem("slrc-askcars", JSON.stringify(askCars)); } catch (e) {}
+      b.classList.toggle("on", askCars.includes(c[0])); b.setAttribute("aria-pressed", String(askCars.includes(c[0]))); }); return b; };
+  $("carAskM").replaceChildren(...ASK_CARS.map(mk)); $("carAskB").replaceChildren(...ASK_BODIES.map(mk));
+  if (ASK_BODIES.some(c => askCars.includes(c[0]))) $("carAskD").open = true;
+  $("carAsk").hidden = !ORDER_ENDPOINT;
+}
 function saveCart() { try { cart.forEach(cartSnap); localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} cartSync(); }
 /* 購物車同步給伺服器（只給綁過 LINE 的老客人，放超過 24 小時沒結帳會收到一則 LINE 提醒）：用最近一張訂單的編號＋取消碼證明身分 */
 let csTimer = 0, csOff = false;
@@ -9816,6 +9839,7 @@ function renderCart() {
 }
 
 // 聯絡與寄件資料只存在客人自己的瀏覽器，方便下次不用重填
+renderAskCars();
 const contactEls = { name: $("cName"), phone: $("cPhone"), email: $("cEmail"), contact: $("cContact"), remark: $("cRemark"), shipName: $("sName"), shipPhone: $("sPhone"), shipStore: $("sStore") };
 const shipRadios = [...document.querySelectorAll('input[name="shipm"]')];
 const shipMethod = () => (shipRadios.find(r => r.checked) || {}).value || "";
@@ -10220,6 +10244,7 @@ async function sendOrder() {
       myOrders.unshift({ id: j.id, token: j.token, at: Date.now(), total: pl.total, status: "待確認", phone: pl.phone,
         due: j.due != null ? j.due : pl.total - discountOf(pl.total) + (f || 0), method: pl.shipMethod,
         items: pl.items.map(x => ({ name: (findItem({ cat: x.category, brand: x.brand, label: x.label }) ? nameOf(findItem({ cat: x.category, brand: x.brand, label: x.label })) : x.label), qty: x.qty, unit: x.unitPrice, note: x.note })) });
+      if (askCars.length) api({ action: "carsave", id: j.id, token: j.token, cars: askCars }).catch(() => {});   // 車款另外存，失敗也不影響訂單
       if (j.line === true) myOrders[0].detail = { line: true };          // 這支手機以前綁定過 LINE：自動開啟通知
       myOrders = myOrders.slice(0, 20); saveOrders(); renderOrders(); renderNav();
     }
