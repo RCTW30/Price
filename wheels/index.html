@@ -973,7 +973,7 @@ h1,.sec h2,.dhead h2,.cnotes h3,.faq h3{font-family:var(--body);font-weight:900;
 .pdgal .gtrack img{background:transparent;mix-blend-mode:multiply;padding:6%}
 .pdinfo{display:grid;gap:12px;min-width:0}
 .smsg{border:1px solid var(--accent);border-radius:10px;padding:12px 14px;display:grid;gap:10px;margin:0 0 4px}.smsg h4{margin:0;font-size:14px;color:var(--accent)}.smsg p{margin:0;font-size:15px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.smsg small{opacity:.6;font-size:12px}
-.smsg .sm1+.sm1{border-top:1px solid var(--line);padding-top:10px}.smsg .sm1.new p{font-weight:700}.smsg a{color:var(--accent)}.mbord .smsg{margin:8px 0}
+.smsg .sm1+.sm1{border-top:1px solid var(--line);padding-top:10px}.smsg .sm1.new p{font-weight:700}.smsg a{color:var(--accent)}.smsg .me{padding-left:12px;border-left:2px solid var(--line)}.smr{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}.smr textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical}.smr .btn{justify-self:end}.smsg .omsg:empty{display:none}.mbord .smsg{margin:8px 0}
 .crlogin{background:none;border:0;padding:4px 2px;font:inherit;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .mbgoat{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;margin:12px 0;border:1px solid var(--line,#2a2a2a);border-radius:12px;color:inherit;text-decoration:none}
 .mbgoat b,.mbgoat small{display:block}.mbgoat small{opacity:.65;font-size:13px}.mbgoat .pips{display:flex;gap:6px}.mbgoat i{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;opacity:.3}.mbgoat i.on{background:#b1f200;border-color:#b1f200;opacity:1}.mbgoat i.w{border-style:dashed;opacity:.8}
@@ -10168,7 +10168,7 @@ function lnBarUpdate() {
   bar.hidden = false;
 }
 $("bmLater").addEventListener("click", () => setTimeout(lnBarUpdate, 400));
-renderOrders = (f => function () { try { return f.apply(this, arguments); } finally { try { lnBarUpdate(); } catch (e) {} } })(renderOrders);
+renderOrders = (f => function () { try { return keepReply($("orders"), () => f.apply(this, arguments)); } finally { try { lnBarUpdate(); } catch (e) {} } })(renderOrders);
 async function fetchBindCodes() {
   if (!ORDER_ENDPOINT || !LINE_OA_ID) return;
   const need = myOrders.filter(o => o.token && !o.bindCode && o.status !== "已取消" && o.status !== "已出貨" && !(o.detail && o.detail.line)).slice(0, 20);
@@ -10332,8 +10332,8 @@ let credCheck = () => {};
 /* 店家留言：後台寫給這張訂單的話。客人看過會回報，店家後台會顯示「客人已看過」 */
 const MSGSEEN_KEY = "slrc_msgseen_v1";
 let msgSeen = (() => { try { const a = JSON.parse(localStorage.getItem(MSGSEEN_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } })();
-const cleanMsgs = a => (Array.isArray(a) ? a : []).slice(-20).map(x => ({ i: String(x.i || "").slice(0, 20), at: +x.at || 0, t: String(x.t || "").slice(0, 500) })).filter(x => x.i && x.t);
-const unreadMsgs = o => o && o.detail ? cleanMsgs(o.detail.msgs).filter(x => !msgSeen.includes(x.i)) : [];
+const cleanMsgs = a => (Array.isArray(a) ? a : []).slice(-20).map(x => ({ i: String(x.i || "").slice(0, 20), at: +x.at || 0, t: String(x.t || "").slice(0, 500), c: x.c ? 1 : 0 })).filter(x => x.i && x.t);
+const unreadMsgs = o => o && o.detail ? cleanMsgs(o.detail.msgs).filter(x => !x.c && !msgSeen.includes(x.i)) : [];
 function msgMarkSeen(list) {
   const ids = list.map(x => x.i).filter(i => !msgSeen.includes(i));
   if (!ids.length) return;
@@ -10341,14 +10341,44 @@ function msgMarkSeen(list) {
   try { localStorage.setItem(MSGSEEN_KEY, JSON.stringify(msgSeen)); } catch (e) {}
   api({ action: "msgread", ids }).catch(() => {});
 }
-function msgBox(list) {
+const msgDraft = {};
+function msgBox(list, oid, auth) {
   const msgs = cleanMsgs(list); if (!msgs.length) return null;
   const pad = n => String(n).padStart(2, "0");
-  return el("div", { className: "smsg" }, el("h4", { textContent: "店家留言" }), ...msgs.slice().reverse().map(x => {
+  const box = el("div", { className: "smsg" }, el("h4", { textContent: "訂單留言" }), ...msgs.map(x => {
     const d = new Date(x.at), p = el("p", {});
     x.t.split(/(https:\/\/[^\s<>"「」（）]+)/).forEach((s, i) => { if (s) p.append(i % 2 ? el("a", { href: s, target: "_blank", rel: "noopener noreferrer", textContent: s }) : s); });
-    return el("div", { className: "sm1" + (msgSeen.includes(x.i) ? "" : " new") }, p, el("small", { textContent: (d.getMonth() + 1) + "/" + d.getDate() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) }));
+    return el("div", { className: "sm1" + (x.c ? " me" : msgSeen.includes(x.i) ? "" : " new") }, p, el("small", { textContent: (x.c ? "你" : "山陵RC選物") + "　" + (d.getMonth() + 1) + "/" + d.getDate() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) }));
   }));
+  if (!auth || !msgs.some(x => !x.c)) return box;
+  const ta = el("textarea", { rows: 2, maxLength: 500, placeholder: "回覆店家…", value: msgDraft[oid] || "" }), b = el("button", { className: "btn primary", type: "button", textContent: "送出回覆" }), st = el("div", { className: "omsg" });
+  ta.setAttribute("aria-label", "回覆店家"); ta.dataset.oid = oid; st.setAttribute("role", "status");
+  ta.addEventListener("input", () => { msgDraft[oid] = ta.value; });
+  b.addEventListener("click", async () => {
+    const text = ta.value.trim(); if (!text) { ta.focus(); return; }
+    b.disabled = true; b.textContent = "送出中…"; st.textContent = "";
+    let j = null; try { j = await api(Object.assign({ action: "msgreply", id: oid, text }, auth)); } catch (e) {}
+    if (j && j.ok && Array.isArray(j.msgs)) {
+      delete msgDraft[oid]; document.activeElement && document.activeElement.blur && document.activeElement.blur();
+      myOrders.forEach(o => { if (o.id === oid && o.detail) o.detail.msgs = cleanMsgs(j.msgs); });
+      if (mbData && Array.isArray(mbData.orders)) mbData.orders.forEach(o => { if (o.id === oid) o.msgs = j.msgs; });
+      saveOrders(); renderOrders(); if (mbData) renderMember();
+      return;
+    }
+    b.disabled = false; b.textContent = "送出回覆";
+    st.textContent = j && j.reason === "busy" ? "回覆太頻繁，請過幾分鐘再試。" : j && j.reason === "closed" ? "店家已收回留言，有問題請用 LINE 聯絡我們。" : "沒有送出，請再按一次，或用 LINE 聯絡我們。";
+  });
+  box.append(el("div", { className: "smr" }, ta, b), st);
+  return box;
+}
+const msgAuth = o => o.token ? { token: o.token } : o.phone ? { phone: o.phone } : o.sig ? { sig: o.sig } : null;
+// 重畫清單時，正在打的字和游標不要跑掉
+function keepReply(box, draw) {
+  const a = document.activeElement, on = a && a.tagName === "TEXTAREA" && a.dataset.oid && box.contains(a) ? [a.dataset.oid, a.selectionStart] : null;
+  draw();
+  if (!on) return;
+  const t = [...box.querySelectorAll(".smr textarea")].find(x => x.dataset.oid === on[0]);
+  if (t) { t.focus({ preventScroll: true }); try { t.setSelectionRange(on[1], on[1]); } catch (e) {} }
 }
 function renderOrders() {
   const box = $("orders"); box.replaceChildren();
@@ -10374,7 +10404,7 @@ function renderOrders() {
       acts.append(b);
     }
     const extra = el("div", { className: "extra" }), dt = o.detail || {};
-    const mb = msgBox(dt.msgs); if (mb) extra.append(mb);
+    const mb = msgBox(dt.msgs, o.id, msgAuth(o)); if (mb) extra.append(mb);
     if (dt.pay && o.status !== "已取消" && !dt.paid) {                  // 店家確認後才會收到匯款資訊（付款完成就不再顯示）
       const inp = el("input", { inputMode: "numeric", maxLength: 5, placeholder: "後五碼", value: dt.last5 || "" });
       inp.setAttribute("aria-label", "匯款帳號後五碼");
@@ -10921,7 +10951,7 @@ function renderMember() {
     });
     return el("article", { className: "mbord" + (o.status === "已取消" ? " cx" : "") },
       el("div", { className: "r1" }, el("span", {}, el("b", { textContent: ymd(o.at) }), " ", el("span", { className: "oid", textContent: o.id })), el("span", { className: "sts" }, o.paid ? el("span", { className: "pay ok", textContent: "✓ 已付款" }) : (o.status !== "已取消" && o.status !== "待確認" ? el("span", { className: "pay no", textContent: "未付款" }) : ""), el("span", { className: "st " + stClass(o.status), textContent: o.status }))),
-      msgBox(o.msgs) || "",
+      msgBox(o.msgs, o.id, msgAuth(myOrders.find(x => x.id === o.id) || {}) || (mbSess ? { phone: mbSess.phone } : null)) || "",
       its.length ? el("div", { className: "its", textContent: its.slice(0, 4).join("、") + (its.length > 4 ? " 等 " + its.length + " 項" : "") }) : "",
       el("div", { className: "r3" }, el("span", { className: "amt", textContent: fmt(+o.due || +o.amt || 0) }), el("span", { className: "rbtns" }, ...(o.status !== "已取消" && (o.items || []).some(mbFind) ? [(() => { const b = el("button", { className: "btn primary", type: "button", textContent: "再買一次" }); b.addEventListener("click", () => mbReorder(o, b)); return b; })()] : []), look)));
   });
@@ -10933,8 +10963,8 @@ function renderMember() {
   out.push(el("div", { className: "mbacts" }, ord, el("a", { className: "btn", href: "/vip/", textContent: "會員權益說明" })), mbLogout());
   if (mbErr) out.unshift(el("p", { className: "mbmsg", textContent: mbErr }));
   if (mbNote) out.unshift(el("p", { className: "mbmsg ok", textContent: mbNote }));
-  box.replaceChildren(...out);
-  if (box.closest(".open") && !document.hidden) { const un = list.slice(0, SHOW).flatMap(o => cleanMsgs(o.msgs)).filter(x => !msgSeen.includes(x.i)); if (un.length) { msgMarkSeen(un); renderOrders(); } }   // 會員中心開著＝看到了
+  keepReply(box, () => box.replaceChildren(...out));
+  if (box.closest(".open") && !document.hidden) { const un = list.slice(0, SHOW).flatMap(o => cleanMsgs(o.msgs)).filter(x => !x.c && !msgSeen.includes(x.i)); if (un.length) { msgMarkSeen(un); renderOrders(); } }   // 會員中心開著＝看到了
 }
 let mbCode = "", mbWait = false, mbTimer = null, mbUntil = 0, mbFormOpen = false;
 let mbLLOff = false, mbTicket = "", mbLLName = "", mbNote = "";
