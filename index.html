@@ -12127,7 +12127,7 @@ function fsAddRender(left) {
   box.hidden = false;
 }
 /* ---------- 山羊計畫抽 SCX30（張數和日期要和 Apps Script 的「抽獎.gs」一致；網址加 ?luck=1 可以提前預覽） ---------- */
-const LUCK = { from: "2027-01-04", to: "2027-03-28", x2: ["2027-02-01", "2027-02-14"], tiers: [[1000, 1], [2000, 3], [3000, 6], [5000, 10]] };
+const LUCK = { from: "2027-01-04", to: "2027-03-28", x2: ["2027-02-01", "2027-02-10"], tiers: [[1000, 1], [2000, 3], [3000, 6], [5000, 10]] };
 const luckT = (d, end) => Date.parse(d + (end ? "T23:59:59.999+08:00" : "T00:00:00+08:00"));
 const luckPrev = /[?&]luck=1\b/.test(location.search);
 const luckOn = () => luckPrev || (Date.now() >= luckT(LUCK.from) && Date.now() <= luckT(LUCK.to, true));
