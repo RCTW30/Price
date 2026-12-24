@@ -358,6 +358,10 @@ select:disabled{opacity:.45;cursor:not-allowed}
 .tsbox{margin:10px 0 2px;min-height:65px}
 .cprow{display:flex;gap:8px}.cprow input{flex:1;min-width:0;text-transform:uppercase}.cprow .btn{flex:none;min-height:44px}
 #cpMsg.ok{color:var(--accent)}#cpMsg.bad{color:var(--danger)}#rfMsg.ok,#crMsg{color:var(--accent)}#rfMsg.bad{color:var(--danger)}
+.lkbar{display:flex;gap:10px;align-items:center;margin:0 0 10px;padding:9px 12px;border-radius:12px;background:var(--panel2);font-size:14px;line-height:1.45;color:var(--ink);text-decoration:none}.lkbar[hidden]{display:none}.lkbar .n{flex:none;min-width:42px;text-align:center;background:var(--accent);color:var(--accent-ink);border-radius:7px;font-weight:800;padding:3px 7px}.lkbar b{white-space:nowrap}
+.dfoot .lkbar{margin:0;padding:6px 10px;font-size:12.5px;border-radius:9px}
+.lkban{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:14px 18px;border-radius:14px;background:var(--accent);color:#111310!important;text-decoration:none!important}.lkban[hidden]{display:none}.lkban span{flex:1;min-width:0}.lkban b{display:block;font-size:20px;font-weight:900;line-height:1.35}.lkban small{display:block;font-size:14px;line-height:1.5}.lkban i{flex:none;font-style:normal;font-weight:800;font-size:15px;background:#111310;color:var(--accent);border-radius:9px;padding:9px 13px}
+.luckcard ul{margin:0;padding:0;list-style:none;font-size:13.5px}.luckcard li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line)}.luckcard li span:last-child{flex:none}
 .refcard{background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:12px 14px;display:grid;gap:8px;margin-bottom:12px}
 .refcard h4{margin:0;font-size:15px}.refcard .rc{font-family:var(--disp);font-weight:800;font-size:26px;letter-spacing:.06em;color:var(--accent)}
 .refcard p{margin:0;font-size:13px;color:var(--mute);line-height:1.6}
@@ -1045,6 +1049,8 @@ h1,.sec h2,.dhead h2,.cnotes h3,.faq h3{font-family:var(--body);font-weight:900;
     <nav class="catnav" id="catnav" aria-label="分類導覽"></nav>
   </div>
 
+  <a class="lkban" id="lkBan" href="/goat/" hidden><span><b>抽一台 SCX30</b><small id="lkBanT"></small></span><i>看活動</i></a>
+
   <div class="mycar gcar" id="mycar" role="group" aria-label="選擇我的車款"></div>
 
   <section class="sec sharebox" id="secShare" hidden>
@@ -1207,6 +1213,7 @@ h1,.sec h2,.dhead h2,.cnotes h3,.faq h3{font-family:var(--body);font-weight:900;
   </div>
   <div class="dfoot">
     <div class="fsbar" id="fsBar" hidden></div>
+    <a class="lkbar" id="lkBar" href="/goat/" target="_blank" rel="noopener" hidden></a>
     <div class="fsadd" id="fsAdd" hidden></div>
     <div class="need" id="cartNeed" hidden></div>
     <div class="frow">
@@ -5869,6 +5876,29 @@ function fsAddRender(left) {
     })));
   box.hidden = false;
 }
+/* ---------- 山羊計畫抽 SCX30（張數和日期要和 Apps Script 的「抽獎.gs」一致；網址加 ?luck=1 可以提前預覽） ---------- */
+const LUCK = { from: "2027-01-04", to: "2027-03-28", x2: ["2027-02-01", "2027-02-14"], tiers: [[1000, 1], [2000, 3], [3000, 6], [5000, 10]] };
+const luckT = (d, end) => Date.parse(d + (end ? "T23:59:59.999+08:00" : "T00:00:00+08:00"));
+const luckPrev = /[?&]luck=1\b/.test(location.search);
+const luckOn = () => luckPrev || (Date.now() >= luckT(LUCK.from) && Date.now() <= luckT(LUCK.to, true));
+const luckX = () => Date.now() >= luckT(LUCK.x2[0]) && Date.now() <= luckT(LUCK.x2[1], true) ? 2 : 1;
+const luckN = amt => LUCK.tiers.reduce((n, x) => amt >= x[0] ? x[1] : n, 0) * luckX();
+function luckBar(total, shipLeft) {
+  const b = $("lkBar"); b.hidden = !total || !luckOn();
+  if (b.hidden) return;
+  const n = luckN(total), nx = LUCK.tiers.find(x => total < x[0]);
+  b.replaceChildren(el("span", { className: "n", textContent: n + " 張" }), nx
+    ? el("span", {}, n ? "SCX30 抽獎券。再買 " : "還沒有 SCX30 抽獎券。再買 ", el("b", { textContent: fmt(nx[0] - total) }), " 變 " + nx[1] * luckX() + " 張" + (shipLeft > 0 && shipLeft === nx[0] - total ? "，同時免運" : ""))
+    : el("span", { textContent: "SCX30 抽獎券，這張訂單已經是最高張數" }));
+}
+function luckCard() {                                                    // 「我的訂單」「會員中心」：我有幾張抽獎券
+  const m = myRef && myRef.luck;
+  if (!m) return null;
+  return el("div", { className: "refcard luckcard" }, el("h4", { textContent: "抽一台 SCX30" }), el("div", {}, el("b", { className: "rc", textContent: m.n + " 張" }), " 抽獎券" + (m.pend ? "，另有 " + m.pend + " 張等付款後生效" : "")),
+    m.n >= m.cap ? el("p", { textContent: "已經到每人上限 " + m.cap + " 張。" }) : "", m.list.length ? el("ul", {}, ...m.list.slice(-12).reverse().map(x => el("li", {}, el("span", { textContent: x.t + (x.pend ? "（等付款）" : "") }), el("span", { textContent: x.n + " 張" })))) : el("p", { textContent: "買零件單筆滿 NT$ 1,000、集山羊章或推薦朋友都可以拿到。" }),
+    el("p", {}, el("a", { href: "/goat/", textContent: "活動說明" })));
+}
+if (luckOn()) { $("lkBan").hidden = false; $("lkBanT").textContent = (luckX() > 1 ? "過年加碼，抽獎券兩倍。" : "") + "買零件、集山羊章、推薦朋友都有抽獎券，到 " + LUCK.to.slice(5).replace("-", "/").replace(/^0/, "") + " 截止。"; }
 function renderCart() {
   const { count, total } = cartTotals();
   const m = shipMethod(), fee = feeFor(total, m);
@@ -5885,6 +5915,7 @@ function renderCart() {
   if (fsOn) fb.replaceChildren(left > 0 ? el("span", {}, "再買 ", el("b", { textContent: fmt(left) }), " 就享 7-11 免運") : el("span", { textContent: vipShipBetter() ? "" + vipTierName + "會員，7-11 店到店免運" : "已達 " + fmt(FREE_SHIP_OVER) + "，7-11 店到店免運" }),
     el("div", { className: "tr" }, el("i", { style: "width:" + (freeOver() > 0 ? Math.min(100, Math.round(total / freeOver() * 100)) : 100) + "%" })));
   fsAddRender(fsOn ? left : 0);
+  luckBar(count ? total : 0, fsOn ? left : 0);
   $("cartSub").textContent = fmt(total);
   $("cartFee").textContent = !m ? "請選擇取貨方式" : fee == null ? "另計" : fee === 0 ? (m === "711" ? "免運" : "NT$ 0") : fmt(fee);
   const disc = discountOf(total);
@@ -6008,7 +6039,8 @@ const refClean = v => String(v == null ? "" : v).toUpperCase().replace(/[^A-Z0-9
 function setMyRef(r) {
   if (!r || typeof r !== "object") return;
   myRef = { code: refClean(r.code), balance: Math.max(0, Math.round(+r.balance || 0)), pending: Math.max(0, Math.round(+r.pending || 0)),
-            vip: r.vip && typeof r.vip === "object" && Array.isArray(r.vip.tiers) ? r.vip : null };
+            vip: r.vip && typeof r.vip === "object" && Array.isArray(r.vip.tiers) ? r.vip : null,
+            luck: r.luck && typeof r.luck === "object" && Array.isArray(r.luck.list) ? { n: Math.max(0, Math.round(+r.luck.n || 0)), pend: Math.max(0, Math.round(+r.luck.pend || 0)), cap: +r.luck.cap || 0, list: r.luck.list.slice(0, 30).map(x => ({ t: String(x.t || "").slice(0, 60), n: Math.round(+x.n || 0), pend: !!x.pend })) } : null };
   applyVipShip();
   phoneCred = null; setTimeout(() => credCheck(), 0);                   // 登入狀態變了：重新確認購物金
   if (refCode && refCode === myRef.code) { refCode = ""; saveRef(); }
@@ -6552,7 +6584,7 @@ function renderOrders() {
         el("span", { className: "oup", textContent: (x.unit > 0 ? fmt(x.unit) + " × " + x.qty + (x.qty > 1 ? " = " + fmt(x.unit * x.qty) : "") : "× " + x.qty) })))),
       el("div", { className: "bot" }, el("span", { className: "ot", textContent: fmt(+dt.due || o.due || o.total) }), acts), ...(extra.childNodes.length ? [extra] : []), omsg));
   });
-  { const vc = vipCard(); if (vc) box.append(vc); const rc = refCard(); if (rc) box.append(rc); }   // 會員等級、推薦碼放在訂單下面
+  { const lc = luckCard(); if (lc) box.append(lc); const vc = vipCard(); if (vc) box.append(vc); const rc = refCard(); if (rc) box.append(rc); }   // 會員等級、推薦碼放在訂單下面
   if ($("odrawer").classList.contains("open") && !document.hidden) { const un = myOrders.flatMap(unreadMsgs); if (un.length) { msgMarkSeen(un); $("ordDot").hidden = !myOrders.some(o => o.detail && o.detail.pay && !o.detail.last5 && o.status !== "已取消"); $("dOrdDot").hidden = $("tbOrdDot").hidden = $("ordDot").hidden; } }   // 清單開著＝看到了
 }
 async function refreshStatus(force) {
@@ -7020,6 +7052,7 @@ function renderMember() {
     out.push(el("a", { className: "mbgoat", href: "/goat/" }, el("span", {}, el("b", { textContent: "山羊章 " + got.length + "／6" }), el("small", { textContent: wait.length ? "有 " + wait.length + " 則投稿審核中" : "用 LINE 傳照片集章" })),
       el("span", { className: "pips" }, ...[1, 2, 3, 4, 5, 6].map(n => el("i", { className: got.includes(n) ? "on" : wait.includes(n) ? "w" : "" })))));
   }
+  { const lc = luckCard(); if (lc) out.push(lc); }
   const list = Array.isArray(d.orders) ? d.orders : [];
   out.push(el("h3", { className: "mbsec" }, "歷史訂單", el("small", { textContent: list.length ? "共 " + list.length + " 張" : "" })));
   if (!list.length) out.push(el("p", { className: "ohint", textContent: "還沒有訂單紀錄。" }));
