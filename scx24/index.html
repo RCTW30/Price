@@ -1197,10 +1197,6 @@ h1,.sec h2,.dhead h2,.cnotes h3,.faq h3{font-family:var(--body);font-weight:900;
         <p class="hint" id="rfMsg" role="status"></p>
       </details>
       <p class="hint" id="crMsg" role="status" hidden></p>
-      <details class="lineid" id="lineIdBox"><summary>＋ 留 LINE ID（選填）</summary>
-        <label>LINE ID（是「ID」不是 LINE 名稱）<input id="cContact" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="例如 shanleng_rc"></label>
-        <p class="hint" id="cIdHint">在 LINE「主頁 → 設定 → 個人檔案 → ID」查看。選填，送出後也能直接用 LINE 收通知。</p>
-      </details>
       <input id="cHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="cnotes" id="cartNotes" hidden>
         <h3>下單前請確認</h3>
@@ -5952,7 +5948,7 @@ function renderCart() {
 
 // 聯絡與寄件資料只存在客人自己的瀏覽器，方便下次不用重填
 renderAskCars();
-const contactEls = { name: $("cName"), phone: $("cPhone"), email: $("cEmail"), contact: $("cContact"), remark: $("cRemark"), shipName: $("sName"), shipPhone: $("sPhone"), shipStore: $("sStore") };
+const contactEls = { name: $("cName"), phone: $("cPhone"), email: $("cEmail"), remark: $("cRemark"), shipName: $("sName"), shipPhone: $("sPhone"), shipStore: $("sStore") };
 const shipRadios = [...document.querySelectorAll('input[name="shipm"]')];
 const shipMethod = () => (shipRadios.find(r => r.checked) || {}).value || "";
 function feeFor(total, m) {                                            // 運費：面交 0；7-11 依設定，滿額免運；沒設定回傳 null（另計）
@@ -6180,7 +6176,7 @@ function orderText() {
       return ["", "商品小計：" + fmt(total), "取貨方式：" + (m === "711" ? "7-11 店到店" : m === "pickup" ? "面交自取" : "未選擇"),
         "運費：" + (!m ? "—" : fee == null ? "另計" : fmt(fee))].concat(disc ? ["折扣：−" + fmt(disc) + "（" + discLabel(total) + "）"] : [],
         ["合計：" + fmt(total - disc + (fee || 0)) + (m === "711" && fee == null ? " ＋運費" : "")]); })(),
-    v("name") ? ["姓名：" + v("name")] : [], v("phone") ? ["手機：" + phoneOf(v("phone"))] : [], v("contact") ? ["LINE ID：" + v("contact")] : [], v("remark") ? ["其他備註：" + v("remark")] : [],
+    v("name") ? ["姓名：" + v("name")] : [], v("phone") ? ["手機：" + phoneOf(v("phone"))] : [], v("remark") ? ["其他備註：" + v("remark")] : [],
     shipMethod() === "711" && (v("shipName") || v("shipStore")) ? ["", "【7-11 寄件】收件人：" + v("shipName") + "｜手機：" + phoneOf(v("shipPhone")) + "｜門市：" + v("shipStore")] : [],
     ["（價格版本 v" + data.version + "，更新於 " + data.updated + "）"]).join("\n");
 }
@@ -6199,30 +6195,12 @@ const lineUrl = () => "https://line.me/R/ti/p/" + encodeURIComponent(LINE_OA_ID)
 function orderPayload() {
   const lines = cartLines().filter(x => x.it), { total } = cartTotals(), v = k => contactEls[k].value.trim();
   return { sentAt: new Date().toISOString(), priceVersion: data.version, pageVersion: PAGE_VERSION,
-    ts: tsToken, name: v("name"), phone: phoneOf(v("phone")), contact: v("contact").replace(/^@/, "") || "未填", remark: v("remark"), website: $("cHp").value,
+    ts: tsToken, name: v("name"), phone: phoneOf(v("phone")), contact: phoneOf(v("phone")), remark: v("remark"), website: $("cHp").value,
     shipMethod: shipMethod(),
     shipName: shipMethod() === "711" ? v("shipName") : "", shipPhone: shipMethod() === "711" ? phoneOf(v("shipPhone")) : "", shipStore: shipMethod() === "711" ? v("shipStore") : "",
     items: lines.map(({ c, it }) => ({ category: (mine(c) ? (MAIN_SITE ? "" : SITE.short + "｜") : (c.s === "scx30" ? "" : (c.snap.ss || c.s) + "｜")) + c.cat, brand: c.brand, label: it.label, sku: it.sku || "", qty: c.qty, unitPrice: cartUnit(it), subtotal: cartUnit(it) * c.qty, note: (c.note || "").trim(), quote: c.q || "" })),
     total, proof: proofIds(phoneOf(v("phone"))), coupon: couponDisc(total) ? coupon.code : "", ref: REF_ON && !isReturning() ? refCode : "", text: orderText() };
 }
-/* ---------- LINE ID 檢查：很多人會填成 LINE 名稱 ---------- */
-function lineIdProblem(v) {
-  v = String(v || "").trim();
-  if (!v) return "";
-  const id = v.replace(/^@/, "");
-  if (/[^\x00-\x7F]/.test(id) || /\s/.test(id)) return "「" + v.slice(0, 20) + "」看起來是 LINE 名稱，不是 LINE ID。LINE ID 只有英文、數字和 . _ -，請照上面的方式查詢，或直接留空（LINE ID 是選填）。";
-  if (!/^[A-Za-z0-9._-]{4,20}$/.test(id)) return "LINE ID 是 4～20 個英文、數字或 . _ - ，請再確認一次。";
-  return "";
-}
-function checkIdHint(show) {
-  const h = $("cIdHint"), v = contactEls.contact.value.trim();
-  const prob = !v ? "" : lineIdProblem(v);
-  h.classList.toggle("bad", !!prob && show !== false);
-  h.textContent = prob && show !== false ? prob : "在 LINE「主頁 → 設定 → 個人檔案 → ID」查看。選填，送出後也能直接用 LINE 收通知。";
-}
-contactEls.contact.addEventListener("blur", () => checkIdHint(true));
-contactEls.contact.addEventListener("input", () => { if ($("cIdHint").classList.contains("bad")) checkIdHint(true); });
-
 /* ---------- 客人用 LINE 接收訂單通知 ---------- */
 function bindUrl(o) {
   return "https://line.me/R/oaMessage/" + encodeURIComponent(LINE_OA_ID) + "/?" + encodeURIComponent("訂單通知 " + o.id + " 驗證碼 " + o.bindCode);
@@ -6336,8 +6314,6 @@ async function sendOrder() {
   }
   if (!contactEls.name.value.trim()) { msg.textContent = "請填寫姓名。"; contactEls.name.focus(); return; }
   if (!isTwMobile(contactEls.phone.value)) { msg.textContent = "請填寫手機（09 開頭的 10 碼號碼）。"; contactEls.phone.focus(); return; }
-  const idProb = lineIdProblem(contactEls.contact.value);
-  if (idProb) { msg.textContent = idProb; $("lineIdBox").open = true; checkIdHint(true); contactEls.contact.focus(); return; }
   const sc = shipCheck(); if (sc) { msg.textContent = sc[1]; sc[0].focus(); return; }
   if (COUPON_ON && coupon && coupon.first && couponDisc(cartTotals().total)) {   // 首購碼：用填好的手機再確認一次是不是第一次下單
     try {
@@ -6367,7 +6343,7 @@ async function sendOrder() {
     const r = await fetch(ORDER_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(orderPayload()) });
     const j = await r.json();
     tsReset();                                                             // 驗證碼只能用一次
-    if (!j.ok) { renderCart(); msg.textContent = typeof j.error === "string" && j.guard ? j.error : "訂單沒有送出成功，請確認 LINE ID 後再試一次，或改用「複製訂單內容」傳給店家。"; return; }
+    if (!j.ok) { renderCart(); msg.textContent = typeof j.error === "string" && j.guard ? j.error : "訂單沒有送出成功，請過幾分鐘再試一次，或改用「複製訂單內容」傳給店家。"; return; }
     if (j.id && j.token) {                                             // 記住這張訂單，之後可以在「我的訂單」查狀態或取消
       const pl = orderPayload();
       const f = feeFor(pl.total, pl.shipMethod);
@@ -7182,7 +7158,6 @@ if (LINE_OA_ID) { ["cartOA", "footOA", "fabLine"].forEach(id => { $(id).href = l
 addEventListener("storage", e => { if (e.key === CART_KEY) { cart = loadCart(); renderCart(); if (typeof render === "function") try { render(); } catch (x) {} } });
 $("cartClear").onclick = () => { if (confirm("確定清空購物車？")) { cart = []; saveCart(); renderCart(); } };
 loadContact();
-if (contactEls.contact.value.trim()) $("lineIdBox").open = true;
 // 送出前提示「還沒填」的欄位（不用等按了送出才知道）
 function updNeed() {
   const box = $("cartNeed"), m = shipMethod(), v = k => contactEls[k].value.trim(), miss = [];
@@ -7253,7 +7228,7 @@ function mtLoad() {
   const siteCar = MT_CARS.includes(SITE.short) ? SITE.short : "SCX30";
   mtState = { car: MT_CARS.includes(o.car) ? o.car : siteCar, carOther: o.carOther || "", budget: MT_BUDGET.includes(o.budget) ? o.budget : "",
               goals: Array.isArray(o.goals) ? o.goals.filter(g => MT_GOALS.includes(g)) : [], done: o.done || "", more: o.more || "",
-              name: o.name || contactEls.name.value || "", phone: o.phone || contactEls.phone.value || "", lineId: o.lineId || contactEls.contact.value || "" };
+              name: o.name || contactEls.name.value || "", phone: o.phone || contactEls.phone.value || "", lineId: o.lineId || "" };
   return mtState;
 }
 function mtSave() { try { localStorage.setItem(MT_KEY, JSON.stringify(mtState)); } catch (e) {} }
