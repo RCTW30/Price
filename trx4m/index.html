@@ -2755,7 +2755,7 @@ let needTried = false;
 const HERO_SECONDS = 4;                                                          // 首頁實車照幾秒換一張
 const STORE_LOOKUP_URL = "https://emap.pcsc.com.tw/";                             // 查詢 7-11 門市
 const TRACK_URL = "https://eservice.7-11.com.tw/e-tracking/search.aspx";          // 查詢物流進度
-const PAGE_VERSION = "v8.8"; // 網頁程式有改動時，請手動調高這個版本號
+const PAGE_VERSION = "v8.9"; // 網頁程式有改動時，請手動調高這個版本號
 // 每一版的更新內容記在後台「總覽 → 更新紀錄」（管理後台.gs），網站上不顯示
 /* ================================================== */
 
@@ -2903,7 +2903,7 @@ function cartSnap(c) {                                                  // 這�
   const it = c.q ? null : findItem(c);
   if (!it) return;
   const im = imgUrl(it);
-  c.snap = { label: it.label, short: it.short || "", brand: it.brand || "", sku: it.sku || "", price: it.price, color: it.color || "", slug: it.slug || "",
+  c.snap = { label: it.label, short: it.short || "", brand: it.brand || "", sku: it.sku || "", price: it.price, color: it.color || "", slug: it.slug || "", stock: it._xs || "",
              image: im ? new URL(im, location.href).href : "", ss: SITE.short, home: location.pathname.replace(/[^/]*$/, "") };
 }
 /* 結帳時問客人開什麼車（選填）：訂單送出後另外存到「會員車款」，不影響下單本身 */
@@ -2934,7 +2934,7 @@ function cartSync() {
   }, 8000);
 }
 function findItem(c) {
-  if (!mine(c)) return c.snap && c.snap.label && c.snap.price > 0 ? c.snap : null;   // 其他車款網站的商品：用加入時記下的資料
+  if (!mine(c)) return c.snap && c.snap.label && c.snap.price > 0 ? liveOne(c.snap) : null;   // 其他車款網站的商品：用加入時記下的資料，現貨／缺貨照即時庫存
   if (c.q) return c.qi && c.qi.label ? c.qi : null;                     // 專屬報價的品項：資料存在購物車裡（伺服器下單時會核對價格）
   const cat = data.categories.find(x => x.name === c.cat);
   return cat && cat.items.find(it => brandOf(it) === c.brand && it.label === c.label);
@@ -3273,20 +3273,22 @@ try { const c = JSON.parse(localStorage.getItem(LIVE_KEY) || "null"); if (c && c
 let liveReady = !!liveStock || !ORDER_ENDPOINT;                           // 還沒拿到即時庫存前，現貨區先顯示「讀取中」
 setTimeout(() => { if (!liveReady) { liveReady = true; if (rows.length) renderStockGrid(); } }, 6000);
 const stockKey = it => brandOf(it) + "|" + it.label;
+function liveOne(it) {                                                   // 把即時庫存套到一項商品上
+  if (!("_xs" in it)) it._xs = it.stock || "";
+  const q = liveStock ? liveStock[stockKey(it)] : null;
+  if (q == null) { if (it._xs) it.stock = it._xs; else delete it.stock; delete it.stockQty; }
+  else if (q > 0) { it.stock = "現貨・剩 " + q; it.stockQty = q; }
+  else { it.stock = "預購"; it.stockQty = 0; }
+  const sd = liveSold[stockKey(it)]; if (sd) it.sold = sd; else delete it.sold;
+  const o = liveOut[stockKey(it)];
+  delete it.offOut;
+  if (o === 1 && !(q > 0)) it.stock = "缺貨";                           // 官網整個缺貨（自己有現貨的照樣顯示現貨）；補貨後自動改回
+  else if (Array.isArray(o) && !(q > 0)) it.offOut = o;
+  return it;
+}
 function applyLive(raw) {
   if (!liveStock) return raw;
-  raw.categories.forEach(c => c.items.forEach(it => {
-    if (!("_xs" in it)) it._xs = it.stock || "";
-    const q = liveStock[stockKey(it)];
-    if (q == null) { if (it._xs) it.stock = it._xs; else delete it.stock; delete it.stockQty; }
-    else if (q > 0) { it.stock = "現貨・剩 " + q; it.stockQty = q; }
-    else { it.stock = "預購"; it.stockQty = 0; }
-    const sd = liveSold[stockKey(it)]; if (sd) it.sold = sd; else delete it.sold;
-    const o = liveOut[stockKey(it)];
-    delete it.offOut;
-    if (o === 1 && !(q > 0)) it.stock = "缺貨";                         // 官網整個缺貨（自己有現貨的照樣顯示現貨）；補貨後自動改回
-    else if (Array.isArray(o) && !(q > 0)) it.offOut = o;
-  }));
+  raw.categories.forEach(c => c.items.forEach(liveOne));
   return raw;
 }
 async function loadLiveStock() {
