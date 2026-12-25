@@ -73,6 +73,7 @@ fieldset{border:0;padding:0;margin:24px 0 0}legend{font-weight:700;color:#fff;pa
 <button id="tb" type="button" aria-expanded="false" aria-controls="tg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.4"/></svg>標記零件</button></div>
 <div id="tg" hidden><input id="ps" maxlength="60" autocomplete="off" aria-label="搜尋零件" placeholder="打零件名稱，例如：41 輪胎"><div id="sg"></div></div></div>
 <fieldset><legend>這是哪一台？</legend><div class="op" id="car"></div></fieldset>
+<div id="phb"><label for="phone" style="font-weight:700;color:#fff;display:block;margin:24px 0 2px">手機（選填）</label><p class="fine" style="margin:0 0 8px">刊登後送 NT$30 購物金，存在這支手機，下次買東西可以折。手機不會公開，30 天內最多送一次。</p><input id="phone" type="tel" inputmode="tel" maxlength="14" autocomplete="tel" placeholder="0912345678" style="width:100%;background:#1a1d18;color:#eef0e8;border:1px solid #4a5045;border-radius:12px;padding:12px 14px;font-size:17px;min-height:50px"></div>
 <div class="hp" aria-hidden="true"><label>網站<input id="web" tabindex="-1" autocomplete="off"></label></div>
 <p id="er" role="alert"></p><button class="big" id="go" type="submit">發佈</button>
 <p class="fine">按「發佈」表示照片是你拍的或有取得同意，並同意刊登在山陵RC選物的網站和社群。想撤下，用 LINE 說一聲就可以。</p>
@@ -107,14 +108,16 @@ $("fi").onchange=e=>{const fs=[...e.target.files].filter(f=>/^image\//.test(f.ty
 for(const f of fs){if(pics.length>=MAX){$("er").textContent="一篇最多 "+MAX+" 張照片。";break}if(seq>=12){$("er").textContent="換太多次照片了，請先發佈，或重新整理這一頁再選。";break}const p={n:++seq,file:f,st:"up",done:0};pics.push(p);send(p)}};
 /* 草稿 */
 try{const d=JSON.parse(localStorage.getItem(K)||"null");if(d){["name","text"].forEach(i=>{if(typeof d[i]==="string")$(i).value=d[i]});for(const r of document.getElementsByName("car"))r.checked=r.value===d.car;if(Array.isArray(d.parts))parts=d.parts.filter(p=>p&&typeof p.t==="string").slice(0,40);list()}}catch(e){}
+try{$("phone").value=(JSON.parse(localStorage.getItem("injora_contact_v1")||"{}").phone||"")}catch(e){}
 face();$("f").addEventListener("input",()=>{face();save()});
 const bad=(t,n)=>{$("er").textContent=t;if(n){n.focus({preventScroll:true});n.scrollIntoView({block:"center"})}};
 async function publish(line){$("er").textContent="";const v=i=>$(i).value.trim();
 if(!v("name"))return bad("請先填暱稱。",$("name"));if(v("text").length<10)return bad("再多寫一點吧，至少 10 個字。",$("text"));if(!line&&!pics.length)return bad("放一張照片吧，大家想看車。",$("fi"));if(!car())return bad("請選這是哪一台車。",document.getElementsByName("car")[0]);
+const ph=v("phone").replace(/\D/g,"").replace(/^886/,"0");if(ph&&!/^09\d{8}$/.test(ph))return bad("手機請填 09 開頭的 10 碼，或直接留空。",$("phone"));
 const g=$("go"),lock=t=>{g.disabled=true;g.textContent=t},free=()=>{g.disabled=false;g.textContent="發佈"};
 try{for(let t=0;t<3;t++){
 if(!line){while(pics.some(p=>p.st==="up")){lock("照片上傳中…");await nap(250)}if(pics.some(p=>p.st==="bad")){free();return bad("有照片沒傳成功，請點那張照片重傳，或按 × 拿掉。")}if(!pics.length){free();return bad("放一張照片吧，大家想看車。")}}
-lock("發佈中…");const j=await api({action:"buildadd",agree:true,name:v("name"),text:v("text"),car:car(),parts,web:$("web").value,dr:line?"":dr||"",photos:line?[]:pics.map(p=>({n:p.n,k:p.k}))});
+lock("發佈中…");const j=await api({action:"buildadd",agree:true,name:v("name"),text:v("text"),car:car(),parts,phone:ph,web:$("web").value,dr:line?"":dr||"",photos:line?[]:pics.map(p=>({n:p.n,k:p.k}))});
 if(j&&j.ok&&j.code)return done(j);
 if(j&&j.reason==="missing"){pics.filter(p=>j.missing.includes(p.n)).forEach(send);continue}
 free();return bad(j&&j.reason==="format"?"有地方沒填好，請再檢查一次。":"現在有點忙，請過一下再按一次，內容都還在。")}free();bad("照片沒有傳完整，請再按一次「發佈」。")}catch(e){free();bad("沒有發佈出去，請檢查網路後再按一次，內容都還在。")}}
