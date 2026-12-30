@@ -1252,7 +1252,7 @@ h1,.sec h2,.dhead h2,.cnotes h3,.faq h3{font-family:var(--body);font-weight:900;
 </div>
 
 <!-- 價格資料區：請用「更新價格」腳本從 Excel 更新，不建議手動修改 -->
-<script type="application/json" id="site">{"id": "scx24", "model": "Axial SCX24", "short": "SCX24", "cars": [["C10", "C10"], ["JLU", "JLU 牧馬人"], ["Bronco", "Bronco"], ["BaseCamp", "Base Camp"], ["4Runner", "4Runner"], ["Gladiator", "Gladiator"], ["PowerWagon", "Power Wagon"], ["Deadbolt", "Deadbolt"], ["Betty", "B-17 Betty"], ["GX470", "GX470"]], "links": [["SCX30", "../"], ["SCX24", "./", 1], ["TRX-4M", "../trx4m/"], ["輪框／輪胎", "../wheels/"], ["改裝攻略", "../guide/"], ["車友改裝", "../builds/"], ["自組KIT選配表", "../kit/"], ["會員權益", "../vip/"]], "asset": "../"}</script>
+<script type="application/json" id="site">{"id": "scx24", "model": "Axial SCX24", "short": "SCX24", "cars": [["C10", "C10"], ["JLU", "JLU 牧馬人"], ["Bronco", "Bronco"], ["BaseCamp", "Base Camp"], ["4Runner", "4Runner"], ["Gladiator", "Gladiator"], ["PowerWagon", "Power Wagon"], ["Deadbolt", "Deadbolt"], ["Betty", "B-17 Betty"], ["GX470", "GX470"]], "links": [["SCX30", "../"], ["SCX24", "./", 1], ["TRX-4M", "../trx4m/"], ["TRX-4", "../trx4/"], ["SCX10", "../scx10/"], ["輪框／輪胎", "../wheels/"], ["改裝攻略", "../guide/"], ["車友改裝", "../builds/"], ["自組KIT選配表", "../kit/"], ["會員權益", "../vip/"]], "asset": "../"}</script>
 <script type="application/json" id="data">
 {
  "version": "1.20",
@@ -5330,7 +5330,7 @@ function cartSnap(c) {                                                  // 這�
              image: im ? new URL(im, location.href).href : "", ss: SITE.short, home: location.pathname.replace(/[^/]*$/, "") };
 }
 /* 結帳時問客人開什麼車（選填）：訂單送出後另外存到「會員車款」，不影響下單本身 */
-const ASK_CARS = [["Bronco", "SCX30 Bronco"], ["JLU", "SCX30 JLU"], ["K10", "SCX30 K10"], ["Tacoma", "SCX30 Tacoma"], ["CJ-7", "SCX30 CJ-7"], ["SCX24", "SCX24"], ["TRX-4M", "TRX-4M"]];
+const ASK_CARS = [["Bronco", "SCX30 Bronco"], ["JLU", "SCX30 JLU"], ["K10", "SCX30 K10"], ["Tacoma", "SCX30 Tacoma"], ["CJ-7", "SCX30 CJ-7"], ["SCX24", "SCX24"], ["TRX-4M", "TRX-4M"], ["TRX-4", "TRX-4"], ["SCX10", "SCX10"]];
 const ASK_BODIES = ["BUG30", "IR80-30", "MB30", "LC79", "TOR30", "Buggy 管架"].map(x => [x, x]);
 let askCars = (() => { try { const a = JSON.parse(localStorage.getItem("slrc-askcars") || "[]"); return Array.isArray(a) ? a.filter(x => ASK_CARS.concat(ASK_BODIES).some(c => c[0] === x)) : []; } catch (e) { return []; } })();
 function renderAskCars() {
@@ -6977,7 +6977,7 @@ $("hero").addEventListener("touchend", () => setTimeout(() => heroPaused = false
 /* ---------- 側邊購物車開關 ---------- */
 // 最上面的網站切換列（SCX30／SCX24／改裝攻略）
 (function () {
-  const links = (Array.isArray(SITE.links) ? SITE.links : []).filter(l => Array.isArray(l) && typeof l[0] === "string" && typeof l[1] === "string" && /^(\.\.\/|\.\/|[a-z0-9\-]+\/)*[a-z0-9\-]*\/?$/i.test(l[1])).slice(0, 8);
+  const links = (Array.isArray(SITE.links) ? SITE.links : []).filter(l => Array.isArray(l) && typeof l[0] === "string" && typeof l[1] === "string" && /^(\.\.\/|\.\/|[a-z0-9\-]+\/)*[a-z0-9\-]*\/?$/i.test(l[1])).slice(0, 14);
   if (links.length < 2) return;
   const nav = $("siteNav");
   nav.replaceChildren(...links.map(l => { const a = el("a", { href: l[1], textContent: l[0] }); if (l[2]) { a.className = "on"; a.setAttribute("aria-current", "page"); } return a; }));
@@ -7471,7 +7471,7 @@ readCatLink();
 addEventListener("hashchange", readCatLink);
 
 /* ---------- 幫我配：客人填車款、預算、方向 → 店家用專屬報價回一整包（幫我配.gs） ---------- */
-const MT_CARS = ["SCX30", "SCX24", "TRX-4M", "FCX24", "其他"];
+const MT_CARS = ["SCX30", "SCX24", "TRX-4M", "TRX-4", "SCX10", "FCX24", "其他"];
 const MT_BUDGET = ["NT$1,000 以內", "NT$1,000–3,000", "NT$3,000–6,000", "NT$6,000 以上", "還不確定"];
 const MT_GOALS = ["攀爬抓地力", "外觀帥氣", "動力速度", "耐用保護", "燈光", "遙控電子", "幫我建議"];
 const MT_KEY = "slrc_match_v1";
