@@ -8420,9 +8420,9 @@ async function applyCoupon() {
   try {
     const j = await api({ action: "coupon", code, phone: phoneOf(contactEls.phone.value) || "" });
     if (j && j.ok && typeof j.code === "string" && cpOk(j)) {
-      coupon = { code: j.code, min: Number(j.min) || 0, rate: Number(j.rate) || 1, off: Number(j.off) || 0, first: !!j.first, ship: j.ship === true, label: String(j.label || "") }; saveCoupon(); renderCart();
+      coupon = { code: j.code, min: Number(j.min) || 0, rate: Number(j.rate) || 1, off: Number(j.off) || 0, first: !!j.first, once: !!j.once, ship: j.ship === true, label: String(j.label || "") }; saveCoupon(); renderCart();
       track("select_promotion", { promotion_id: coupon.code, promotion_name: coupon.label });
-    } else { m.className = "hint bad"; m.textContent = j && j.reason === "busy" ? "使用的人太多，請稍後再試。" : j && j.reason === "used" ? "這個折扣碼限第一次下單使用，這支手機之前已經有訂單了。" : "這個折扣碼無效，請確認後再輸入。"; }
+    } else { m.className = "hint bad"; m.textContent = j && j.reason === "busy" ? "使用的人太多，請稍後再試。" : j && j.reason === "used" ? "這個折扣碼限第一次下單使用，這支手機之前已經有訂單了。" : j && j.reason === "once" ? "這個折扣碼每人限用一次，這支手機已經用過了。" : "這個折扣碼無效，請確認後再輸入。"; }
   } catch (e) { m.className = "hint bad"; m.textContent = "無法連線，請稍後再試。"; }
   $("cpGo").disabled = false;
 }
@@ -8578,10 +8578,10 @@ async function sendOrder() {
   if (!contactEls.name.value.trim()) { msg.textContent = "請填寫姓名。"; contactEls.name.focus(); return; }
   if (!isTwMobile(contactEls.phone.value)) { msg.textContent = "請填寫手機（09 開頭的 10 碼號碼）。"; contactEls.phone.focus(); return; }
   const sc = shipCheck(); if (sc) { msg.textContent = sc[1]; sc[0].focus(); return; }
-  if (COUPON_ON && coupon && coupon.first && couponDisc(cartTotals().total)) {   // 首購碼：用填好的手機再確認一次是不是第一次下單
+  if (COUPON_ON && coupon && (coupon.first || coupon.once) && couponDisc(cartTotals().total)) {   // 首購碼、每人限用一次的碼：用填好的手機再確認一次
     try {
       const j = await api({ action: "coupon", code: coupon.code, phone: phoneOf(contactEls.phone.value) });
-      if (j && !j.ok && j.reason === "used") { coupon = null; saveCoupon(); renderCart(); msg.textContent = "首購折扣碼限第一次下單使用，這支手機之前已經有訂單了，已幫你移除折扣。確認金額後再按一次送出。"; return; }
+      if (j && !j.ok && (j.reason === "used" || j.reason === "once")) { coupon = null; saveCoupon(); renderCart(); msg.textContent = j.reason === "once" ? "這個折扣碼每人限用一次，這支手機已經用過了，已幫你移除折扣。確認金額後再按一次送出。" : "首購折扣碼限第一次下單使用，這支手機之前已經有訂單了，已幫你移除折扣。確認金額後再按一次送出。"; return; }
     } catch (e) {}
   }
   if (TURNSTILE_SITEKEY && window.turnstile && !tsToken) { msg.textContent = "請等下方「確認您是真人」的驗證完成再送出（通常 1～2 秒）。"; $("tsBox").scrollIntoView({ block: "center", behavior: "smooth" }); return; }
@@ -8624,7 +8624,7 @@ async function sendOrder() {
     cart = []; saveCart(); contactEls.remark.value = ""; saveContact();
     coupon = null; saveCoupon(); $("cpCode").value = ""; $("cpBox").open = false;
     const refNote = j.refOff ? "推薦碼折抵 " + fmt(j.refOff) : refCode && j.refFail ? ({ notnew: "推薦碼只限第一次下單使用，這張訂單沒有折抵", self: "不能使用自己的推薦碼", min: "商品未滿 " + fmt(REF_MIN) + "，推薦碼沒有折抵", invalid: "推薦碼無效，這張訂單沒有折抵" })[j.refFail] || "" : "";
-    const crNote = [j.creditOff ? "購物金折抵 " + fmt(j.creditOff) : "", j.creditLock ? "購物金這次沒有折抵（登入會員確認本人後才能用），金額還留著" : "", j.vipShip ? "VIP 免運折抵運費 " + fmt(j.vipShip) : ""].filter(Boolean).join("、");
+    const crNote = [j.couponFail === "once" ? "折扣碼每人限用一次，這張訂單沒有折抵" : j.couponFail ? "系統忙碌，折扣碼這次沒有折抵，請用 LINE 聯絡我們" : "", j.creditOff ? "購物金折抵 " + fmt(j.creditOff) : "", j.creditLock ? "購物金這次沒有折抵（登入會員確認本人後才能用），金額還留著" : "", j.vipShip ? "VIP 免運折抵運費 " + fmt(j.vipShip) : ""].filter(Boolean).join("、");
     phoneCred = null;
     if (j.creditOff && myRef) { myRef.balance = Math.max(0, (myRef.balance || 0) - j.creditOff); saveMyRef(); }
     if (refCode && j.id) { refCode = ""; saveRef(); $("rfCode").value = ""; }
