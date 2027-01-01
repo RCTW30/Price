@@ -12386,8 +12386,16 @@ let coupon = null;                                                     // { code
 const cpOk = o => o && typeof o.code === "string" && ((o.rate > 0 && o.rate < 1) || o.off > 0 || o.ship === true);
 try { const o = JSON.parse(localStorage.getItem(COUPON_KEY) || "null"); if (cpOk(o)) coupon = o; } catch (e) {}
 const saveCoupon = () => { try { coupon ? localStorage.setItem(COUPON_KEY, JSON.stringify(coupon)) : localStorage.removeItem(COUPON_KEY); } catch (e) {} };
+const cpFrom = j => ({ code: j.code, min: Number(j.min) || 0, rate: Number(j.rate) || 1, off: Number(j.off) || 0, first: !!j.first, once: !!j.once, only: Array.isArray(j.only) ? j.only.map(String) : [], onlyName: String(j.onlyName || ""), ship: j.ship === true, label: String(j.label || "") });
+function couponBase(total) {                                            // 折扣碼適用的商品小計（沒有限定商品＝全部）
+  const only = coupon && Array.isArray(coupon.only) ? coupon.only : [];
+  if (!only.length) return total;
+  return cartLines().reduce((s, { c, it }) => it && only.some(k => String(it.label).toLowerCase().includes(k.toLowerCase())) ? s + cartUnit(it) * c.qty : s, 0);
+}
 function couponDisc(total) {
-  if (!COUPON_ON || !coupon || total < coupon.min) return 0;
+  if (!COUPON_ON || !coupon) return 0;
+  total = couponBase(total);
+  if (total < coupon.min) return 0;
   if (coupon.ship) { const f = feeFor(total, shipMethod()); return f > 0 ? f : 0; }        // 免運碼：折掉運費
   return coupon.off > 0 ? Math.min(coupon.off, total) : total - Math.round(total * coupon.rate);
 }
@@ -12538,7 +12546,8 @@ function couponMsg(total) {
   m.className = "hint " + (d || coupon.ship ? "ok" : "bad");
   m.textContent = d ? "✓ 已套用 " + coupon.code + "（" + coupon.label + "），折抵 " + fmt(d)
     : coupon.ship ? "已輸入 " + coupon.code + "（" + coupon.label + "）。" + (shipMethod() === "711" ? "這張訂單已經免運，不用再折。" : "選 7-11 店到店時會折掉運費。")
-    : "已輸入 " + coupon.code + "（" + coupon.label + "），商品再買 " + fmt(coupon.min - total) + " 才能使用。";
+    : (coupon.only || []).length && !couponBase(total) ? "已輸入 " + coupon.code + "，只適用 " + coupon.onlyName + "，購物車裡目前沒有這項商品，所以沒有折抵。"
+    : "已輸入 " + coupon.code + "（" + coupon.label + "），商品再買 " + fmt(coupon.min - couponBase(total)) + " 才能使用。";
   if (d) $("cpBox").open = true;
 }
 async function applyCoupon() {
@@ -12551,7 +12560,7 @@ async function applyCoupon() {
   try {
     const j = await api({ action: "coupon", code, phone: phoneOf(contactEls.phone.value) || "" });
     if (j && j.ok && typeof j.code === "string" && cpOk(j)) {
-      coupon = { code: j.code, min: Number(j.min) || 0, rate: Number(j.rate) || 1, off: Number(j.off) || 0, first: !!j.first, once: !!j.once, ship: j.ship === true, label: String(j.label || "") }; saveCoupon(); renderCart();
+      coupon = cpFrom(j); saveCoupon(); renderCart();
       track("select_promotion", { promotion_id: coupon.code, promotion_name: coupon.label });
     } else { m.className = "hint bad"; m.textContent = j && j.reason === "busy" ? "使用的人太多，請稍後再試。" : j && j.reason === "used" ? "這個折扣碼限第一次下單使用，這支手機之前已經有訂單了。" : j && j.reason === "once" ? "這個折扣碼每人限用一次，這支手機已經用過了。" : "這個折扣碼無效，請確認後再輸入。"; }
   } catch (e) { m.className = "hint bad"; m.textContent = "無法連線，請稍後再試。"; }
@@ -12713,6 +12722,11 @@ async function sendOrder() {
     try {
       const j = await api({ action: "coupon", code: coupon.code, phone: phoneOf(contactEls.phone.value) });
       if (j && !j.ok && (j.reason === "used" || j.reason === "once")) { coupon = null; saveCoupon(); renderCart(); msg.textContent = j.reason === "once" ? "這個折扣碼每人限用一次，這支手機已經用過了，已幫你移除折扣。確認金額後再按一次送出。" : "首購折扣碼限第一次下單使用，這支手機之前已經有訂單了，已幫你移除折扣。確認金額後再按一次送出。"; return; }
+      if (j && j.ok && typeof j.code === "string" && cpOk(j)) {             // 折扣碼的規則可能剛改過：更新後金額有變就請客人再確認
+        const t0 = cartTotals().total, before = couponDisc(t0);
+        coupon = cpFrom(j); saveCoupon();
+        if (couponDisc(t0) !== before) { renderCart(); msg.textContent = "折扣碼 " + coupon.code + " 的適用規則已更新（" + coupon.label + "），金額已重新計算。確認金額後再按一次送出。"; return; }
+      }
     } catch (e) {}
   }
   if (TURNSTILE_SITEKEY && window.turnstile && !tsToken) { msg.textContent = "請等下方「確認您是真人」的驗證完成再送出（通常 1～2 秒）。"; $("tsBox").scrollIntoView({ block: "center", behavior: "smooth" }); return; }
@@ -12755,7 +12769,7 @@ async function sendOrder() {
     cart = []; saveCart(); contactEls.remark.value = ""; saveContact();
     coupon = null; saveCoupon(); $("cpCode").value = ""; $("cpBox").open = false;
     const refNote = j.refOff ? "推薦碼折抵 " + fmt(j.refOff) : refCode && j.refFail ? ({ notnew: "推薦碼只限第一次下單使用，這張訂單沒有折抵", self: "不能使用自己的推薦碼", min: "商品未滿 " + fmt(REF_MIN) + "，推薦碼沒有折抵", invalid: "推薦碼無效，這張訂單沒有折抵" })[j.refFail] || "" : "";
-    const crNote = [j.couponFail === "once" ? "折扣碼每人限用一次，這張訂單沒有折抵" : j.couponFail ? "系統忙碌，折扣碼這次沒有折抵，請用 LINE 聯絡我們" : "", j.creditOff ? "購物金折抵 " + fmt(j.creditOff) : "", j.creditLock ? "購物金這次沒有折抵（登入會員確認本人後才能用），金額還留著" : "", j.vipShip ? "VIP 免運折抵運費 " + fmt(j.vipShip) : ""].filter(Boolean).join("、");
+    const crNote = [j.couponFail === "once" ? "折扣碼每人限用一次，這張訂單沒有折抵" : j.couponFail === "only" ? "這張訂單沒有折扣碼適用的商品，沒有折抵" : j.couponFail ? "系統忙碌，折扣碼這次沒有折抵，請用 LINE 聯絡我們" : "", j.creditOff ? "購物金折抵 " + fmt(j.creditOff) : "", j.creditLock ? "購物金這次沒有折抵（登入會員確認本人後才能用），金額還留著" : "", j.vipShip ? "VIP 免運折抵運費 " + fmt(j.vipShip) : ""].filter(Boolean).join("、");
     phoneCred = null;
     if (j.creditOff && myRef) { myRef.balance = Math.max(0, (myRef.balance || 0) - j.creditOff); saveMyRef(); }
     if (refCode && j.id) { refCode = ""; saveRef(); $("rfCode").value = ""; }
